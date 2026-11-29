@@ -16,7 +16,11 @@ const steps = [
     label: "Treat",
     color: "text-sky-600 dark:text-sky-400",
     // Square photo shown whole inside the 2:3 tile; bg matches the photo's backdrop.
-    image: { src: "/images/tretinoin-cream.jpg", alt: "Tretinoin cream tube and box", bg: "bg-[#d0d4d8]" },
+    image: {
+      src: "/images/tretinoin-cream.jpg",
+      alt: "Tretinoin cream tube and box",
+      bg: "bg-[#d0d4d8]",
+    },
     column: "pt-8 sm:pt-52 lg:pt-36",
   },
   {
@@ -40,13 +44,19 @@ function StepTile({
   image: { src: string; alt: string; bg: string } | null;
 }) {
   return (
-    <div>
+    <div className="">
       {/* Picture: the product for this step, or a "?" when it's up to you. */}
       <div
-        className={`relative flex aspect-2/3 w-full items-center justify-center overflow-hidden rounded-xl shadow-lg ${image ? image.bg : "bg-white dark:bg-taupe-900"}`}
+        className={`relative flex aspect-2/3  w-full items-center justify-center overflow-hidden rounded-xl shadow-lg ${image ? image.bg : "bg-white dark:bg-taupe-900"}`}
       >
         {image ? (
-          <Image src={image.src} alt={image.alt} fill sizes="176px" className="object-contain" />
+          <Image
+            src={image.src}
+            alt={image.alt}
+            fill
+            sizes="176px"
+            className="object-contain"
+          />
         ) : (
           <QuestionMarkCircleIcon
             aria-label="Your choice"
@@ -56,10 +66,14 @@ function StepTile({
         <div className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-gray-900/10 ring-inset dark:ring-white/10" />
       </div>
       <div className="mt-3 flex items-baseline gap-1.5 sm:mt-4 sm:gap-2">
-        <span className={`text-3xl font-semibold tracking-tight sm:text-6xl ${color}`}>
+        <span
+          className={`text-3xl font-semibold tracking-tight sm:text-6xl ${color}`}
+        >
           {number}
         </span>
-        <span className="text-sm font-semibold text-zinc-900 sm:text-xl dark:text-zinc-100">{label}</span>
+        <span className="text-sm font-semibold text-zinc-900 sm:text-xl dark:text-zinc-100">
+          {label}
+        </span>
       </div>
     </div>
   );
@@ -67,7 +81,8 @@ function StepTile({
 
 export default function Hero() {
   return (
-    <section id="top" className="relative isolate">
+    // At least a full screen tall so the next section never peeks in below.
+    <section id="top" className="relative isolate min-h-lvh">
       <div
         aria-hidden="true"
         className="absolute top-0 right-0 left-1/2 -z-10 -ml-24 transform-gpu overflow-hidden blur-3xl lg:ml-24 xl:ml-48"
@@ -95,9 +110,9 @@ export default function Hero() {
               </FadeIn>
               <FadeIn delay={0.1}>
                 <p className="mt-8 text-lg font-medium text-pretty text-zinc-700 sm:max-w-md sm:text-xl/8 lg:max-w-none dark:text-zinc-300">
-                  Looksmaxxing? Anti-aging? Acne? Whatever your goals are with skincare, learning
-                  about Tretinoin and building a skincare routine around it is likely the solution
-                  you are looking for.
+                  Looksmaxxing? Anti-aging? Acne? Whatever your goals are with
+                  skincare, learning about Tretinoin and building a skincare
+                  routine around it is likely the solution you are looking for.
                 </p>
               </FadeIn>
             </div>
@@ -110,7 +125,12 @@ export default function Hero() {
                   delay={0.15 + i * 0.1}
                   className={`max-w-44 min-w-0 flex-1 sm:w-44 sm:flex-none ${step.column}`}
                 >
-                  <StepTile number={step.number} label={step.label} color={step.color} image={step.image} />
+                  <StepTile
+                    number={step.number}
+                    label={step.label}
+                    color={step.color}
+                    image={step.image}
+                  />
                 </FadeIn>
               ))}
             </div>

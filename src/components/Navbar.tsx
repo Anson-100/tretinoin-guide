@@ -53,26 +53,34 @@ const links: NavLink[] = [
     ),
   },
   {
-    id: "videos",
-    label: "Videos",
+    id: "protect",
+    label: "Moisturizers/sunscreen",
     icon: (
       <svg {...iconProps}>
         <path
           strokeLinecap="round"
           strokeLinejoin="round"
-          d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
-        />
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M15.91 11.672a.375.375 0 0 1 0 .656l-5.603 3.113a.375.375 0 0 1-.557-.328V8.887c0-.286.307-.466.557-.327l5.603 3.112Z"
+          d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"
         />
       </svg>
     ),
   },
   {
-    id: "conclusion",
-    label: "Bottom line",
+    id: "scams",
+    label: "Scams/useless products",
+    icon: (
+      <svg {...iconProps}>
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"
+        />
+      </svg>
+    ),
+  },
+  {
+    id: "tldr",
+    label: "TLDR",
     icon: (
       <svg {...iconProps}>
         <path
@@ -111,21 +119,41 @@ export default function Navbar() {
   const menuRef = useRef<HTMLDivElement>(null);
   const navButtonsRef = useRef<HTMLDivElement>(null);
 
+  // While a nav click's smooth scroll is running, keep the clicked link
+  // highlighted instead of recomputing from scroll position.
+  const clickLockRef = useRef(false);
+  const clickTimerRef = useRef<number | undefined>(undefined);
+
+  // Holds the click lock until scrolling has stopped for 150ms.
+  const extendClickLock = useCallback(() => {
+    window.clearTimeout(clickTimerRef.current);
+    clickTimerRef.current = window.setTimeout(() => {
+      clickLockRef.current = false;
+    }, 150);
+  }, []);
+
   // Track which section is currently active.
   useEffect(() => {
     const onScroll = () => {
+      if (clickLockRef.current) {
+        extendClickLock();
+        return;
+      }
+      // Only sections that actually exist on the page (e.g. TLDR may not yet).
+      const ids = sectionIds.filter((id) => document.getElementById(id));
       const threshold = NAV_HEIGHT + window.innerHeight * 0.25;
       let current: string | null = null;
-      for (const id of sectionIds) {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= threshold) current = id;
+      for (const id of ids) {
+        const el = document.getElementById(id)!;
+        if (el.getBoundingClientRect().top <= threshold) current = id;
       }
       // At the very bottom, the last section is active even if it's short.
       if (
+        ids.length &&
         window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 2
+          document.documentElement.scrollHeight - 2
       ) {
-        current = sectionIds[sectionIds.length - 1];
+        current = ids[ids.length - 1];
       }
       setActiveId(current);
     };
@@ -136,8 +164,9 @@ export default function Navbar() {
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      window.clearTimeout(clickTimerRef.current);
     };
-  }, []);
+  }, [extendClickLock]);
 
   // Close mobile menu on outside click.
   useEffect(() => {
@@ -168,9 +197,14 @@ export default function Navbar() {
     (e: MouseEvent<HTMLAnchorElement>, id: string) => {
       e.preventDefault();
       setIsMenuToggled(false);
+      // Highlight the clicked link right away and keep it through the scroll,
+      // even if the page can't scroll far enough to bring the section to the top.
+      setActiveId(id === "top" ? null : id);
+      clickLockRef.current = true;
+      extendClickLock();
       scrollToSection(id);
     },
-    [],
+    [extendClickLock],
   );
 
   const isActive = (id: string) => activeId === id;
