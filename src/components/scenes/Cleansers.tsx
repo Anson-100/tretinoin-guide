@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { HandThumbDownIcon, HandThumbUpIcon } from "@heroicons/react/24/solid";
+import { ArrowTopRightOnSquareIcon } from "@heroicons/react/20/solid";
 import Badge from "@/components/Badge";
 import FadeIn from "@/components/FadeIn";
 import SectionBanner from "@/components/SectionBanner";
@@ -15,7 +16,7 @@ const cleanserPoints = [
   {
     title: "Mechanical exfoliation.",
     good: false,
-    body: "This is the process of exfoliating with an abrasive material to remove dirt and loosen up dead skin cells clinging to the skin's outer surface. This absolutely causes damage to the skin on your face and neck and any cleanser with exfoliating beads or the word 'scrub' on the label should be avoided. The brand Clean & Clear may be the worst offender here.",
+    body: "This is the process of exfoliating with an abrasive material to remove dirt and loosen up dead skin cells clinging to the skin's outer surface. This absolutely causes damage to the skin on your face and neck and any cleanser with exfoliating beads or the word 'scrub' on the label should be avoided because they are basically liquid sandpaper. ",
   },
 ];
 
@@ -59,26 +60,42 @@ export default function Cleansers() {
           </h2>
 
           <p className="mt-8 text-xl/8 dark:text-zinc-300">
-            No need to get fancy here. The objective is to fill in the blank for
-            step 1 with something from a major brand that isn&apos;t too harsh
-            so just go to Walmart or Walgreens and buy something made by CeraVe.
+            No need to get fancy here. Just go to Walmart or Walgreens and buy
+            something made by CeraVe. The objective is to fill in the blank for
+            step 1 with a cleanser from a major brand that isn&apos;t too harsh.
             This brand specifically leaves added fragrances out of their
-            products. This is good because there is no requirement to list what
-            fragrances are made of, which means they could be harmful and are
-            absolutely useless anyway.
+            products. This is good because they don&apos;t serve a purpose and there
+            is no requirement to list what fragrances are made of, which means
+            they could be harmful.
           </p>
           <p className="mt-8 text-xl/8 dark:text-zinc-300">
-            Neutrogena has some decent products but a lot of them contain added
-            fragrance. Avoid products by brands like Clean & Clear and St. Ives.
-            They are usually harsh, full of fragrances, and generally just
-            trash.
+            Neutrogena and Laroche Posay have decent products but a lot of them
+            contain added fragrance. Avoid brands like Clean & Clear and St.
+            Ives. Their products are usually harsh, full of fragrances, and
+            generally just bottom tier.
           </p>
 
-          <h3 className={headingClass}>How do cleansers work?</h3>
+          <h3 className={headingClass}>
+            How do cleansers work? How do I use them?
+          </h3>
           <p className="mt-6">
             Cleansers are meant to remove dirt, oil, and sunscreen from your
             skin. Some also contain ingredients meant to exfoliate, which means
             to remove dead skin cells from the outer layer of the skin.
+          </p>
+          <p className="mt-6">
+            The key word when cleansing the skin on the face and neck is
+            &ldquo;gentle&rdquo;. No scrubbing, no abrasive loofah, no products
+            with scrubbing beads or{" "}
+            <a
+              href="https://www.youtube.com/shorts/ZzYfnfhxhOo"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-zinc-800 underline decoration-amber-600/40 decoration-1 underline-offset-4 hover:decoration-amber-600 dark:text-zinc-300 dark:decoration-amber-400/40 dark:hover:decoration-amber-400"
+            >
+              crushed up walnut shells (yes, seriously)
+            </a>
+            . More on that below.
           </p>
 
           <Badge color="amber" className="mt-16 mb-4">
@@ -130,7 +147,7 @@ export default function Cleansers() {
           <h3 className={headingClass}>Some good options</h3>
           <p className="mt-6">
             Given how mild these options are, any of them will work for just
-            about anyone, regardless of their situation, provided you have a
+            about anyone, regardless of their situation, provided they have a
             good moisturizer for step 3.
           </p>
         </FadeIn>
@@ -140,15 +157,24 @@ export default function Cleansers() {
           {cleanserOptions.map((option) => (
             <article
               key={option.name}
-              className="relative isolate flex flex-col justify-end overflow-hidden rounded-xl bg-white px-8 shadow-lg pt-80 dark:brightness-85 pb-8 sm:pt-96"
+              className="group relative isolate flex flex-col justify-end overflow-hidden rounded-xl bg-white px-8 shadow-lg pt-80 dark:brightness-85 pb-8 sm:pt-96"
             >
               <Image
                 alt={option.name}
                 src={option.image}
                 fill
                 sizes="(min-width: 1024px) 400px, (min-width: 672px) 672px, 100vw"
-                className="-z-10 object-contain"
+                // Hover/keyboard focus: photo zooms in slightly.
+                className="-z-10 object-contain transition-transform duration-300 ease-out group-focus-within:scale-105 group-hover:scale-105"
               />
+              {/* "Amazon link" pill that fades in on hover/focus. */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-4 right-4 flex items-center gap-x-1.5 rounded-full bg-white/90 px-3 py-1 text-lg font-semibold text-amber-700 opacity-0 shadow-sm ring-1 ring-amber-700/20 transition-opacity duration-300 group-focus-within:opacity-100 group-hover:opacity-100"
+              >
+                <ArrowTopRightOnSquareIcon className="size-5" />
+                Amazon link
+              </span>
               {/* Short amber fade so the dark text stays readable over the bottle. */}
               <div className="absolute inset-0 -z-10 bg-linear-to-t from-amber-100 from-15% via-amber-50/80 via-30% to-transparent to-45%" />
               {/* Same ring as the hero step tiles. */}
@@ -164,6 +190,8 @@ export default function Cleansers() {
                   href={option.href}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={`${option.name} on Amazon (opens in a new tab)`}
+                  className="focus:outline-none"
                 >
                   <span className="absolute inset-0" />
                   {option.name}

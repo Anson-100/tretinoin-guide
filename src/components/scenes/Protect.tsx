@@ -36,19 +36,21 @@ export default function Protect() {
           </h2>
 
           <p className="mt-8 text-xl/8 dark:text-zinc-300">
-            Aliquet nec orci mattis amet quisque ullamcorper neque, nibh sem. At
-            arcu, sit dui mi, nibh dui, diam eget aliquam. Quisque id at vitae
-            feugiat egestas.
+            You can either buy a separate product for a moisturizer and
+            sunscreen or you can buy something that contains both. A lot of
+            sunscreens contain moisturizers anyway, so this may be a good option
+            for many people.
           </p>
 
           {/* ── Moisturizers ── */}
           <Badge color="emerald" className="mt-16 mb-4">
             Moisturizers
           </Badge>
-          <h3 className={headingClass}>Maiores impedit perferendis?</h3>
+          <h3 className={headingClass}>What do moisturizers do?</h3>
           <p className="mt-6">
-            Id orci tellus laoreet id ac. Dolor, aenean leo, ac etiam consequat
-            in. Convallis arcu ipsum urna nibh.
+            Moisturizers are meant to restore moisture to dry skin and/or
+            prevent moisture loss. Dry skin doesn&apos;t look good and is prone to
+            irritation, sun damage, and inflammation.
           </p>
           <ol role="list" className="mt-8 max-w-xl space-y-8">
             {protectPoints.map((point, i) => (

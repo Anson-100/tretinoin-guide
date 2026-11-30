@@ -83,19 +83,6 @@ export default function Hero() {
   return (
     // At least a full screen tall so the next section never peeks in below.
     <section id="top" className="relative isolate min-h-lvh">
-      <div
-        aria-hidden="true"
-        className="absolute top-0 right-0 left-1/2 -z-10 -ml-24 transform-gpu overflow-hidden blur-3xl lg:ml-24 xl:ml-48"
-      >
-        <div
-          style={{
-            clipPath:
-              "polygon(63.1% 29.5%, 100% 17.1%, 76.6% 3%, 48.4% 0%, 44.6% 4.7%, 54.5% 25.3%, 59.8% 49%, 55.2% 57.8%, 44.4% 57.2%, 27.8% 47.9%, 35.1% 81.5%, 0% 97.7%, 39.2% 100%, 35.2% 81.4%, 97.2% 52.8%, 63.1% 29.5%)",
-          }}
-          className="aspect-801/1036 w-200.25 bg-linear-to-tr from-sky-300 to-sky-600 opacity-30"
-        />
-      </div>
-
       <div className="overflow-hidden">
         <div className="mx-auto max-w-7xl px-6 pt-36 pb-32 sm:pt-60 lg:px-8 lg:pt-32">
           <div className="mx-auto max-w-2xl gap-x-14 lg:mx-0 lg:flex lg:max-w-none lg:items-center">

@@ -24,10 +24,11 @@ export default function SectionBanner({
   step,
   title,
 }: {
-  step: 1 | 2 | 3;
+  // No step (e.g. TLDR): just the title, with the site's sky accent.
+  step?: 1 | 2 | 3;
   title: string;
 }) {
-  const styles = stepStyles[step];
+  const styles = stepStyles[step ?? 2];
 
   return (
     <div className="relative isolate flex items-center justify-center overflow-hidden px-6 py-3 sm:px-3.5">
@@ -50,7 +51,9 @@ export default function SectionBanner({
         />
       </div>
       <p className="flex items-baseline gap-x-3 text-lg text-zinc-900 dark:text-zinc-100">
-        <strong className={`font-semibold ${styles.text}`}>Step {step}</strong>
+        {step && (
+          <strong className={`font-semibold ${styles.text}`}>Step {step}</strong>
+        )}
         <span className="text-xl font-semibold">{title}</span>
       </p>
     </div>

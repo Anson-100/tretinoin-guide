@@ -80,7 +80,7 @@ const links: NavLink[] = [
   },
   {
     id: "tldr",
-    label: "TLDR",
+    label: "TLDR/conclusion",
     icon: (
       <svg {...iconProps}>
         <path

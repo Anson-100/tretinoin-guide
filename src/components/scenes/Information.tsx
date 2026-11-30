@@ -140,7 +140,6 @@ export default function Information() {
             the process in the most effective way possible. This webpage is a
             software update for your brain.
           </p>
-
           <h3 className={headingClass}>What is skincare?</h3>
           <p className="mt-6">
             Skincare is caring for your skin. How does one care for their skin?
@@ -152,7 +151,6 @@ export default function Information() {
             skin — especially the face and neck since that is to what people
             refer when they use the term &ldquo;complexion&rdquo;.
           </p>
-
           {/* ── Routine ── */}
           <Badge color="sky" className="mt-16 mb-4">
             Routine
@@ -168,7 +166,6 @@ export default function Information() {
             remember, since any skincare routine has 3 steps, every product out
             there falls into one of 3 main categories.
           </p>
-
           {/* Video: 16:9 at every width, framed like the hero step tiles. */}
           <figure className="relative mt-10 aspect-video w-full overflow-hidden rounded-xl bg-taupe-900 shadow-lg">
             <iframe
@@ -182,7 +179,6 @@ export default function Information() {
             />
             <div className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-gray-900/10 ring-inset dark:ring-white/10" />
           </figure>
-
           <h3 className={headingClass}>
             My skincare only needs 3 steps? Does that mean I only need 3
             products? Which ones?
@@ -217,7 +213,6 @@ export default function Information() {
             this mental model. You just need to fill in the blanks with the
             right products for you.
           </p>
-
           <h3 className={headingClass}>
             Great, so what is the big deal about Tretinoin? Why should this be
             the nucleus of my routine?
@@ -227,7 +222,6 @@ export default function Information() {
             It has decades of research behind it. It is a retinoid, meaning it
             is a vitamin A derivative.
           </p>
-
           <figure className="relative mt-10 aspect-video w-full overflow-hidden rounded-xl bg-taupe-900 shadow-lg">
             <iframe
               src="https://www.youtube-nocookie.com/embed/z8ZisMQOQ_M?rel=0"
@@ -240,7 +234,6 @@ export default function Information() {
             />
             <div className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-gray-900/10 ring-inset dark:ring-white/10" />
           </figure>
-
           {/* ── Retinoids ── */}
           <Badge color="sky" className="mt-16 mb-4">
             Retinoids
@@ -271,7 +264,6 @@ export default function Information() {
               </li>
             ))}
           </ol>
-
           <h3 className={headingClass}>
             Ok, if there are so many over-the-counter retinoid options, why go
             through the trouble of getting a Tretinoin prescription?
@@ -343,7 +335,6 @@ export default function Information() {
             products in the step 2 treat category and Tretinoin is the GOAT of
             retinoids for the reasons mentioned above.
           </p>
-
           <h3 className={headingClass}>
             Is a tretinoin prescription expensive?
           </h3>
@@ -354,22 +345,6 @@ export default function Information() {
             physician&apos;s assistant to prescribe it for you but, after that,
             you are good to go.
           </p>
-
-          <h3 className={headingClass}>
-            So what is the main takeaway here before we move on to side effects,
-            warnings, and other stuff?
-          </h3>
-          <p className="mt-6">
-            Broadly speaking, any skincare routine will consist of 3 steps:
-            cleanse, treat, and protect. Broadly speaking, any topical product
-            out there will target one of these three steps. Tretinoin is the
-            highest percentage, most effective product to use for your step 2
-            product. You also need to find a good cleanser for step 1 and, for
-            step 3, a moisturizer, a sunscreen, or a product that combines the
-            two. Some suggestions are included below but, before that,
-            let&apos;s talk about how NOT to use Tretinoin.
-          </p>
-
           {/* ── Be careful! (warnings) ── */}
           <Badge color="sky" className="mt-16 mb-4">
             How to use it
@@ -382,7 +357,6 @@ export default function Information() {
             sunscreen in the mornings. Use a moisturizer to deal with the
             dryness. It should be a part of your routine anyway.
           </p>
-
           <ol role="list" className="mt-8 max-w-xl space-y-8">
             {tretinoinWarnings.map((warning, i) => (
               <li key={warning.title} className="flex items-baseline gap-x-3">
@@ -397,8 +371,18 @@ export default function Information() {
                 </span>
               </li>
             ))}
-          </ol>
-
+          </ol>{" "}
+          <h3 className={headingClass}>
+            So what is the main takeaway before we move on?
+          </h3>
+          <p className="mt-6">
+            Any skincare routine will consist of 3 steps and any topical product
+            out there will target one of these three steps. Tretinoin is the
+            highest percentage, most effective product to use for your step 2
+            product. You also need to find a good cleanser for step 1 and, for
+            step 3, a moisturizer, a sunscreen, or a product that combines the
+            two. Some suggestions are included in the sections below.
+          </p>
           {/* ── Template filler below ── */}
           <figure className="mt-16">
             <Image
