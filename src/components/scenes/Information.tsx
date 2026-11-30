@@ -80,8 +80,8 @@ const retinoidConversion = [
 // "Be careful!" section: how NOT to use Tretinoin. Starter copy — edit freely.
 const tretinoinWarnings = [
   {
-    title: "Dryness, redness, and sensitivity when you first start.",
-    body: "There is a loading phase with Tretinoin. It doesn't mean you are having a bad reaction, it means your skin is adjusting and acclimating to the retinoic acid. Push through this and you will be rewarded.",
+    title: "Dryness, redness, sensitivity, and breakouts when you first start.",
+    body: "There is a loading phase with Tretinoin that may involve these symptoms. It doesn't mean you are having a bad reaction, it means your skin is adjusting and acclimating to the retinoic acid. Things usually settle down after 2 to 6 weeks.",
   },
 
   {
@@ -350,7 +350,25 @@ export default function Information() {
             How to use it
           </Badge>
           <h3 className={headingClass}>
-            How do I use Tretinoin properly? What do I need to watch out for?
+            Is there an adjustment period when I first start using Tretinoin?
+          </h3>
+          <p className="mt-6">
+            Yes, there is. Tretinoin, as mentioned above, is retinoic acid,
+            which is an active retinoid that goes to work immediately upon
+            contacting your skin. Because it is so powerful, the skin on the
+            face and neck needs time to adjust and may overreact in the
+            beginning.
+          </p>
+          <p className="mt-6">
+            Clogs that were already forming in your skin will get pushed to the
+            surface faster than they otherwise would have so there could be
+            initial breakouts, as well. Generally, after 2 to 6 weeks, your skin
+            will have adapted to this new regimen and it will become the new
+            normal. After that, consistency will be rewarded by incremental, yet
+            very noticeable improvements.
+          </p>
+          <h3 className={headingClass}>
+            What else do I need to know? Anything to watch out for?
           </h3>
           <p className="mt-6">
             Apply Tretinoin at night and use a gentle cleanser beforehand. Apply
