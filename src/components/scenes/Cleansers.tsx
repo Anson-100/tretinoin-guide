@@ -80,8 +80,8 @@ export default function Cleansers() {
           </h3>
           <p className="mt-6">
             Cleansers are meant to remove dirt, oil, and sunscreen from your
-            skin. Some also contain ingredients meant to exfoliate, which means
-            to remove dead skin cells from the outer layer of the skin.
+            skin. Some also contain ingredients that exfoliate, which means to
+            remove dead skin cells from the outer layer of the skin.
           </p>
           <p className="mt-6">
             The key word when cleansing the skin on the face and neck is
@@ -115,9 +115,13 @@ export default function Cleansers() {
             As mentioned above, just make sure to stick with something gentle
             and mild in the beginning so you don&apos;t confuse the irritation
             from Tretinoin with irritation from your cleanser. It is probably a
-            good idea to stick with something mild long term, as well. You don&apos;t
-            cleanse your way to beautiful, glowy skin; this step is simply meant
-            to set the stage for the next two.
+            good idea to stick with something mild long term, as well.{" "}
+            <span className="text-zinc-800 dark:text-zinc-300">
+              {" "}
+              Remember, you don&apos;t cleanse your way to beautiful, glowy
+              skin.
+            </span>{" "}
+            This step is simply meant to set the stage for the next two.
           </p>
           <p className="mt-6">
             The one thing you do need to watch out for is the type of exfoliant.

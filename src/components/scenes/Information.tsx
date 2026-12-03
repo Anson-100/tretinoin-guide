@@ -17,12 +17,12 @@ const points = [
   {
     title: "Treat.",
     color: "text-sky-600 dark:text-sky-400",
-    body: "This step is where the magic happens. This step is where the transformation happens. This step is what probably 90% of the million products out there target. The main product you should use for this step is Tretinoin and it should be applied at night since it makes your skin sensitive to sunlight.",
+    body: "This step is where the magic happens. This step is where the transformation happens. This step is what probably 90% of the million products out there target. Tretinoin is far and away the best option for this step for most people.",
   },
   {
     title: "Protect.",
     color: "text-emerald-600 dark:text-emerald-400",
-    body: "After cleaning your skin to make it not dirty and putting something on your skin to make it look better, you need to protect this investment and lock in the changes. This is accomplished with moisturizers and sunscreens.",
+    body: "After cleansing your skin to make it not dirty and putting something on your skin to make it look better, you need to protect this investment and lock in the changes. This is accomplished with moisturizers and sunscreens.",
   },
 ];
 
@@ -390,6 +390,41 @@ export default function Information() {
               </li>
             ))}
           </ol>{" "}
+          <Badge color="sky" className="mt-16 mb-4">
+            Best alternative
+          </Badge>
+          <h3 className={headingClass}>
+            If, for whatever reason, I don&apos;t go with Tretinoin, what is the
+            second-best option?
+          </h3>
+          <p className="mt-6">
+            Differin. The active ingredient is a synthetic active retinoid
+            called adapalene. It is not as strong as Tretinoin but it requires
+            no conversion steps. It used to be a prescription medication but it
+            is now available over-the-counter. Differin is marketed as an acne
+            treatment, but, as an active retinoid, it can still deliver a broad
+            spectrum of benefits. Use it the same way you would Tretinoin and
+            expect similar results, although they will take longer to arrive and
+            there is much less research backing its effectiveness for boosting
+            collagen and smoothing fine lines and wrinkles.
+          </p>
+          <p className="mt-6">
+            There are other over-the-counter retinoid products out there that
+            are decent but even the most expensive ones will require at least
+            one step of conversion, which is why Differin is the best second
+            choice.
+          </p>
+          {/* Square product photo on white, shown whole in a 16:9 frame (same frame as the videos). */}
+          <figure className="relative mt-10 aspect-video w-full overflow-hidden rounded-xl bg-white shadow-lg dark:brightness-85">
+            <Image
+              alt="Differin Adapalene Gel 0.1% box and pump bottle"
+              src="/images/differin-gel.jpg"
+              fill
+              sizes="(min-width: 768px) 768px, 100vw"
+              className="object-contain"
+            />
+            <div className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-gray-900/10 ring-inset dark:ring-white/10" />
+          </figure>
           <h3 className={headingClass}>
             So what is the main takeaway before we move on?
           </h3>

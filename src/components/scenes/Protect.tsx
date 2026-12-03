@@ -7,16 +7,16 @@ import SectionBanner from "@/components/SectionBanner";
 // Numbered list, like the retinoid effects list.
 const protectPoints = [
   {
-    title: "Lorem ipsum.",
-    body: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Maiores impedit perferendis suscipit eaque.",
+    title: "Humectants.",
+    body: "These are for pulling moisture into the outer skin layer from the air and deeper parts of the skin. Glycerin and hyaluronic acid are the two most common.",
   },
   {
-    title: "Dolor sit.",
-    body: "Anim aute id magna aliqua ad ad non deserunt sunt. Qui irure qui lorem cupidatat commodo.",
+    title: "Occlusives.",
+    body: "Occlusives prevent moisture from escaping from the skin. Dimethicone and petrolatum are most common. ",
   },
   {
-    title: "Amet consectetur.",
-    body: "Ac tincidunt sapien vehicula erat auctor pellentesque rhoncus. Et magna sit morbi lobortis.",
+    title: "Emollients.",
+    body: "Emollients fill the gaps between skin cells, making skin smoother and softer. Some, like ceramides, are the same fats your skin barrier is made of, so they help repair it. Common ones include cetearyl alcohol, squalane, and ceramides.",
   },
 ];
 
@@ -34,14 +34,12 @@ export default function Protect() {
             Are we almost done? What do I need to know about moisturizers and
             sunscreen?
           </h2>
-
           <p className="mt-8 text-xl/8 dark:text-zinc-300">
             You can either buy a separate product for a moisturizer and
             sunscreen or you can buy something that contains both. A lot of
             sunscreens contain moisturizers anyway, so this may be a good option
             for many people.
           </p>
-
           {/* ── Moisturizers ── */}
           <Badge color="emerald" className="mt-16 mb-4">
             Moisturizers
@@ -49,8 +47,10 @@ export default function Protect() {
           <h3 className={headingClass}>What do moisturizers do?</h3>
           <p className="mt-6">
             Moisturizers are meant to restore moisture to dry skin and/or
-            prevent moisture loss. Dry skin doesn&apos;t look good and is prone to
-            irritation, sun damage, and inflammation.
+            prevent moisture loss. Dry skin doesn&apos;t look good and is prone
+            to irritation, sun damage, and inflammation. There are 3 main types
+            of ingredients in moisturizers that get the job done: humectants,
+            emolients, and occlusives. Some moisturizers have all 3, some don&apos;t.
           </p>
           <ol role="list" className="mt-8 max-w-xl space-y-8">
             {protectPoints.map((point, i) => (
@@ -67,19 +67,65 @@ export default function Protect() {
               </li>
             ))}
           </ol>
-
           {/* ── Sunscreen ── */}
           <Badge color="emerald" className="mt-16 mb-4">
             Sunscreen
           </Badge>
-          <h3 className={headingClass}>Suscipit eaque iste dolor?</h3>
+          <h3 className={headingClass}>What does sunscreen do?</h3>
           <p className="mt-6">
-            Pharetra, euismod vitae interdum mauris enim, consequat vulputate
-            nibh. Maecenas pellentesque id sed tellus mauris, ultrices mauris.
+            Sunscreen blocks or absorbs UV rays from sunlight before they can
+            damage your skin. UV damage is the main cause of visible skin aging:
+            wrinkles, dark spots, uneven texture, and loss of firmness.
           </p>
           <p className="mt-6">
-            Tincidunt enim cursus ridiculus mi. Pellentesque nam sed nullam sed
-            diam turpis ipsum eu a sed convallis diam.
+            There are two types of UV rays. UVB rays burn the skin. UVA rays go
+            deeper and cause most of the long-term aging and they get through
+            clouds and windows. That&apos;s why you want a sunscreen labeled &ldquo;broad
+            spectrum,&rdquo; which means it protects against both.
+          </p>
+          <p className="mt-6">
+            This matters even more on tretinoin. Tretinoin makes your skin more
+            sensitive to the sun, and skipping sunscreen undoes much of the
+            progress it makes. Use a broad-spectrum SPF 30 or higher every
+            morning, even on cloudy days.
+          </p>
+          <h3 className={headingClass}>
+            I&apos;ve heard sunscreen is unnecessary or even bad for you. Is there
+            any truth to this?
+          </h3>
+          <p className="mt-6">
+            Let&apos;s start with the facts. Sunlight damages the skin and causes
+            aging and this isn&apos;t debated or controversial. Sunscreen is a layer
+            of protection against that damage, so wearing it makes sense.
+          </p>
+          <p className="mt-6">
+            There are 2 types of sunscreens. Mineral sunscreens, made with zinc
+            oxide or titanium dioxide, sit on top of your skin and block a lot
+            of the harmful UV rays. Chemical sunscreens form a very light film
+            on the skin and absorb the rays before they penetrate deeper. These
+            include ingredients like avobenzone, oxybenzone, homosalate, and
+            octocrylene. The concern is that some of these ingredients get
+            absorbed into the bloodstream, which is also not controversial.
+          </p>
+          <p className="mt-6">
+            The controversy is over whether those absorbed ingredients actually
+            cause harm. The FDA hasn&apos;t found them unsafe, but has asked
+            manufacturers for more safety data. Meanwhile, the benefits of
+            sunscreen are proven: long-term studies show daily use reduces skin
+            cancer, including melanoma.
+          </p>
+          <h3 className={headingClass}>
+            So why not just use a mineral sunscreen to be safe?
+          </h3>
+          <p className="mt-6">
+            This is definitely an option. The downside is that mineral
+            sunscreens often leave a white cast and can feel thick or chalky.
+            Tinted versions help a lot with the white cast.
+          </p>
+          <p className="mt-6">
+            This information is meant to give you the facts needed to form a
+            mental model, which will help you make the best decision for you and
+            filter information effectively if you decide to do more research.
           </p>
         </FadeIn>
       </div>
