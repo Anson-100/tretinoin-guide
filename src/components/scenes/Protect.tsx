@@ -50,7 +50,8 @@ export default function Protect() {
             prevent moisture loss. Dry skin doesn&apos;t look good and is prone
             to irritation, sun damage, and inflammation. There are 3 main types
             of ingredients in moisturizers that get the job done: humectants,
-            emolients, and occlusives. Some moisturizers have all 3, some don&apos;t.
+            emolients, and occlusives. Some moisturizers have all 3, some
+            don&apos;t.
           </p>
           <ol role="list" className="mt-8 max-w-xl space-y-8">
             {protectPoints.map((point, i) => (
@@ -66,7 +67,24 @@ export default function Protect() {
                 </span>
               </li>
             ))}
-          </ol>
+          </ol>{" "}
+          <h3 className={headingClass}>
+            What kind of moisturizer is best? Lotion, gel, or cream?
+          </h3>
+          <p className="mt-6">
+            This is where some experimentation will come into play.{" "}
+            <span className="text-zinc-800 dark:text-zinc-300">Lotions</span>{" "}
+            are a great place to start because they often contain all 3 types of
+            moisturizing ingredients listed above.{" "}
+            <span className="text-zinc-800 dark:text-zinc-300">Gels</span> are
+            lighter weight and easier to apply, but often don&apos;t contain
+            emollients.{" "}
+            <span className="text-zinc-800 dark:text-zinc-300">Creams</span> are
+            denser in texture and usually contain more oils and occlusives, so
+            they&apos;re more protective and feel heavier. If you see some other
+            type of product you like, try it out, provided it isn&apos;t full of
+            fragrances.
+          </p>
           {/* ── Sunscreen ── */}
           <Badge color="emerald" className="mt-16 mb-4">
             Sunscreen
@@ -78,10 +96,13 @@ export default function Protect() {
             wrinkles, dark spots, uneven texture, and loss of firmness.
           </p>
           <p className="mt-6">
-            There are two types of UV rays. UVB rays burn the skin. UVA rays go
-            deeper and cause most of the long-term aging and they get through
-            clouds and windows. That&apos;s why you want a sunscreen labeled &ldquo;broad
-            spectrum,&rdquo; which means it protects against both.
+            <span className="text-zinc-800 dark:text-zinc-300">
+              There are two types of UV rays.
+            </span>{" "}
+            UVB rays burn the skin. UVA rays go deeper and cause most of the
+            long-term aging and they get through clouds and windows. That&apos;s
+            why you want a sunscreen labeled &ldquo;broad spectrum,&rdquo; which
+            means it protects against both.
           </p>
           <p className="mt-6">
             This matters even more on tretinoin. Tretinoin makes your skin more
@@ -90,22 +111,26 @@ export default function Protect() {
             morning, even on cloudy days.
           </p>
           <h3 className={headingClass}>
-            I&apos;ve heard sunscreen is unnecessary or even bad for you. Is there
-            any truth to this?
+            I&apos;ve heard sunscreen is unnecessary or even bad for you. Is
+            there any truth to this?
           </h3>
           <p className="mt-6">
-            Let&apos;s start with the facts. Sunlight damages the skin and causes
-            aging and this isn&apos;t debated or controversial. Sunscreen is a layer
-            of protection against that damage, so wearing it makes sense.
+            Let&apos;s start with the facts. Sunlight damages the skin and
+            causes aging and this isn&apos;t debated or controversial. Sunscreen
+            is a layer of protection against that damage, so wearing it makes
+            sense.
           </p>
           <p className="mt-6">
-            There are 2 types of sunscreens. Mineral sunscreens, made with zinc
-            oxide or titanium dioxide, sit on top of your skin and block a lot
-            of the harmful UV rays. Chemical sunscreens form a very light film
-            on the skin and absorb the rays before they penetrate deeper. These
-            include ingredients like avobenzone, oxybenzone, homosalate, and
-            octocrylene. The concern is that some of these ingredients get
-            absorbed into the bloodstream, which is also not controversial.
+            <span className="text-zinc-800 dark:text-zinc-300">
+              There are 2 types of sunscreens.
+            </span>{" "}
+            Mineral sunscreens, made with zinc oxide or titanium dioxide, sit on
+            top of your skin and block a lot of the harmful UV rays. Chemical
+            sunscreens form a very light film on the skin and absorb the rays
+            before they penetrate deeper. These include ingredients like
+            avobenzone, oxybenzone, homosalate, and octocrylene. The concern is
+            that some of these ingredients get absorbed into the bloodstream,
+            which is also not controversial.
           </p>
           <p className="mt-6">
             The controversy is over whether those absorbed ingredients actually

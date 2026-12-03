@@ -1,6 +1,7 @@
 import Image from "next/image";
 import {
   ArrowDownIcon,
+  ArrowTopRightOnSquareIcon,
   CheckIcon,
   InformationCircleIcon,
 } from "@heroicons/react/20/solid";
@@ -415,16 +416,30 @@ export default function Information() {
             choice.
           </p>
           {/* Square product photo on white, shown whole in a 16:9 frame (same frame as the videos). */}
-          <figure className="relative mt-10 aspect-video w-full overflow-hidden rounded-xl bg-white shadow-lg dark:brightness-85">
+          {/* Links to Amazon, with the same hover as the cleanser cards. */}
+          <a
+            href="https://www.amazon.com/Differin-Adapalene-prescription-strength-treatment/dp/B07ZTN5N1V?th=1"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Differin Adapalene Gel on Amazon (opens in a new tab)"
+            className="group relative mt-10 block aspect-video w-full overflow-hidden rounded-xl bg-white shadow-lg focus:outline-none dark:brightness-85"
+          >
             <Image
               alt="Differin Adapalene Gel 0.1% box and pump bottle"
               src="/images/differin-gel.jpg"
               fill
               sizes="(min-width: 768px) 768px, 100vw"
-              className="object-contain"
+              className="object-contain transition-transform duration-300 ease-out group-hover:scale-105 group-focus-visible:scale-105"
             />
-            <div className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-gray-900/10 ring-inset dark:ring-white/10" />
-          </figure>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute top-4 right-4 flex items-center gap-x-1.5 rounded-full bg-white/90 px-3 py-1 text-lg font-semibold text-sky-700 opacity-0 shadow-sm ring-1 ring-sky-700/20 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
+            >
+              <ArrowTopRightOnSquareIcon className="size-5" />
+              Amazon link
+            </span>
+            <span className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-gray-900/10 ring-inset dark:ring-white/10" />
+          </a>
           <h3 className={headingClass}>
             So what is the main takeaway before we move on?
           </h3>
@@ -436,7 +451,7 @@ export default function Information() {
             step 3, a moisturizer, a sunscreen, or a product that combines the
             two. Some suggestions are included in the sections below.
           </p>
-          {/* ── Template filler below ── */}
+          {/* ── Tretinoin photo, disabled for now ──
           <figure className="mt-16">
             <Image
               alt="Tube of tretinoin cream on a folded towel"
@@ -447,14 +462,15 @@ export default function Information() {
               // Portrait photo in a 16:9 frame: crop low so the tube stays in view.
               className="aspect-video rounded-xl bg-zinc-200 object-cover object-[50%_68%] dark:bg-zinc-800"
             />
-            {/* <figcaption className="mt-4 flex gap-x-2">
-            <InformationCircleIcon
-              aria-hidden="true"
-              className="mt-1.5 size-5 flex-none text-zinc-400 dark:text-zinc-600"
-            />
-            Faucibus commodo massa rhoncus, volutpat.
-          </figcaption> */}
+            <figcaption className="mt-4 flex gap-x-2">
+              <InformationCircleIcon
+                aria-hidden="true"
+                className="mt-1.5 size-5 flex-none text-zinc-400 dark:text-zinc-600"
+              />
+              Faucibus commodo massa rhoncus, volutpat.
+            </figcaption>
           </figure>
+          */}
         </FadeIn>
       </div>
     </section>
