@@ -1,4 +1,5 @@
 import Navbar from "@/components/Navbar";
+import ScrollMemory from "@/components/ScrollMemory";
 import Hero from "@/components/scenes/Hero";
 import Information from "@/components/scenes/Information";
 import Cleansers from "@/components/scenes/Cleansers";
@@ -8,6 +9,7 @@ import Tldr from "@/components/scenes/Tldr";
 export default function Home() {
   return (
     <>
+      <ScrollMemory />
       <Navbar />
       <main>
         <Hero />
