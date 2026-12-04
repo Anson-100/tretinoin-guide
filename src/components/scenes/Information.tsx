@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Image from "next/image";
 import {
   ArrowDownIcon,
@@ -6,6 +7,8 @@ import {
   InformationCircleIcon,
 } from "@heroicons/react/20/solid";
 import Badge from "@/components/Badge";
+import CellTurnover from "@/components/CellTurnover";
+import CollagenBoost from "@/components/CollagenBoost";
 import FadeIn from "@/components/FadeIn";
 import SectionBanner from "@/components/SectionBanner";
 
@@ -40,15 +43,6 @@ const retinoidEffects = [
 
 // Feed: how vitamin A derivatives convert in the skin, ending at the active form.
 const retinoidConversion = [
-  {
-    name: "Retinyl esters",
-    stepsAway: 3,
-    content:
-      "The weakest starting point, usually found in cheaper products. Your skin has to convert it to retinol, then retinaldehyde, then retinoic acid, losing strength every step of the way.",
-    availability: "Over-the-counter",
-    icon: ArrowDownIcon,
-    iconBackground: "bg-zinc-300 dark:bg-zinc-700",
-  },
   {
     name: "Retinol",
     stepsAway: 2,
@@ -250,29 +244,38 @@ export default function Information() {
             optimize the natural cell-turnover process your skin is doing
             anyway.
           </p>
-          <ol role="list" className="mt-8 max-w-xl space-y-8">
+          <ol role="list" className="mt-8 space-y-8">
             {retinoidEffects.map((effect, i) => (
-              <li key={effect.title} className="flex items-baseline gap-x-3">
-                <span className="w-5 flex-none text-lg font-semibold text-sky-600 dark:text-sky-400">
-                  {i + 1}
-                </span>
-                <span>
-                  <strong className="text-xl font-semibold text-zinc-800 dark:text-zinc-200">
-                    {effect.title}
-                  </strong>{" "}
-                  {effect.body}
-                </span>
-              </li>
+              <Fragment key={effect.title}>
+                <li className="flex max-w-xl items-baseline gap-x-3">
+                  <span className="w-5 flex-none text-lg font-semibold text-sky-600 dark:text-sky-400">
+                    {i + 1}
+                  </span>
+                  <span>
+                    <strong className="text-xl font-semibold text-zinc-800 dark:text-zinc-200">
+                      {effect.title}
+                    </strong>{" "}
+                    {effect.body}
+                  </span>
+                </li>
+                {/* Collagen animation sits right under "Boost collagen production." at full width. */}
+                {i === 0 && (
+                  <li className="pt-2">
+                    <CollagenBoost />
+                  </li>
+                )}
+              </Fragment>
             ))}
           </ol>
+          <CellTurnover className="mt-10" />
           <h3 className={headingClass}>
             Ok, if there are so many over-the-counter retinoid options, why go
             through the trouble of getting a Tretinoin prescription?
           </h3>
           <p className="mt-6">
-            Retinoids are available in 4 main forms: retinyl esters, retinol,
-            retinaldehyde, and retinoic acid. Pretty much every over-the-counter
-            product is either a retinyl ester, retinol, or retinaldehyde. They
+            Retinoids are available in 3 main forms: retinol, retinaldehyde,
+            and retinoic acid. Pretty much every over-the-counter product is
+            either retinol or retinaldehyde. They
             can do some good, but their strength is weakened by each conversion
             step required to activate them. Might as well get straight to the
             point and put the activated version on your face and neck to get the
@@ -311,11 +314,11 @@ export default function Information() {
                           : `${stage.stepsAway} step${stage.stepsAway > 1 ? "s" : ""} away`}
                       </span>
                       <div className="flex gap-x-1" aria-hidden="true">
-                        {[0, 1, 2, 3].map((n) => (
+                        {[0, 1, 2].map((n) => (
                           <span
                             key={n}
                             className={`h-2 w-4 rounded-sm ${
-                              n < 4 - stage.stepsAway
+                              n < 3 - stage.stepsAway
                                 ? stage.stepsAway === 0
                                   ? "bg-sky-600 dark:bg-sky-500"
                                   : "bg-zinc-500 dark:bg-zinc-400"
