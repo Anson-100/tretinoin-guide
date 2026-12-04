@@ -1,8 +1,7 @@
-import Image from "next/image";
 import { HandThumbDownIcon, HandThumbUpIcon } from "@heroicons/react/24/solid";
-import { ArrowTopRightOnSquareIcon } from "@heroicons/react/20/solid";
 import Badge from "@/components/Badge";
 import FadeIn from "@/components/FadeIn";
+import ProductCards, { type Product } from "@/components/ProductCards";
 import SectionBanner from "@/components/SectionBanner";
 
 // Step 1 = Cleanse, so this section's accent is amber (hero step color).
@@ -21,7 +20,7 @@ const cleanserPoints = [
 ];
 
 // Product cards at the bottom of the section.
-const cleanserOptions = [
+const cleanserOptions: Product[] = [
   {
     label: "Mildest option",
     name: "CeraVe Hydrating Facial Cleanser",
@@ -162,55 +161,7 @@ export default function Cleansers() {
           </p>
         </FadeIn>
 
-        {/* Product cards: wider than the text column, info sits inside the photo. */}
-        <FadeIn className="mx-auto mt-16 grid max-w-2xl auto-rows-fr grid-cols-1 gap-8 sm:mt-20 lg:max-w-7xl lg:grid-cols-3">
-          {cleanserOptions.map((option) => (
-            <article
-              key={option.name}
-              className="group relative isolate flex flex-col justify-end overflow-hidden rounded-xl bg-white px-8 shadow-lg pt-80 dark:brightness-85 pb-8 sm:pt-96"
-            >
-              <Image
-                alt={option.name}
-                src={option.image}
-                fill
-                sizes="(min-width: 1024px) 400px, (min-width: 672px) 672px, 100vw"
-                // Hover/keyboard focus: photo zooms in slightly.
-                className="-z-10 object-contain transition-transform duration-300 ease-out group-focus-within:scale-105 group-hover:scale-105"
-              />
-              {/* "Amazon link" pill that fades in on hover/focus. */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute top-4 right-4 flex items-center gap-x-1.5 rounded-full bg-white/90 px-3 py-1 text-lg font-semibold text-amber-700 opacity-0 shadow-sm ring-1 ring-amber-700/20 transition-opacity duration-300 group-focus-within:opacity-100 group-hover:opacity-100"
-              >
-                <ArrowTopRightOnSquareIcon className="size-5" />
-                Amazon link
-              </span>
-              {/* Short amber fade so the dark text stays readable over the bottle. */}
-              <div className="absolute inset-0 -z-10 bg-linear-to-t from-amber-100 from-15% via-amber-50/80 via-30% to-transparent to-45%" />
-              {/* Same ring as the hero step tiles. */}
-              <div className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-gray-900/10 ring-inset dark:ring-white/10" />
-
-              {/* Card is always white, so no dark: variants; amber-700 for contrast on white. */}
-              <p className="text-lg font-semibold text-amber-700">
-                {option.label}
-              </p>
-              <h4 className="mt-1 text-xl font-semibold text-zinc-900">
-                {/* The span stretches the link over the whole tile. */}
-                <a
-                  href={option.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${option.name} on Amazon (opens in a new tab)`}
-                  className="focus:outline-none"
-                >
-                  <span className="absolute inset-0" />
-                  {option.name}
-                </a>
-              </h4>
-              <p className="mt-2 text-lg/7 text-zinc-700">{option.info}</p>
-            </article>
-          ))}
-        </FadeIn>
+        <ProductCards products={cleanserOptions} color="amber" />
       </div>
     </section>
   );

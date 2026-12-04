@@ -25,6 +25,30 @@ export default function Tldr() {
               />
               Use Tretinoin.
             </h2>
+            <p className="mt-10 text-lg font-medium text-pretty text-zinc-700 sm:text-xl/8 dark:text-zinc-300">
+              {/* Good habits in blue (sky), bad ones in orange. */}
+              Skincare goes hand in hand with the rest of your health. Nothing
+              will make your skin look good if you aren&apos;t drinking enough{" "}
+              <span className="text-sky-600 dark:text-sky-400">water</span>,
+              getting decent{" "}
+              <span className="text-sky-600 dark:text-sky-400">sleep</span>,
+              eating relatively{" "}
+              <span className="text-sky-600 dark:text-sky-400">clean</span>, and
+              avoiding excessive amounts of{" "}
+              <span className="text-orange-600 dark:text-orange-400">
+                drugs and alcohol
+              </span>
+              , or if you have{" "}
+              <span className="text-orange-600 dark:text-orange-400">
+                vitamin and mineral deficiencies
+              </span>
+              .
+            </p>
+            <p className="mt-6 text-lg font-medium text-pretty text-zinc-700 sm:text-xl/8 dark:text-zinc-300">
+              The skin is the largest organ in your body, weighing around 8 lbs
+              in most people, and everything you are doing right and doing wrong
+              will show up in your complexion.
+            </p>
             {/* <p className="mt-8 text-lg font-medium text-pretty text-zinc-700 sm:text-xl/8 dark:text-zinc-300">
               Tretinoin is a powerful product that requires a prescription and
               anyone who uses it needs to exercise caution. Discuss with your

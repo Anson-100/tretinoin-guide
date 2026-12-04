@@ -1,8 +1,84 @@
 import Badge from "@/components/Badge";
 import FadeIn from "@/components/FadeIn";
+import ProductCards, { type Product } from "@/components/ProductCards";
 import SectionBanner from "@/components/SectionBanner";
 
 // Step 3 = Protect, so this section's accent is emerald (hero step color).
+
+// Product cards at the bottom of the section (same tiles as Cleansers),
+// split into groups: daytime all-in-one, separate products, nighttime.
+const productGroups: { title: string; intro: string; products: Product[] }[] = [
+  {
+    title: "Daytime, all in one",
+    intro:
+      "Moisturizers with SPF built in so step 3 is a single product in the morning.",
+    products: [
+      {
+        label: "Best all-around option",
+        name: "CeraVe AM Facial Moisturizing Lotion",
+        info: "Moisturizer and broad-spectrum sunscreen in one. Comes in SPF 30 or 50.",
+        image: "/images/cerave-am-spf30.jpg",
+        // Tile opens SPF 30; the button opens SPF 50.
+        href: "https://www.amazon.com/dp/B00F97FHAW?th=1",
+        otherLinks: [
+          {
+            label: "SPF 50 version",
+            href: "https://www.amazon.com/dp/B0CTTDLQF3?th=1",
+          },
+        ],
+      },
+      {
+        label: "Lighter option",
+        name: "CeraVe Ultra-Light Moisturizing Lotion SPF 30",
+        info: "A lightweight daily moisturizer with broad-spectrum SPF 30, so step 3 is one product.",
+        image: "/images/cerave-ultra-light-lotion-spf30.jpg",
+        href: "https://www.amazon.com/CeraVe-Ultra-Light-Lotion-Moisturizer-Sunscreen/dp/B077TQR6ZW",
+      },
+    ],
+  },
+  {
+    title: "Separate products",
+    intro:
+      "If you'd rather keep moisturizer and sunscreen separate, use these two together in the morning. The gel works well on its own at night, too.",
+    products: [
+      {
+        label: "Moisturizer by itself",
+        name: "CeraVe Ultra-Light Moisturizing Gel",
+        info: "A weightless, fast-absorbing gel with ceramides, niacinamide, and hyaluronic acid. No SPF, so pair it with a sunscreen.",
+        image: "/images/cerave-ultra-light-moisturizing-gel.jpg",
+        href: "https://www.amazon.com/CeraVe-Ultra-Light-Moisturizing-Moisturizer-Niacinamide/dp/B0C7HHKH3G?th=1",
+      },
+      {
+        label: "Sunscreen by itself",
+        name: "CeraVe Invisible Mineral Sunscreen SPF 50",
+        info: "A mineral sunscreen made to go on without a white cast, with ceramides and niacinamide.",
+        image: "/images/cerave-invisible-mineral-sunscreen.jpg",
+        href: "https://www.amazon.com/CeraVe-Invisible-Sunscreen-Sensitive-Niacinamide/dp/B0FXNHDWM7?th=1",
+      },
+    ],
+  },
+  {
+    title: "Nighttime",
+    intro:
+      "Lightweight moisturizers for before you go to bed. If your skin is dry at the end of the day, which is good possibility, apply these before or after applying tretinoin at night. Pair one of these with one of the daytime options above.",
+    products: [
+      {
+        label: "For extra moisture at night",
+        name: "CeraVe Hydrating HA Water Gel",
+        info: "A hydrating gel with hyaluronic acid and ceramides.",
+        image: "/images/cerave-ha-water-gel.png",
+        href: "https://www.amazon.com/CeraVe-Hydrating-Hyaluronic-Water-Moisturizer/dp/B0GP36H691",
+      },
+      {
+        label: "For nighttime",
+        name: "CeraVe PM Facial Moisturizing Lotion",
+        info: "An ultra-lightweight night moisturizer with ceramides, niacinamide, and hyaluronic acid.",
+        image: "/images/cerave-pm-lotion.png",
+        href: "https://www.amazon.com/CeraVe-Facial-Moisturizing-Lotion-Lightweight/dp/B00365DABC?th=1",
+      },
+    ],
+  },
+];
 
 // Numbered list, like the retinoid effects list.
 const protectPoints = [
@@ -50,7 +126,7 @@ export default function Protect() {
             prevent moisture loss. Dry skin doesn&apos;t look good and is prone
             to irritation, sun damage, and inflammation. There are 3 main types
             of ingredients in moisturizers that get the job done: humectants,
-            emolients, and occlusives. Some moisturizers have all 3, some
+            emollients, and occlusives. Some moisturizers have all 3, some
             don&apos;t.
           </p>
           <ol role="list" className="mt-8 max-w-xl space-y-8">
@@ -84,6 +160,10 @@ export default function Protect() {
             they&apos;re more protective and feel heavier. If you see some other
             type of product you like, try it out, provided it isn&apos;t full of
             fragrances.
+          </p>
+          <p className="mt-6">
+            Most moisturizer-plus-SPF combos are lotions. You can find gels and
+            creams with sunscreen too, but they&apos;re less common.
           </p>
           {/* ── Sunscreen ── */}
           <Badge color="emerald" className="mt-16 mb-4">
@@ -152,7 +232,31 @@ export default function Protect() {
             mental model, which will help you make the best decision for you and
             filter information effectively if you decide to do more research.
           </p>
+          <h3 className={headingClass}>Some good options</h3>
+          <p className="mt-6">
+            The simplest route is a moisturizer with SPF built in, so step 3 is
+            a single product. If you&apos;d rather keep them separate, pair a
+            moisturizer with a sunscreen. Any of these will work well alongside
+            Tretinoin.
+          </p>
         </FadeIn>
+
+        {productGroups.map((group) => (
+          <div key={group.title}>
+            {/* Group heading + note in the text column, then its tiles. */}
+            <FadeIn className="mx-auto mt-20 max-w-3xl text-lg/8 text-zinc-700 dark:text-zinc-400">
+              <h4 className="text-2xl font-semibold tracking-tight text-pretty text-zinc-800 dark:text-zinc-200">
+                {group.title}
+              </h4>
+              <p className="mt-4">{group.intro}</p>
+            </FadeIn>
+            <ProductCards
+              products={group.products}
+              color="emerald"
+              className="mt-10"
+            />
+          </div>
+        ))}
       </div>
     </section>
   );
