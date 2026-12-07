@@ -1,0 +1,366 @@
+"use client";
+
+import { useEffect, useState, type ReactNode } from "react";
+import Image from "next/image";
+import { motion, useReducedMotion } from "motion/react";
+import { CheckIcon } from "@heroicons/react/20/solid";
+import { QuestionMarkCircleIcon } from "@heroicons/react/24/outline";
+import { cleanserOptions, productGroups } from "@/data/products";
+
+/**
+ * "Your routine" picker in the TLDR: the 3 hero step tiles, staggered the same
+ * way. Tapping a product badge under a tile checks it and flips the tile to
+ * show that product. Step 3 can hold two products (two tiles), within rules.
+ */
+
+type Option = {
+  name: string;
+  /** Shorter name for the badge. */
+  short: string;
+  image: string;
+  /** Background behind the photo (matches the photo's backdrop). */
+  bg: string;
+  /** Fill the tile (crop) instead of showing the whole photo. */
+  cover?: boolean;
+};
+
+// Step 3 product kinds, used for the "which two" rules.
+type Kind = "day" | "moisturizer" | "sunscreen" | "night";
+
+const toOption = (p: { name: string; image: string }): Option => ({
+  name: p.name,
+  short: p.name.replace(/^CeraVe /, ""),
+  image: p.image,
+  bg: "bg-white",
+});
+
+const cleanse: Option[] = cleanserOptions.map(toOption);
+
+const treat: Option[] = [
+  {
+    name: "Tretinoin",
+    short: "Tretinoin",
+    // Same photo as the hero's step 2 tile.
+    image: "/images/tretinoin-cream.jpg",
+    bg: "bg-[#d0d4d8]",
+  },
+  {
+    name: "Differin Gel",
+    short: "Differin",
+    image: "/images/differin-gel.jpg",
+    bg: "bg-white",
+  },
+];
+
+// Same groups as the Protect section: daytime all-in-one, separate, nighttime.
+const protectGroups = productGroups.map((group, g) => ({
+  title: group.title,
+  options: group.products.map((p, i) => ({
+    ...toOption(p),
+    kind: (g === 0
+      ? "day"
+      : g === 1
+        ? i === 0
+          ? "moisturizer"
+          : "sunscreen"
+        : "night") as Kind,
+  })),
+}));
+const protect = protectGroups.flatMap((g) => g.options);
+const kindOf = (name: string) => protect.find((o) => o.name === name)?.kind;
+
+// Two step 3 products can go together only as an all-in-one (day) plus a night
+// moisturizer, or as the separate moisturizer plus sunscreen. Picking one that
+// doesn't fit replaces the one(s) it conflicts with.
+const fitsWith = (a: Kind, b: Kind) =>
+  (a === "day" && b === "night") ||
+  (a === "night" && b === "day") ||
+  (a === "moisturizer" && b === "sunscreen") ||
+  (a === "sunscreen" && b === "moisturizer");
+
+const kindOrder: Kind[] = ["day", "moisturizer", "sunscreen", "night"];
+
+function toggleProtect(selected: string[], name: string): string[] {
+  if (selected.includes(name)) return selected.filter((n) => n !== name);
+  const kind = kindOf(name)!;
+  const kept = selected.filter((n) => fitsWith(kindOf(n)!, kind));
+  // Morning first, night last.
+  return [...kept, name].sort(
+    (a, b) => kindOrder.indexOf(kindOf(a)!) - kindOrder.indexOf(kindOf(b)!),
+  );
+}
+
+// Full class strings per step color so Tailwind can see them.
+const accents = {
+  amber: {
+    number: "text-amber-600 dark:text-amber-400",
+    badge:
+      "text-amber-700 ring-amber-600/30 hover:bg-amber-500/10 focus-visible:outline-amber-600 dark:text-amber-400 dark:ring-amber-400/30",
+    selected: "bg-amber-500/20 ring-amber-500/70 dark:ring-amber-400/70",
+  },
+  sky: {
+    number: "text-sky-600 dark:text-sky-400",
+    badge:
+      "text-sky-700 ring-sky-600/30 hover:bg-sky-500/10 focus-visible:outline-sky-600 dark:text-sky-400 dark:ring-sky-400/30",
+    selected: "bg-sky-500/20 ring-sky-500/70 dark:ring-sky-400/70",
+  },
+  emerald: {
+    number: "text-emerald-600 dark:text-emerald-400",
+    badge:
+      "text-emerald-700 ring-emerald-600/30 hover:bg-emerald-500/10 focus-visible:outline-emerald-600 dark:text-emerald-400 dark:ring-emerald-400/30",
+    selected: "bg-emerald-500/20 ring-emerald-500/70 dark:ring-emerald-400/70",
+  },
+};
+type Accent = keyof typeof accents;
+
+const STORAGE_KEY = "routine";
+
+type Routine = { cleanse: string | null; treat: string | null; protect: string[] };
+const emptyRoutine: Routine = { cleanse: null, treat: null, protect: [] };
+
+const findOption = (name: string | null) =>
+  [...cleanse, ...treat, ...protect].find((o) => o.name === name) ?? null;
+
+/** One face of a tile: the product photo, or a "?" when nothing is picked. */
+function Face({ option, back }: { option: Option | null; back?: boolean }) {
+  return (
+    <div
+      // White product photos: dim the whole face in dark mode so the white
+      // around the photo matches the dimmed photo.
+      className={`absolute inset-0 flex items-center justify-center overflow-hidden rounded-xl shadow-lg backface-hidden ${option ? option.bg : "bg-white dark:bg-taupe-900"} ${option?.bg === "bg-white" ? "dark:brightness-85" : ""} ${back ? "rotate-y-180" : ""}`}
+    >
+      {option ? (
+        <Image
+          src={option.image}
+          alt={option.name}
+          fill
+          sizes="176px"
+          className={option.cover ? "object-cover" : "object-contain"}
+        />
+      ) : (
+        <QuestionMarkCircleIcon
+          aria-hidden="true"
+          className="size-10 text-zinc-400 sm:size-16 dark:text-zinc-500"
+        />
+      )}
+      {/* Same ring as the hero step tiles. */}
+      <div className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-gray-900/10 ring-inset dark:ring-white/10" />
+    </div>
+  );
+}
+
+/** A tile that flips over to reveal each new pick (or the "?" again). */
+function FlipTile({ option }: { option: Option | null }) {
+  const reduceMotion = useReducedMotion();
+  // Two faces; every change flips the tile and draws the new pick on the face
+  // that ends up showing.
+  const [tile, setTile] = useState({
+    flips: 0,
+    faces: [option, null] as (Option | null)[],
+    shown: option?.name ?? null,
+  });
+  const name = option?.name ?? null;
+  if (name !== tile.shown) {
+    const flips = tile.flips + 1;
+    const faces = [...tile.faces];
+    faces[flips % 2] = option;
+    setTile({ flips, faces, shown: name });
+  }
+
+  return (
+    <div className="min-w-0 max-w-44 flex-1 perspective-[1000px]">
+      <motion.div
+        className="relative aspect-2/3 w-full transform-3d"
+        animate={{ rotateY: tile.flips * 180 }}
+        transition={
+          reduceMotion ? { duration: 0 } : { duration: 0.6, ease: "easeInOut" }
+        }
+      >
+        <Face option={tile.faces[0]} />
+        <Face option={tile.faces[1]} back />
+      </motion.div>
+    </div>
+  );
+}
+
+function OptionBadge({
+  option,
+  selected,
+  accent,
+  onClick,
+}: {
+  option: Option;
+  selected: boolean;
+  accent: Accent;
+  onClick: () => void;
+}) {
+  const a = accents[accent];
+  return (
+    <button
+      type="button"
+      aria-pressed={selected}
+      onClick={onClick}
+      className={`flex cursor-pointer items-center gap-x-1 rounded-full px-3 py-1 text-left text-base font-medium ring-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${a.badge} ${selected ? a.selected : ""}`}
+    >
+      {selected && <CheckIcon aria-hidden="true" className="size-5 flex-none" />}
+      {option.short}
+    </button>
+  );
+}
+
+function StepColumn({
+  number,
+  label,
+  accent,
+  className,
+  tiles,
+  children,
+}: {
+  number: number;
+  label: string;
+  accent: Accent;
+  className: string;
+  tiles: (Option | null)[];
+  children: ReactNode;
+}) {
+  return (
+    <div className={className}>
+      <div className="flex gap-4">
+        {tiles.map((option, i) => (
+          <FlipTile key={i} option={option} />
+        ))}
+      </div>
+      <div className="mt-4 flex items-baseline gap-2">
+        <span
+          className={`text-5xl font-semibold tracking-tight ${accents[accent].number}`}
+        >
+          {number}
+        </span>
+        <span className="text-xl font-semibold text-zinc-900 dark:text-zinc-100">
+          {label}
+        </span>
+      </div>
+      <div className="mt-6">{children}</div>
+    </div>
+  );
+}
+
+export default function RoutineBuilder() {
+  const [routine, setRoutine] = useState<Routine>(emptyRoutine);
+
+  // Restore saved picks (after mount, so server and client render the same).
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "null");
+        if (saved) {
+          setRoutine({
+            cleanse: findOption(saved.cleanse) ? saved.cleanse : null,
+            treat: findOption(saved.treat) ? saved.treat : null,
+            protect: Array.isArray(saved.protect)
+              ? saved.protect.filter((n: string) => kindOf(n))
+              : [],
+          });
+        }
+      } catch {
+        // Ignore bad saved data.
+      }
+    });
+    return () => cancelAnimationFrame(id);
+  }, []);
+
+  const update = (next: Routine) => {
+    setRoutine(next);
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // Storage unavailable (e.g. private mode): picks just won't persist.
+    }
+  };
+
+  const pickOne = (key: "cleanse" | "treat", name: string) =>
+    update({ ...routine, [key]: routine[key] === name ? null : name });
+
+  const protectTiles = routine.protect.length
+    ? routine.protect.map(findOption)
+    : [null];
+
+  return (
+    <div className="mx-auto grid max-w-2xl grid-cols-1 gap-16 lg:max-w-7xl lg:grid-cols-3 lg:gap-8">
+      {/* Staggered like the hero tiles: steps rise left to right. */}
+      <StepColumn
+        number={1}
+        label="Cleanse"
+        accent="amber"
+        className="lg:pt-36"
+        tiles={[findOption(routine.cleanse)]}
+      >
+        <div className="flex flex-wrap gap-2">
+          {cleanse.map((o) => (
+            <OptionBadge
+              key={o.name}
+              option={o}
+              accent="amber"
+              selected={routine.cleanse === o.name}
+              onClick={() => pickOne("cleanse", o.name)}
+            />
+          ))}
+        </div>
+      </StepColumn>
+
+      <StepColumn
+        number={2}
+        label="Treat"
+        accent="sky"
+        className="lg:pt-18"
+        tiles={[findOption(routine.treat)]}
+      >
+        <div className="flex flex-wrap gap-2">
+          {treat.map((o) => (
+            <OptionBadge
+              key={o.name}
+              option={o}
+              accent="sky"
+              selected={routine.treat === o.name}
+              onClick={() => pickOne("treat", o.name)}
+            />
+          ))}
+        </div>
+      </StepColumn>
+
+      <StepColumn
+        number={3}
+        label="Protect"
+        accent="emerald"
+        className=""
+        tiles={protectTiles}
+      >
+        <div className="space-y-4">
+          {protectGroups.map((group) => (
+            <div key={group.title}>
+              <p className="mb-2 text-base font-semibold text-zinc-700 dark:text-zinc-300">
+                {group.title}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {group.options.map((o) => (
+                  <OptionBadge
+                    key={o.name}
+                    option={o}
+                    accent="emerald"
+                    selected={routine.protect.includes(o.name)}
+                    onClick={() =>
+                      update({
+                        ...routine,
+                        protect: toggleProtect(routine.protect, o.name),
+                      })
+                    }
+                  />
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </StepColumn>
+    </div>
+  );
+}

@@ -1,7 +1,8 @@
 import { HandThumbDownIcon, HandThumbUpIcon } from "@heroicons/react/24/solid";
 import Badge from "@/components/Badge";
 import FadeIn from "@/components/FadeIn";
-import ProductCards, { type Product } from "@/components/ProductCards";
+import ProductCards from "@/components/ProductCards";
+import { cleanserOptions } from "@/data/products";
 import SectionBanner from "@/components/SectionBanner";
 
 // Step 1 = Cleanse, so this section's accent is amber (hero step color).
@@ -16,31 +17,6 @@ const cleanserPoints = [
     title: "Mechanical exfoliation.",
     good: false,
     body: "This is the process of exfoliating with an abrasive material to remove dirt and loosen up dead skin cells clinging to the skin's outer surface. This absolutely causes damage to the skin on your face and neck and any cleanser with exfoliating beads or the word 'scrub' on the label should be avoided because they are basically liquid sandpaper. ",
-  },
-];
-
-// Product cards at the bottom of the section.
-const cleanserOptions: Product[] = [
-  {
-    label: "Mildest option",
-    name: "CeraVe Hydrating Facial Cleanser",
-    info: "A non-foaming cleanser with ceramides and hyaluronic acid. About as gentle as it gets.",
-    image: "/images/cerave-hydrating-facial-cleanser.jpg",
-    href: "https://www.amazon.com/CeraVe-Hydrating-Facial-Cleanser-Fragrance/dp/B01MSSDEPK?th=1",
-  },
-  {
-    label: "Mild, with an exfoliant",
-    name: "CeraVe Renewing SA Cleanser",
-    info: "Contains salicylic acid, a chemical exfoliant, while still being mild.",
-    image: "/images/cerave-renewing-sa-cleanser-bottle.jpg",
-    href: "https://www.amazon.com/dp/B00U1YCRD8",
-  },
-  {
-    label: "If you wear makeup",
-    name: "CeraVe Hydrating Foaming Oil Cleanser",
-    info: "An oil-infused cleanser that foams up and breaks down makeup and sunscreen.",
-    image: "/images/cerave-foaming-oil-cleanser.jpg",
-    href: "https://www.amazon.com/dp/B0C7J7CWBN",
   },
 ];
 
@@ -83,8 +59,11 @@ export default function Cleansers() {
             remove dead skin cells from the outer layer of the skin.
           </p>
           <p className="mt-6">
-            The key word when cleansing the skin on the face and neck is
-            &ldquo;gentle&rdquo;. Relaxed, circular motions with the tips of
+            The key word when cleansing the skin on the face and neck is{" "}
+            <span className="font-semibold text-zinc-800 dark:text-zinc-300">
+              &ldquo;gentle&rdquo;
+            </span>
+            . Relaxed, circular motions with the tips of
             your fingers. No scrubbing, no abrasive loofah, no products with
             scrubbing beads or{" "}
             <a

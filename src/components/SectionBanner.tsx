@@ -20,15 +20,27 @@ const stepStyles = {
 const blobClipPath =
   "polygon(74.8% 41.9%, 97.2% 73.2%, 100% 34.9%, 92.5% 0.4%, 87.5% 0%, 75% 28.6%, 58.5% 54.6%, 50.1% 56.8%, 46.9% 44%, 48.3% 17.4%, 24.7% 53.9%, 0% 27.9%, 11.9% 74.2%, 24.9% 54.1%, 68.6% 100%, 74.8% 41.9%)";
 
+// Accents for sections that aren't a step.
+const otherStyles = {
+  orange: {
+    text: "text-orange-600 dark:text-orange-400",
+    blob: "from-orange-300 to-orange-600",
+  },
+};
+
 export default function SectionBanner({
   step,
   title,
+  color,
 }: {
   // No step (e.g. TLDR): just the title, with the site's sky accent.
   step?: 1 | 2 | 3;
   title: string;
+  /** Accent for a non-step section (e.g. Scams). Ignored when `step` is set. */
+  color?: keyof typeof otherStyles;
 }) {
-  const styles = stepStyles[step ?? 2];
+  const styles =
+    !step && color ? otherStyles[color] : stepStyles[step ?? 2];
 
   return (
     <div className="relative isolate flex items-center justify-center overflow-hidden px-6 py-3 sm:px-3.5">

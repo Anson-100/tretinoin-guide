@@ -6,6 +6,7 @@ const colors = {
   amber: "text-amber-600 ring-amber-500/60 bg-amber-500/20 dark:text-amber-500",
   emerald: "text-emerald-600 ring-emerald-500/60 bg-emerald-500/20 dark:text-emerald-500",
   red: "text-red-600 ring-red-500/60 bg-red-500/20 dark:text-red-500",
+  orange: "text-orange-600 ring-orange-500/60 bg-orange-500/20 dark:text-orange-500",
 };
 
 export type BadgeColor = keyof typeof colors;

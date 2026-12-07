@@ -80,7 +80,20 @@ const links: NavLink[] = [
   },
   {
     id: "tldr",
-    label: "TLDR/conclusion",
+    label: "TLDR",
+    icon: (
+      <svg {...iconProps}>
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z"
+        />
+      </svg>
+    ),
+  },
+  {
+    id: "conclusion",
+    label: "Conclusion",
     icon: (
       <svg {...iconProps}>
         <path
@@ -210,7 +223,7 @@ export default function Navbar() {
   const isActive = (id: string) => activeId === id;
 
   const desktopLinkClass = (id: string) =>
-    `flex items-center justify-center mt-1 pb-1 px-1 mx-2 border-b-2 font-semibold text-zinc-900 dark:text-zinc-100 transition-colors ${
+    `flex items-center justify-center whitespace-nowrap mt-1 pb-1 px-1 mx-2 border-b-2 font-semibold text-zinc-900 dark:text-zinc-100 transition-colors ${
       isActive(id)
         ? "border-sky-600 dark:border-sky-500"
         : "border-transparent hover:border-zinc-300 dark:hover:border-zinc-700"
@@ -268,7 +281,7 @@ export default function Navbar() {
           </a>
 
           {/* RIGHT SIDE — desktop */}
-          <div className="hidden items-center gap-4 pl-4 lg:flex">
+          <div className="hidden items-center gap-4 pl-4 xl:flex">
             {links.map(renderDesktopLink)}
             <DarkModeToggle />
           </div>
@@ -276,7 +289,7 @@ export default function Navbar() {
           {/* RIGHT SIDE — mobile */}
           <div
             ref={navButtonsRef}
-            className="flex items-center justify-center gap-4 lg:hidden"
+            className="flex items-center justify-center gap-4 xl:hidden"
           >
             <DarkModeToggle />
             <button

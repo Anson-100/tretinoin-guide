@@ -16,7 +16,7 @@ const points = [
   {
     title: "Cleanse.",
     color: "text-amber-600 dark:text-amber-400",
-    body: "Pollution in the air, dirty pillowcases (as mentioned above), touching our face after touching everything else. As a result of going about our business and traveling to our destinations, our skin gets dirty. We need to clean it with a cleanser of some sort.",
+    body: "Pollution in the air, dirty pillowcases (as mentioned above), touching our face after touching everything else. As a result of going about our business and traveling to our destinations, our skin gets dirty. It must be cleaned with a cleanser that is both gentle and effective.",
   },
   {
     title: "Treat.",
@@ -37,7 +37,7 @@ const retinoidEffects = [
   },
   {
     title: "Speed up cell turnover.",
-    body: "The outer layer of your skin is always renewing itself. New cells form underneath, rise to the surface, and the old cells slough off onto your clothes or bedding or go down the shower drain. When this process is sluggish or uneven, dead cells build up on the surface and stick together inside pores. The result is clogs, breakouts, rough texture, and a dull complexion. Retinoids speed up and normalize this cycle, which keeps pores clear and skin smoother and brighter. Faster turnover also means pigmented cells shed sooner, so dark spots, uneven tone, and leftover acne marks fade faster.",
+    body: "The outer layer of your skin is always renewing itself. New cells form underneath, rise to the surface, and the old cells slough off onto your clothes or bedding or go down the shower drain. When this process is sluggish or uneven, dead cells build up on the surface and stick together inside pores. The result is clogs, breakouts, rough texture, and a dull complexion. Retinoids speed up and optimize this cycle, which keeps pores clear and skin smoother and brighter. Faster turnover also means pigmented cells shed sooner, so dark spots, uneven tone, and leftover acne marks fade faster.",
   },
 ];
 
@@ -81,7 +81,7 @@ const tretinoinWarnings = [
 
   {
     title: "Use Tretinoin at night.",
-    body: "Tretinoin gets broken down by the sun, so don't waste it by using it in the morning. Tretinoin also makes your skin much more sensitive to sunlight. This makes the collagen in your skin more vulnerable to breakdown and you are taking Tretinoin to help your body make more. Don't get sun damage and don't cancel out one of the two primary benefits of this product.",
+    body: "Use a pea-sized amount for your whole face on dry skin, starting every 2nd or 3rd night and working up to nightly. Tretinoin gets broken down by the sun, so don't waste it by using it in the morning. Tretinoin also makes your skin much more sensitive to sunlight. This makes the collagen in your skin more vulnerable to breakdown and you are taking Tretinoin to help your body make more. Don't get sun damage and don't cancel out one of the two primary benefits of this product.",
   },
   {
     title: "Use sunscreen.",
@@ -119,7 +119,14 @@ export default function Information() {
             of other products that support it.
           </p>
           <p className="mt-8 text-xl/8 dark:text-zinc-300">
-            I&apos;ve watched dozens of hours of skincare videos and tried
+            I&apos;ve been to many appointments with several dermatologists. I always
+            left with a prescription of some sort, antibiotics included, but
+            never with a clear explanation. Each one felt like it was supposed
+            to be a magic fix. Nobody told me it was meant to be one piece of a
+            simple, consistent routine, or how to actually use it.
+          </p>
+          <p className="mt-8 text-xl/8 dark:text-zinc-300">
+            I&apos;ve also watched dozens of hours of skincare videos and tried
             dozens of products. As you can probably imagine, many of these
             videos were dumb and many of the products I tried weren&apos;t very
             effective, despite some of them being quite pricey.
@@ -155,11 +162,12 @@ export default function Information() {
             I use them?
           </h3>
           <p className="mt-6">
-            Visually scanning the selection at Walmart or Ulta or Target can
-            make your brain hurt. How do you know what you need, what you
-            don&apos;t need, and what all of these products do? Well, just
-            remember, since any skincare routine has 3 steps, every product out
-            there falls into one of 3 main categories.
+            Visually scanning the selection at Walmart or Target or Ulta can
+            make your brain hurt and asking someone who works at the latter for
+            advice or recommendations can make things even worse. How do you
+            know what you need, what you don&apos;t need, and what all of these
+            products do? Well, just remember, since any skincare routine has 3
+            steps, every product out there falls into one of 3 main categories.
           </p>
           {/* Video: 16:9 at every width, framed like the hero step tiles. */}
           <figure className="relative mt-10 aspect-video w-full overflow-hidden rounded-xl bg-taupe-900 shadow-lg">
@@ -273,13 +281,12 @@ export default function Information() {
             through the trouble of getting a Tretinoin prescription?
           </h3>
           <p className="mt-6">
-            Retinoids are available in 3 main forms: retinol, retinaldehyde,
-            and retinoic acid. Pretty much every over-the-counter product is
-            either retinol or retinaldehyde. They
-            can do some good, but their strength is weakened by each conversion
-            step required to activate them. Might as well get straight to the
-            point and put the activated version on your face and neck to get the
-            full effects.
+            Retinoids are available in 3 main forms: retinol, retinaldehyde, and
+            retinoic acid. Pretty much every over-the-counter product is either
+            retinol or retinaldehyde. They can do some good, but their strength
+            is weakened by each conversion step required to activate them. Might
+            as well get straight to the point and put the activated version on
+            your face and neck to get the full effects.
           </p>
           <ul role="list" className="mt-10">
             {retinoidConversion.map((stage, stageIdx) => (
@@ -372,7 +379,7 @@ export default function Information() {
             very noticeable improvements.
           </p>
           <h3 className={headingClass}>
-            What else do I need to know? Anything to watch out for?
+            How do I use it? Anything to watch out for?
           </h3>
           <p className="mt-6">
             Apply Tretinoin at night and use a gentle cleanser beforehand. Apply

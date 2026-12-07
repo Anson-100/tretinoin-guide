@@ -1,84 +1,10 @@
 import Badge from "@/components/Badge";
 import FadeIn from "@/components/FadeIn";
-import ProductCards, { type Product } from "@/components/ProductCards";
+import ProductCards from "@/components/ProductCards";
+import { productGroups } from "@/data/products";
 import SectionBanner from "@/components/SectionBanner";
 
 // Step 3 = Protect, so this section's accent is emerald (hero step color).
-
-// Product cards at the bottom of the section (same tiles as Cleansers),
-// split into groups: daytime all-in-one, separate products, nighttime.
-const productGroups: { title: string; intro: string; products: Product[] }[] = [
-  {
-    title: "Daytime, all in one",
-    intro:
-      "Moisturizers with SPF built in so step 3 is a single product in the morning.",
-    products: [
-      {
-        label: "Best all-around option",
-        name: "CeraVe AM Facial Moisturizing Lotion",
-        info: "Moisturizer and broad-spectrum sunscreen in one. Comes in SPF 30 or 50.",
-        image: "/images/cerave-am-spf30.jpg",
-        // Tile opens SPF 30; the button opens SPF 50.
-        href: "https://www.amazon.com/dp/B00F97FHAW?th=1",
-        otherLinks: [
-          {
-            label: "SPF 50 version",
-            href: "https://www.amazon.com/dp/B0CTTDLQF3?th=1",
-          },
-        ],
-      },
-      {
-        label: "Lighter option",
-        name: "CeraVe Ultra-Light Moisturizing Lotion SPF 30",
-        info: "A lightweight daily moisturizer with broad-spectrum SPF 30, so step 3 is one product.",
-        image: "/images/cerave-ultra-light-lotion-spf30.jpg",
-        href: "https://www.amazon.com/CeraVe-Ultra-Light-Lotion-Moisturizer-Sunscreen/dp/B077TQR6ZW",
-      },
-    ],
-  },
-  {
-    title: "Separate products",
-    intro:
-      "If you'd rather keep moisturizer and sunscreen separate, use these two together in the morning. The gel works well on its own at night, too.",
-    products: [
-      {
-        label: "Moisturizer by itself",
-        name: "CeraVe Ultra-Light Moisturizing Gel",
-        info: "A weightless, fast-absorbing gel with ceramides, niacinamide, and hyaluronic acid. No SPF, so pair it with a sunscreen.",
-        image: "/images/cerave-ultra-light-moisturizing-gel.jpg",
-        href: "https://www.amazon.com/CeraVe-Ultra-Light-Moisturizing-Moisturizer-Niacinamide/dp/B0C7HHKH3G?th=1",
-      },
-      {
-        label: "Sunscreen by itself",
-        name: "CeraVe Invisible Mineral Sunscreen SPF 50",
-        info: "A mineral sunscreen made to go on without a white cast, with ceramides and niacinamide.",
-        image: "/images/cerave-invisible-mineral-sunscreen.jpg",
-        href: "https://www.amazon.com/CeraVe-Invisible-Sunscreen-Sensitive-Niacinamide/dp/B0FXNHDWM7?th=1",
-      },
-    ],
-  },
-  {
-    title: "Nighttime",
-    intro:
-      "Lightweight moisturizers for before you go to bed. If your skin is dry at the end of the day, which is good possibility, apply these before or after applying tretinoin at night. Pair one of these with one of the daytime options above.",
-    products: [
-      {
-        label: "For extra moisture at night",
-        name: "CeraVe Hydrating HA Water Gel",
-        info: "A hydrating gel with hyaluronic acid and ceramides.",
-        image: "/images/cerave-ha-water-gel.png",
-        href: "https://www.amazon.com/CeraVe-Hydrating-Hyaluronic-Water-Moisturizer/dp/B0GP36H691",
-      },
-      {
-        label: "For nighttime",
-        name: "CeraVe PM Facial Moisturizing Lotion",
-        info: "An ultra-lightweight night moisturizer with ceramides, niacinamide, and hyaluronic acid.",
-        image: "/images/cerave-pm-lotion.png",
-        href: "https://www.amazon.com/CeraVe-Facial-Moisturizing-Lotion-Lightweight/dp/B00365DABC?th=1",
-      },
-    ],
-  },
-];
 
 // Numbered list, like the retinoid effects list.
 const protectPoints = [

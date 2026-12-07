@@ -4,7 +4,9 @@ import Hero from "@/components/scenes/Hero";
 import Information from "@/components/scenes/Information";
 import Cleansers from "@/components/scenes/Cleansers";
 import Protect from "@/components/scenes/Protect";
+import Scams from "@/components/scenes/Scams";
 import Tldr from "@/components/scenes/Tldr";
+import Conclusion from "@/components/scenes/Conclusion";
 
 export default function Home() {
   return (
@@ -16,7 +18,9 @@ export default function Home() {
         <Information />
         <Cleansers />
         <Protect />
+        <Scams />
         <Tldr />
+        <Conclusion />
       </main>
     </>
   );
