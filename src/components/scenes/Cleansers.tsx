@@ -27,7 +27,7 @@ const headingClass =
 export default function Cleansers() {
   return (
     <section id="cleansers" className="scroll-mt-[72px]">
-      <SectionBanner step={1} title="Cleansers" />
+      <SectionBanner step={1} title="Cleansers">
       <div className="px-6 py-24 sm:py-32 lg:px-8">
         <FadeIn className="mx-auto max-w-3xl text-lg/8 text-zinc-700 dark:text-zinc-400">
           <h2 className="text-4xl font-semibold tracking-tight text-pretty text-amber-600 sm:text-5xl dark:text-amber-400">
@@ -142,6 +142,7 @@ export default function Cleansers() {
 
         <ProductCards products={cleanserOptions} color="amber" />
       </div>
+      </SectionBanner>
     </section>
   );
 }

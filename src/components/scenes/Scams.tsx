@@ -33,7 +33,7 @@ const scams: Scam[] = [
 export default function Scams() {
   return (
     <section id="scams" className="scroll-mt-[72px]">
-      <SectionBanner color="orange" title="Scams/useless products" />
+      <SectionBanner color="orange" title="Scams/useless products">
       <div className="mx-auto max-w-7xl px-6 py-24 sm:py-32 lg:px-8">
         <FadeIn className="mx-auto max-w-2xl text-center">
           <h2 className="text-4xl font-semibold tracking-tight text-balance text-orange-600 sm:text-5xl dark:text-orange-400">
@@ -71,6 +71,7 @@ export default function Scams() {
           ))}
         </FadeIn>
       </div>
+      </SectionBanner>
     </section>
   );
 }

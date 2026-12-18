@@ -11,9 +11,9 @@ export default function Tldr() {
     // At least a screen tall (minus the navbar) so the heading stands alone.
     <section
       id="tldr"
-      className="flex min-h-[calc(100lvh-72px)] scroll-mt-[72px] flex-col"
+      className="flex min-h-[calc(100lvh-72px)] scroll-mt-[72px] flex-col has-[[data-collapsed]]:min-h-0"
     >
-      <SectionBanner title="TLDR" />
+      <SectionBanner title="TLDR">
       <div className="flex flex-1 items-center px-6 lg:px-8">
         <div className="mx-auto w-full max-w-7xl py-24 sm:py-32">
           <FadeIn className="mx-auto max-w-2xl text-center">
@@ -35,6 +35,7 @@ export default function Tldr() {
           </FadeIn>
         </div>
       </div>
+      </SectionBanner>
     </section>
   );
 }

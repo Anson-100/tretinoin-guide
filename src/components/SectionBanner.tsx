@@ -1,5 +1,11 @@
+"use client";
+
+import { ChevronDownIcon } from "@heroicons/react/20/solid";
+import { useState, type ReactNode } from "react";
+
 // Page-title bar at the very top of a section (lands directly under the navbar
-// when you click that section's nav link). Not sticky.
+// when you click that section's nav link). Not sticky. Clicking it collapses /
+// expands the section's content (its children).
 
 // Full class strings per step so Tailwind can see them (hero step colors).
 const stepStyles = {
@@ -32,42 +38,67 @@ export default function SectionBanner({
   step,
   title,
   color,
+  children,
 }: {
   // No step (e.g. TLDR): just the title, with the site's sky accent.
   step?: 1 | 2 | 3;
   title: string;
   /** Accent for a non-step section (e.g. Scams). Ignored when `step` is set. */
   color?: keyof typeof otherStyles;
+  /** The section's content, hidden while collapsed. */
+  children: ReactNode;
 }) {
+  const [open, setOpen] = useState(true);
   const styles =
     !step && color ? otherStyles[color] : stepStyles[step ?? 2];
 
+
   return (
-    <div className="relative isolate flex items-center justify-center overflow-hidden px-6 py-3 sm:px-3.5">
-      <div
-        aria-hidden="true"
-        className="absolute top-1/2 left-[max(-7rem,calc(50%-52rem))] -z-10 -translate-y-1/2 transform-gpu blur-2xl"
+    <>
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen((o) => !o)}
+        className="relative isolate flex w-full cursor-pointer items-center justify-center overflow-hidden px-6 py-3 sm:px-3.5"
       >
-        <div
-          style={{ clipPath: blobClipPath }}
-          className={`aspect-577/310 w-144.25 bg-linear-to-r opacity-40 ${styles.blob}`}
-        />
-      </div>
+        {/* Spans, not divs: a <button> only allows inline content. */}
+        <span
+          aria-hidden="true"
+          className="absolute top-1/2 left-[max(-7rem,calc(50%-52rem))] -z-10 -translate-y-1/2 transform-gpu blur-2xl"
+        >
+          <span
+            style={{ clipPath: blobClipPath }}
+            className={`block aspect-577/310 w-144.25 bg-linear-to-r opacity-40 ${styles.blob}`}
+          />
+        </span>
+        <span
+          aria-hidden="true"
+          className="absolute top-1/2 left-[max(45rem,calc(50%+8rem))] -z-10 -translate-y-1/2 transform-gpu blur-2xl"
+        >
+          <span
+            style={{ clipPath: blobClipPath }}
+            className={`block aspect-577/310 w-144.25 bg-linear-to-r opacity-40 ${styles.blob}`}
+          />
+        </span>
+        <span className="flex items-center gap-x-3 text-lg text-zinc-900 dark:text-zinc-100">
+          {step && (
+            <strong className={`font-semibold ${styles.text}`}>Step {step}</strong>
+          )}
+          <span className="text-xl font-semibold">{title}</span>
+          <ChevronDownIcon
+            aria-hidden="true"
+            className={`size-5 transition-transform ${open ? "" : "-rotate-90"} ${styles.text}`}
+          />
+        </span>
+      </button>
+      {/* flex-1 so full-height sections (TLDR, Conclusion) still center their
+          content; data-collapsed lets the <section> drop its min height. */}
       <div
-        aria-hidden="true"
-        className="absolute top-1/2 left-[max(45rem,calc(50%+8rem))] -z-10 -translate-y-1/2 transform-gpu blur-2xl"
+        className={open ? "flex flex-1 flex-col" : "hidden"}
+        data-collapsed={open ? undefined : ""}
       >
-        <div
-          style={{ clipPath: blobClipPath }}
-          className={`aspect-577/310 w-144.25 bg-linear-to-r opacity-40 ${styles.blob}`}
-        />
+        {children}
       </div>
-      <p className="flex items-baseline gap-x-3 text-lg text-zinc-900 dark:text-zinc-100">
-        {step && (
-          <strong className={`font-semibold ${styles.text}`}>Step {step}</strong>
-        )}
-        <span className="text-xl font-semibold">{title}</span>
-      </p>
-    </div>
+    </>
   );
 }

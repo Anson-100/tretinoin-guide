@@ -29,7 +29,7 @@ const headingClass =
 export default function Protect() {
   return (
     <section id="protect" className="scroll-mt-[72px]">
-      <SectionBanner step={3} title="Moisturizers/sunscreen" />
+      <SectionBanner step={3} title="Moisturizers/sunscreen">
       <div className="px-6 py-24 sm:py-32 lg:px-8">
         <FadeIn className="mx-auto max-w-3xl text-lg/8 text-zinc-700 dark:text-zinc-400">
           <h2 className="text-4xl font-semibold tracking-tight text-pretty text-emerald-600 sm:text-5xl dark:text-emerald-400">
@@ -184,6 +184,7 @@ export default function Protect() {
           </div>
         ))}
       </div>
+      </SectionBanner>
     </section>
   );
 }

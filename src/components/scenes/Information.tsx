@@ -105,7 +105,7 @@ const headingClass =
 export default function Information() {
   return (
     <section id="information" className="scroll-mt-[72px]">
-      <SectionBanner step={2} title="Why Tretinoin?" />
+      <SectionBanner step={2} title="Why Tretinoin?">
       <div className="px-6 py-24 sm:py-32 lg:px-8">
         <FadeIn className="mx-auto max-w-3xl text-lg/8 text-zinc-700 dark:text-zinc-400">
           <h2 className="text-4xl font-semibold tracking-tight text-pretty text-sky-600 sm:text-5xl dark:text-sky-400">
@@ -483,6 +483,7 @@ export default function Information() {
           */}
         </FadeIn>
       </div>
+      </SectionBanner>
     </section>
   );
 }

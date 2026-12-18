@@ -7,9 +7,9 @@ export default function Conclusion() {
     // scroll far enough for its title bar to sit right under the navbar.
     <section
       id="conclusion"
-      className="flex min-h-[calc(100lvh-72px)] scroll-mt-[72px] flex-col"
+      className="flex min-h-[calc(100lvh-72px)] scroll-mt-[72px] flex-col has-[[data-collapsed]]:min-h-0"
     >
-      <SectionBanner title="Conclusion" />
+      <SectionBanner title="Conclusion">
       <div className="flex flex-1 items-center px-6 lg:px-8">
         <div className="mx-auto max-w-2xl py-24 sm:py-32">
           <FadeIn className="text-center">
@@ -42,6 +42,7 @@ export default function Conclusion() {
           </FadeIn>
         </div>
       </div>
+      </SectionBanner>
     </section>
   );
 }
