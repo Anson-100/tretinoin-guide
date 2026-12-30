@@ -154,7 +154,7 @@ export default function Information() {
             refer when they use the term &ldquo;complexion&rdquo;.
           </p>
           {/* ── Routine ── */}
-          <Badge color="sky" className="mt-16 mb-4">
+          <Badge id="routine" color="sky" className="mt-16 mb-4">
             Routine
           </Badge>
           <h3 className={headingClass}>
@@ -238,7 +238,7 @@ export default function Information() {
             <div className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-gray-900/10 ring-inset dark:ring-white/10" />
           </figure>
           {/* ── Retinoids ── */}
-          <Badge color="sky" className="mt-16 mb-4">
+          <Badge id="retinoids" color="sky" className="mt-16 mb-4">
             Retinoids
           </Badge>
           <h3 className={headingClass}>What is a retinoid? What does it do?</h3>
@@ -357,7 +357,7 @@ export default function Information() {
             you are good to go.
           </p>
           {/* ── Be careful! (warnings) ── */}
-          <Badge color="sky" className="mt-16 mb-4">
+          <Badge id="how-to-use-it" color="sky" className="mt-16 mb-4">
             How to use it
           </Badge>
           <h3 className={headingClass}>
@@ -401,7 +401,7 @@ export default function Information() {
               </li>
             ))}
           </ol>{" "}
-          <Badge color="sky" className="mt-16 mb-4">
+          <Badge id="best-alternative" color="sky" className="mt-16 mb-4">
             Best alternative
           </Badge>
           <h3 className={headingClass}>

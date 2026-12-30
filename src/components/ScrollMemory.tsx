@@ -5,11 +5,14 @@ import { AnimatePresence, motion } from "motion/react";
 import { BookmarkIcon } from "@heroicons/react/20/solid";
 
 const KEY = "scroll-position";
+const FINISHED_KEY = "reached-footer"; // set for good once they get to the footer
 const NOTICE_MS = 5000; // how long the "saved your spot" notice stays up
 
 /**
  * Remembers how far down the page someone was (localStorage) and puts them
- * back there when they return later, with a notice explaining why.
+ * back there when they return later, with a notice explaining why. Once they
+ * have scrolled all the way to the footer they're done: no more jumping back
+ * and no more notice, on this visit or any later one.
  */
 export default function ScrollMemory() {
   const [showNotice, setShowNotice] = useState(false);
@@ -17,11 +20,45 @@ export default function ScrollMemory() {
   useEffect(() => {
     let noticeTimer: number | undefined;
 
+    let finished = localStorage.getItem(FINISHED_KEY) !== null;
+    let ready = false; // the page has loaded, so its height can be trusted
+    let lastY = 0;
+    let lastHeight = 0;
+    const pageHeight = () => document.documentElement.scrollHeight;
+    const footerInView = () => {
+      const footer = document.querySelector("footer")?.getBoundingClientRect();
+      // At least half of it, so a sliver at the bottom of the screen doesn't count.
+      return !!footer && footer.top + footer.height / 2 <= window.innerHeight;
+    };
+    const finish = () => {
+      finished = true;
+      localStorage.setItem(FINISHED_KEY, "1");
+      setShowNotice(false);
+    };
+    // Only scrolling down to the footer counts. If the page height changed too,
+    // it was a section opening or closing that moved things, not the reader.
+    const checkFinished = () => {
+      if (finished || !ready) return;
+      const y = window.scrollY;
+      const height = pageHeight();
+      if (y > lastY && height === lastHeight && footerInView()) finish();
+      lastY = y;
+      lastHeight = height;
+    };
+
     // Restore once the page (images, videos' frames) has laid out, so the
     // saved position still lands on the same content.
     const restore = () => {
-      const saved = Number(localStorage.getItem(KEY));
+      const saved = finished ? 0 : Number(localStorage.getItem(KEY));
       if (saved > 0) window.scrollTo({ top: saved, behavior: "instant" });
+      ready = true;
+      lastY = window.scrollY;
+      lastHeight = pageHeight();
+      // They had already left off at the footer.
+      if (saved > 0 && Math.abs(lastY - saved) <= 1 && footerInView()) {
+        finish();
+        return;
+      }
       // Only explain it when it's a noticeable jump (past the first screen).
       if (saved > window.innerHeight) {
         setShowNotice(true);
@@ -41,6 +78,7 @@ export default function ScrollMemory() {
     const save = () =>
       localStorage.setItem(KEY, String(Math.round(window.scrollY)));
     const onScroll = () => {
+      checkFinished();
       if (timer !== undefined) return;
       timer = window.setTimeout(() => {
         timer = undefined;

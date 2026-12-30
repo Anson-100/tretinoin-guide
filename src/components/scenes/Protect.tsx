@@ -49,7 +49,7 @@ export default function Protect() {
             nighttime moisturizer is often a good idea.
           </p>
           {/* ── Moisturizers ── */}
-          <Badge color="emerald" className="mt-16 mb-4">
+          <Badge id="moisturizers" color="emerald" className="mt-16 mb-4">
             Moisturizers
           </Badge>
           <h3 className={headingClass}>What do moisturizers do?</h3>
@@ -98,7 +98,7 @@ export default function Protect() {
             creams with sunscreen too, but they&apos;re less common.
           </p>
           {/* ── Sunscreen ── */}
-          <Badge color="emerald" className="mt-16 mb-4">
+          <Badge id="sunscreen" color="emerald" className="mt-16 mb-4">
             Sunscreen
           </Badge>
           <h3 className={headingClass}>What does sunscreen do?</h3>

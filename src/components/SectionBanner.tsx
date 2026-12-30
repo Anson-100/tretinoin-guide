@@ -1,11 +1,22 @@
 "use client";
 
 import { ChevronDownIcon } from "@heroicons/react/20/solid";
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+import { flushSync } from "react-dom";
 
 // Page-title bar at the very top of a section (lands directly under the navbar
 // when you click that section's nav link). Not sticky. Clicking it collapses /
 // expands the section's content (its children) with a slide.
+
+// Fire this on a <section> to open it right away (no slide), e.g. before
+// scrolling to something inside it.
+export const OPEN_SECTION_EVENT = "open-section";
 
 const SLIDE_MS = 400;
 
@@ -66,6 +77,13 @@ export default function SectionBanner({
     startHeightRef.current = contentRef.current?.offsetHeight ?? 0;
     setPhase(open ? "closing" : "opening");
   };
+
+  useEffect(() => {
+    const section = contentRef.current?.parentElement;
+    const openNow = () => flushSync(() => setPhase("open"));
+    section?.addEventListener(OPEN_SECTION_EVENT, openNow);
+    return () => section?.removeEventListener(OPEN_SECTION_EVENT, openNow);
+  }, []);
 
   // Slide the content's height. Sections are many screens tall, so only the
   // part that fits on screen is animated; the rest is added or dropped below

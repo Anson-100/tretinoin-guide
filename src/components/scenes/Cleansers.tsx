@@ -78,7 +78,7 @@ export default function Cleansers() {
             your car with steel wool or sandpaper. More on that below.
           </p>
 
-          <Badge color="amber" className="mt-16 mb-4">
+          <Badge id="exfoliants" color="amber" className="mt-16 mb-4">
             Exfoliants
           </Badge>
           <h3 className={headingClass}>

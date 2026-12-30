@@ -6,94 +6,76 @@ import {
   useRef,
   useState,
   type MouseEvent,
-  type ReactNode,
+  type ComponentType,
+  type SVGProps,
 } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import {
+  BeakerIcon,
+  FaceSmileIcon,
+  ListBulletIcon,
+  SunIcon,
+} from "@heroicons/react/24/outline";
+import Badge, { type BadgeColor } from "@/components/Badge";
 import DarkModeToggle from "@/components/DarkModeToggle";
 import Logo from "@/components/Logo";
+import { OPEN_SECTION_EVENT } from "@/components/SectionBanner";
 
 const NAV_HEIGHT = 72;
+const PART_GAP = 24; // space between the navbar and a badge you jump to
 
-type NavLink = { id: string; label: string; icon: ReactNode };
-
-const iconProps = {
-  className: "size-6 mr-4",
-  fill: "none",
-  viewBox: "0 0 24 24",
-  strokeWidth: 1.5,
-  stroke: "currentColor",
-  "aria-hidden": true,
-} as const;
+// `parts` are the badges inside a section (in its `color`), listed under it in
+// the mobile menu.
+type NavLink = {
+  id: string;
+  label: string;
+  icon: ComponentType<SVGProps<SVGSVGElement>>;
+  color?: BadgeColor;
+  parts?: { id: string; label: string }[];
+};
 
 export const links: NavLink[] = [
   {
     id: "information",
     label: "Why Tretinoin?",
-    icon: (
-      <svg {...iconProps}>
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z"
-        />
-      </svg>
-    ),
+    icon: BeakerIcon,
+    color: "sky",
+    parts: [
+      { id: "routine", label: "Routine" },
+      { id: "retinoids", label: "Retinoids" },
+      { id: "how-to-use-it", label: "How to use it" },
+      { id: "best-alternative", label: "Best alternative" },
+    ],
   },
   {
     id: "cleansers",
     label: "Cleansers",
-    icon: (
-      <svg {...iconProps}>
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
-        />
-      </svg>
-    ),
+    icon: FaceSmileIcon,
+    color: "amber",
+    parts: [{ id: "exfoliants", label: "Exfoliants" }],
   },
   {
     id: "protect",
     label: "Moisturizers/sunscreen",
-    icon: (
-      <svg {...iconProps}>
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"
-        />
-      </svg>
-    ),
+    icon: SunIcon,
+    color: "emerald",
+    parts: [
+      { id: "moisturizers", label: "Moisturizers" },
+      { id: "sunscreen", label: "Sunscreen" },
+    ],
   },
   // Muted for now, along with <Scams /> in page.tsx.
   // {
   //   id: "scams",
   //   label: "Scams/useless products",
-  //   icon: (
-  //     <svg {...iconProps}>
-  //       <path
-  //         strokeLinecap="round"
-  //         strokeLinejoin="round"
-  //         d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"
-  //       />
-  //     </svg>
-  //   ),
+  //   icon: ExclamationTriangleIcon,
   // },
   {
     id: "tldr",
     label: "TLDR",
-    icon: (
-      <svg {...iconProps}>
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z"
-        />
-      </svg>
-    ),
+    icon: ListBulletIcon,
   },
 ];
-
 const sectionIds = links.map((l) => l.id);
 
 /** Smoothly scrolls to a section, offset by the fixed navbar height. No route/hash change. */
@@ -111,6 +93,24 @@ export function scrollToSection(id: string) {
   if (!el) return;
   const top = el.getBoundingClientRect().top + window.scrollY - NAV_HEIGHT;
   window.scrollTo({ top, behavior });
+}
+
+/** Smoothly scrolls to a badge inside a section, opening the section first if it's collapsed. */
+function scrollToPart(sectionId: string, partId: string) {
+  document
+    .getElementById(sectionId)
+    ?.dispatchEvent(new Event(OPEN_SECTION_EVENT));
+  // Add up offsetTop instead of measuring on screen, so the fade-in's slide
+  // (a transform) doesn't throw the position off.
+  let top = -NAV_HEIGHT - PART_GAP;
+  let el = document.getElementById(partId);
+  if (!el) return;
+  while (el) {
+    top += el.offsetTop;
+    el = el.offsetParent as HTMLElement | null;
+  }
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
 }
 
 export default function Navbar() {
@@ -195,7 +195,7 @@ export default function Navbar() {
   }, []);
 
   const handleNavClick = useCallback(
-    (e: MouseEvent<HTMLAnchorElement>, id: string) => {
+    (e: MouseEvent<HTMLAnchorElement>, id: string, partId?: string) => {
       e.preventDefault();
       setIsMenuToggled(false);
       // Highlight the clicked link right away and keep it through the scroll,
@@ -203,7 +203,8 @@ export default function Navbar() {
       setActiveId(id === "top" ? null : id);
       clickLockRef.current = true;
       extendClickLock();
-      scrollToSection(id);
+      if (partId) scrollToPart(id, partId);
+      else scrollToSection(id);
     },
     [extendClickLock],
   );
@@ -236,16 +237,33 @@ export default function Navbar() {
   );
 
   const renderMobileLink = (link: NavLink) => (
-    <a
-      key={link.id}
-      href={`#${link.id}`}
-      onClick={(e) => handleNavClick(e, link.id)}
-      aria-current={isActive(link.id) ? "true" : undefined}
-      className={mobileLinkClass}
-    >
-      {link.icon}
-      <p className={mobileLabelClass(link.id)}>{link.label}</p>
-    </a>
+    <li key={link.id}>
+      <a
+        href={`#${link.id}`}
+        onClick={(e) => handleNavClick(e, link.id)}
+        aria-current={isActive(link.id) ? "true" : undefined}
+        className={mobileLinkClass}
+      >
+        <link.icon aria-hidden="true" className="mr-4 size-6 flex-none" />
+        <span className={mobileLabelClass(link.id)}>{link.label}</span>
+      </a>
+      {link.parts && (
+        // Indented to line up with the section labels.
+        <ul role="list" className="flex flex-wrap gap-2.5 pt-1.5 pr-4 pb-2 pl-14">
+          {link.parts.map((part) => (
+            <li key={part.id}>
+              <a
+                href={`#${part.id}`}
+                onClick={(e) => handleNavClick(e, link.id, part.id)}
+                className="block rounded-full text-base transition-opacity hover:opacity-75"
+              >
+                <Badge color={link.color}>{part.label}</Badge>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </li>
   );
 
   return (
@@ -309,20 +327,24 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* MOBILE MENU */}
+      {/* MOBILE MENU: sits over the bar's bottom line and shadow, so there's no
+          divider where the two meet and the panel's edge runs on from the line.
+          The clip-path keeps the panel's own shadow off the bar. */}
       <AnimatePresence>
         {isMenuToggled && (
           <motion.div
             id="mobile-menu"
             ref={menuRef}
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="fixed top-[72px] right-0 z-40 w-full overflow-hidden bg-taupe-200 shadow-[0_4px_6px_-2px_rgba(0,0,0,0.08)] md:w-2/5 md:rounded-bl-lg md:shadow-[-4px_0_6px_-2px_rgba(0,0,0,0.06),0_4px_6px_-2px_rgba(0,0,0,0.08)] lg:hidden dark:border-b-2 dark:border-taupe-800 dark:bg-taupe-950 dark:shadow-none md:dark:border-l-2 md:dark:shadow-none"
+            className="fixed top-[72px] right-0 z-50 [clip-path:inset(0_-1rem_-1rem_-1rem)] dark:top-[70px] max-h-[calc(100dvh-72px)] w-full overflow-y-auto overscroll-contain bg-taupe-200 shadow-[0_4px_6px_-2px_rgba(0,0,0,0.08)] md:w-2/5 md:rounded-bl-lg md:shadow-[-4px_0_6px_-2px_rgba(0,0,0,0.06),0_4px_6px_-2px_rgba(0,0,0,0.08)] xl:hidden dark:border-b-2 dark:border-taupe-800 dark:bg-taupe-950 dark:shadow-none md:dark:border-l-2 md:dark:shadow-none"
           >
             <div className="mx-2 mt-2 flex flex-col items-center text-lg sm:mx-4">
-              <div className="mb-4 w-full">{links.map(renderMobileLink)}</div>
+              <ul role="list" className="mb-4 w-full">
+                {links.map(renderMobileLink)}
+              </ul>
             </div>
           </motion.div>
         )}
