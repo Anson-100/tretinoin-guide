@@ -4,7 +4,7 @@ import Hero from "@/components/scenes/Hero";
 import Information from "@/components/scenes/Information";
 import Cleansers from "@/components/scenes/Cleansers";
 import Protect from "@/components/scenes/Protect";
-import Scams from "@/components/scenes/Scams";
+// import Scams from "@/components/scenes/Scams"; // muted for now
 import Tldr from "@/components/scenes/Tldr";
 
 export default function Home() {
@@ -17,7 +17,8 @@ export default function Home() {
         <Information />
         <Cleansers />
         <Protect />
-        <Scams />
+        {/* Muted for now. To bring back: uncomment this, its import, and its Navbar link. */}
+        {/* <Scams /> */}
         <Tldr />
       </main>
     </>
