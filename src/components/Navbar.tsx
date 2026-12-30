@@ -249,7 +249,7 @@ export default function Navbar() {
       </a>
       {link.parts && (
         // Indented to line up with the section labels.
-        <ul role="list" className="flex flex-wrap gap-2.5 pt-1.5 pr-4 pb-2 pl-14">
+        <ul role="list" className="flex flex-col items-start gap-2.5 pt-1.5 pr-4 pb-2 pl-14">
           {link.parts.map((part) => (
             <li key={part.id}>
               <a
