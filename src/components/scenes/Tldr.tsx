@@ -57,7 +57,22 @@ export default function Tldr() {
             </p>
           </FadeIn>
           {/* Pick a product per step and see what the routine looks like. */}
-          <FadeIn className="mt-20 sm:mt-24">
+          <FadeIn className="mx-auto mt-20 max-w-2xl text-center sm:mt-24">
+            <p className="text-lg font-medium text-pretty text-zinc-700 sm:text-xl/8 dark:text-zinc-300">
+              Build a skincare routine from the list below. For step 2, there
+              isn&apos;t much reason to deviate from Tretinoin, or Differin as
+              a plan B. This should always be the nucleus of your skincare
+              routine.
+            </p>
+            <p className="mt-6 text-lg font-medium text-pretty text-zinc-700 sm:text-xl/8 dark:text-zinc-300">
+              You can substitute in different products for steps 1 and 3,
+              depending on what your preferences are, but building a routine
+              out of the products below is a great way to create an S-tier
+              skincare routine that is easy to stick with and make part of
+              your lifestyle.
+            </p>
+          </FadeIn>
+          <FadeIn className="mt-16">
             <RoutineBuilder />
           </FadeIn>
         </div>
