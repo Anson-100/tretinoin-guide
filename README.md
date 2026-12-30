@@ -37,7 +37,7 @@ src/
 │       ├── Hero.tsx
 │       ├── Information.tsx
 │       ├── Videos.tsx
-│       └── Conclusion.tsx
+│       └── Tldr.tsx
 └── data/
     └── videos.ts         # doctor videos (add YouTube IDs here)
 ```

@@ -91,7 +91,7 @@ export default function SectionBanner({
           />
         </span>
       </button>
-      {/* flex-1 so full-height sections (TLDR, Conclusion) still center their
+      {/* flex-1 so full-height sections (TLDR) still center their
           content; data-collapsed lets the <section> drop its min height. */}
       <div
         className={open ? "flex flex-1 flex-col" : "hidden"}
