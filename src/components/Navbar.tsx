@@ -9,8 +9,8 @@ import {
   type ReactNode,
 } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { SparklesIcon } from "@heroicons/react/24/solid";
 import DarkModeToggle from "@/components/DarkModeToggle";
+import Logo from "@/components/Logo";
 
 const NAV_HEIGHT = 72;
 
@@ -256,16 +256,8 @@ export default function Navbar() {
           <a
             href="#top"
             onClick={(e) => handleNavClick(e, "top")}
-            className="flex items-center text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-100"
           >
-            <SparklesIcon
-              aria-hidden="true"
-              className="size-6 text-sky-600 dark:text-sky-400"
-            />
-            Skincare
-            <span className="font-medium text-zinc-700 dark:text-zinc-300">
-              Stuff
-            </span>
+            <Logo />
           </a>
 
           {/* RIGHT SIDE — desktop */}

@@ -117,7 +117,7 @@ export default function Protect() {
             means it protects against both.
           </p>
           <p className="mt-6">
-            This matters even more on tretinoin. Tretinoin makes your skin more
+            This matters even more on Tretinoin. Tretinoin makes your skin more
             sensitive to the sun, and skipping sunscreen undoes much of the
             progress it makes. Use a broad-spectrum SPF 30 or higher every
             morning, even on cloudy days.

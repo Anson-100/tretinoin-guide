@@ -1,3 +1,4 @@
+import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import ScrollMemory from "@/components/ScrollMemory";
 import Hero from "@/components/scenes/Hero";
@@ -21,6 +22,7 @@ export default function Home() {
         {/* <Scams /> */}
         <Tldr />
       </main>
+      <Footer />
     </>
   );
 }

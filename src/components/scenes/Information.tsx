@@ -139,7 +139,7 @@ export default function Information() {
           <p className="mt-6 text-xl/8 dark:text-zinc-300">
             This web page is meant to present things in a way where you can
             quickly form a basic mental model for skincare and get started with
-            the process in the most effective way possible. This webpage is a
+            the process in the most effective way possible. This web page is a
             software update for your brain.
           </p>
           <h3 className={headingClass}>What is skincare?</h3>
@@ -163,7 +163,7 @@ export default function Information() {
           </h3>
           <p className="mt-6">
             Visually scanning the selection at Walmart or Target or Ulta can
-            make your brain hurt and asking someone who works at the latter for
+            make your brain hurt and asking someone who works at the last one for
             advice or recommendations can make things even worse. How do you
             know what you need, what you don&apos;t need, and what all of these
             products do? Well, just remember, since any skincare routine has 3
@@ -190,7 +190,7 @@ export default function Information() {
             You probably noticed the cards at the top of this page. Think of
             that when you are at the store looking at products and deciding
             which ones to buy. And, yes, less is more when it comes to the
-            amount of products involved in your routine. After all, we all have
+            number of products involved in your routine. After all, we all have
             lives to live.
           </p>
           <ol role="list" className="mt-8 max-w-xl space-y-8">
@@ -347,13 +347,13 @@ export default function Information() {
             retinoids for the reasons mentioned above.
           </p>
           <h3 className={headingClass}>
-            Is a tretinoin prescription expensive?
+            Is a Tretinoin prescription expensive?
           </h3>
           <p className="mt-6">
             No. Even if you don&apos;t have health insurance and use GoodRx, you
             will probably be out $30 to $70 at the most. And it will last you a
             few months. You will need to get a doctor or nurse practitioner or
-            physician&apos;s assistant to prescribe it for you but, after that,
+            physician assistant to prescribe it for you but, after that,
             you are good to go.
           </p>
           {/* ── Be careful! (warnings) ── */}

@@ -11,7 +11,7 @@ const cleanserPoints = [
   {
     title: "Chemical exfoliation.",
     good: true,
-    body: "This is the process of exfoliating with a chemical that loosens and breaks up the dead skin cells that shouldn't be there. This is the best way to go about exfoliating the skin on face and neck without causing damage.",
+    body: "This is the process of exfoliating with a chemical that loosens and breaks up the dead skin cells that shouldn't be there. This is the best way to go about exfoliating the skin on the face and neck without causing damage.",
   },
   {
     title: "Mechanical exfoliation.",
@@ -44,7 +44,7 @@ export default function Cleansers() {
             major brand that is gentle and not harsh on your skin.
           </p>
           <p className="mt-8 text-xl/8 dark:text-zinc-300">
-            Neutrogena and Laroche Posay have decent cleanser products but some
+            Neutrogena and La Roche-Posay have decent cleanser products but some
             of them contain added fragrance. Avoid brands like Clean & Clear and
             St. Ives. Their products are usually harsh, full of fragrances, and
             among the worst options available.
