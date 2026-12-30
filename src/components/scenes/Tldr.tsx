@@ -29,13 +29,7 @@ export default function Tldr() {
               Remember, it makes your skin sensitive to the sun, especially in
               the beginning. This is not something to be taken lightly.
             </p>
-          </FadeIn>
-          {/* Pick a product per step and see what the routine looks like. */}
-          <FadeIn className="mt-20 sm:mt-24">
-            <RoutineBuilder />
-          </FadeIn>
-          <FadeIn className="mx-auto mt-20 max-w-2xl text-center sm:mt-24">
-            <p className="text-lg font-medium text-pretty text-zinc-700 sm:text-xl/8 dark:text-zinc-300">
+            <p className="mt-6 text-lg font-medium text-pretty text-zinc-700 sm:text-xl/8 dark:text-zinc-300">
               {/* Good habits in blue (sky), bad ones in orange. */}
               Nothing will make your skin look good if you aren&apos;t drinking
               enough{" "}
@@ -61,6 +55,10 @@ export default function Tldr() {
               will show up in your complexion. Take care of your health and your
               skin and it will take care of you.
             </p>
+          </FadeIn>
+          {/* Pick a product per step and see what the routine looks like. */}
+          <FadeIn className="mt-20 sm:mt-24">
+            <RoutineBuilder />
           </FadeIn>
         </div>
       </div>
