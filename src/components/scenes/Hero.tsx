@@ -88,7 +88,7 @@ export default function Hero() {
           <div className="mx-auto max-w-2xl gap-x-14 lg:mx-0 lg:flex lg:max-w-none lg:items-center">
             <div className="relative w-full lg:max-w-xl lg:shrink-0 xl:max-w-2xl">
               <FadeIn className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
-                <h1 className="text-5xl font-semibold tracking-tight text-pretty text-sky-600 sm:text-7xl dark:text-sky-400">
+                <h1 className="text-5xl font-semibold tracking-tight text-pretty text-zinc-900 sm:text-7xl dark:text-zinc-100">
                   Tretinoin
                 </h1>
                 <span className="text-lg font-medium text-zinc-700 sm:text-2xl dark:text-zinc-300">
@@ -97,10 +97,12 @@ export default function Hero() {
               </FadeIn>
               <FadeIn delay={0.1}>
                 <p className="mt-8 text-lg font-medium text-pretty text-zinc-700 sm:max-w-md sm:text-xl/8 lg:max-w-none dark:text-zinc-300">
-                  New to skincare? Looksmaxxing? Anti-aging? Acne? Whatever your
-                  goals are with skincare, learning about Tretinoin and building
-                  a skincare routine around it is likely the solution you are
-                  looking for.
+                  <span className="text-sky-600 dark:text-sky-400">
+                    New to skincare? Looksmaxxing? Anti-aging? Acne?
+                  </span>{" "}
+                  Whatever your goals are with skincare, learning about
+                  Tretinoin and building a skincare routine around it is likely
+                  the solution you are looking for.
                 </p>
               </FadeIn>
             </div>
