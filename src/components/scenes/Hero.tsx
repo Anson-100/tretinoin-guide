@@ -88,7 +88,7 @@ export default function Hero() {
           <div className="mx-auto max-w-2xl gap-x-14 lg:mx-0 lg:flex lg:max-w-none lg:items-center">
             <div className="relative w-full lg:max-w-xl lg:shrink-0 xl:max-w-2xl">
               <FadeIn className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
-                <h1 className="text-5xl font-semibold tracking-tight text-pretty text-zinc-900 sm:text-7xl dark:text-zinc-100">
+                <h1 className="text-5xl font-semibold tracking-tight text-pretty text-sky-600 sm:text-7xl dark:text-sky-400">
                   Tretinoin
                 </h1>
                 <span className="text-lg font-medium text-zinc-700 sm:text-2xl dark:text-zinc-300">
