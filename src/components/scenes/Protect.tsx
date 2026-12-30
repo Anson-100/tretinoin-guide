@@ -166,11 +166,10 @@ export default function Protect() {
           </p>
           <h3 className={headingClass}>Some good options</h3>
           <p className="mt-6">
-            The simplest route for the morning is a moisturizer with SPF built
-            in, and you can add in a nighttime moisturizer. If
-            you&apos;d rather keep them separate, pair a moisturizer with a
-            sunscreen in the morning and use the same moisturizer at night. Any
-            of these will work well alongside Tretinoin.
+            The simplest route is a moisturizer with SPF built in, so step 3 is
+            a single product in the morning. If you&apos;d rather keep them
+            separate, pair a moisturizer with a sunscreen. Any of these will
+            work well alongside Tretinoin.
           </p>
         </FadeIn>
 

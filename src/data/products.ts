@@ -38,7 +38,7 @@ export const productGroups: {
   {
     title: "Daytime, all in one",
     intro:
-      "Moisturizers with SPF built in so step 3 is a single product in the morning. Adding in a nighttime moisturizer from below is often a good idea.",
+      "Moisturizers with SPF built in so step 3 is a single product in the morning.",
     products: [
       {
         label: "Best all-around option",
@@ -66,7 +66,7 @@ export const productGroups: {
   {
     title: "Separate products",
     intro:
-      "If you'd rather keep moisturizer and sunscreen separate, use these two together in the morning. Use the gel on its own at night, too, so you don't need a different nighttime moisturizer.",
+      "If you'd rather keep moisturizer and sunscreen separate, use these two together in the morning. The gel works well on its own at night, too.",
     // Moisturizer first, sunscreen second (the routine builder relies on this).
     products: [
       {
