@@ -25,7 +25,7 @@ const iconProps = {
   "aria-hidden": true,
 } as const;
 
-const links: NavLink[] = [
+export const links: NavLink[] = [
   {
     id: "information",
     label: "Why Tretinoin?",
@@ -97,7 +97,7 @@ const links: NavLink[] = [
 const sectionIds = links.map((l) => l.id);
 
 /** Smoothly scrolls to a section, offset by the fixed navbar height. No route/hash change. */
-function scrollToSection(id: string) {
+export function scrollToSection(id: string) {
   const prefersReduced = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
   ).matches;
