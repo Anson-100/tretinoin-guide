@@ -1,11 +1,15 @@
 "use client";
 
 import { ChevronDownIcon } from "@heroicons/react/20/solid";
-import { useState, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
 // Page-title bar at the very top of a section (lands directly under the navbar
 // when you click that section's nav link). Not sticky. Clicking it collapses /
-// expands the section's content (its children).
+// expands the section's content (its children) with a slide.
+
+const SLIDE_MS = 400;
+
+type Phase = "open" | "closing" | "closed" | "opening";
 
 // Full class strings per step so Tailwind can see them (hero step colors).
 const stepStyles = {
@@ -48,7 +52,58 @@ export default function SectionBanner({
   /** The section's content, hidden while collapsed. */
   children: ReactNode;
 }) {
-  const [open, setOpen] = useState(true);
+  const [phase, setPhase] = useState<Phase>("open");
+  const open = phase === "open" || phase === "opening";
+  const contentRef = useRef<HTMLDivElement>(null);
+  // Height showing at the moment of the click (part way if clicked mid-slide).
+  const startHeightRef = useRef(0);
+
+  const toggle = () => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setPhase(open ? "closed" : "open");
+      return;
+    }
+    startHeightRef.current = contentRef.current?.offsetHeight ?? 0;
+    setPhase(open ? "closing" : "opening");
+  };
+
+  // Slide the content's height. Sections are many screens tall, so only the
+  // part that fits on screen is animated; the rest is added or dropped below
+  // the bottom of the screen, where nobody sees it.
+  useLayoutEffect(() => {
+    const el = contentRef.current;
+    if (!el || phase === "open" || phase === "closed") return;
+
+    let fullHeight = 0;
+    if (phase === "opening") {
+      // Measure as if open, so a full-height section (TLDR) counts its min height.
+      el.removeAttribute("data-collapsed");
+      fullHeight = el.offsetHeight;
+      el.setAttribute("data-collapsed", "");
+    }
+    const onScreen = Math.max(
+      0,
+      window.innerHeight - el.getBoundingClientRect().top,
+    );
+    const from = Math.min(startHeightRef.current, onScreen);
+    const to = phase === "opening" ? Math.min(fullHeight, onScreen) : 0;
+
+    el.style.flex = "none"; // flex-1 would ignore the animated height
+    el.style.overflow = "hidden";
+    const slide = el.animate(
+      [{ height: `${from}px` }, { height: `${to}px` }],
+      // "forwards" holds the last frame until React renders the end state.
+      { duration: SLIDE_MS, easing: "ease-in-out", fill: "forwards" },
+    );
+    slide.onfinish = () => setPhase(phase === "opening" ? "open" : "closed");
+
+    return () => {
+      slide.cancel();
+      el.style.flex = "";
+      el.style.overflow = "";
+    };
+  }, [phase]);
+
   const styles =
     !step && color ? otherStyles[color] : stepStyles[step ?? 2];
 
@@ -58,7 +113,7 @@ export default function SectionBanner({
       <button
         type="button"
         aria-expanded={open}
-        onClick={() => setOpen((o) => !o)}
+        onClick={toggle}
         className="relative isolate flex w-full cursor-pointer items-center justify-center overflow-hidden px-6 py-3 sm:px-3.5"
       >
         {/* Spans, not divs: a <button> only allows inline content. */}
@@ -87,15 +142,17 @@ export default function SectionBanner({
           <span className="text-xl font-semibold">{title}</span>
           <ChevronDownIcon
             aria-hidden="true"
-            className={`size-5 transition-transform ${open ? "" : "-rotate-90"} ${styles.text}`}
+            className={`size-5 transition-transform duration-400 ease-in-out motion-reduce:transition-none ${open ? "" : "rotate-180"} ${styles.text}`}
           />
         </span>
       </button>
       {/* flex-1 so full-height sections (TLDR) still center their
           content; data-collapsed lets the <section> drop its min height. */}
       <div
-        className={open ? "flex flex-1 flex-col" : "hidden"}
-        data-collapsed={open ? undefined : ""}
+        ref={contentRef}
+        className={phase === "closed" ? "hidden" : "flex flex-1 flex-col"}
+        data-collapsed={phase === "open" ? undefined : ""}
+        inert={!open}
       >
         {children}
       </div>
