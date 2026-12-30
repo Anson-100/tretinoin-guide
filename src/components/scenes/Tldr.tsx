@@ -26,7 +26,7 @@ export default function Tldr() {
                 Use Tretinoin.
               </h2>
               <p className="mt-6 text-lg font-medium text-pretty text-zinc-700 sm:text-xl/8 dark:text-zinc-300">
-                Remember, it makes your skin sensitive to the sun,
+                Remember, Tretinoin makes your skin sensitive to the sun,
                 especially in the beginning. This is not something to be taken
                 lightly.
               </p>
@@ -66,8 +66,8 @@ export default function Tldr() {
               <FadeIn className="mx-auto max-w-2xl text-center">
                 <p className="text-lg font-medium text-pretty text-zinc-700 sm:text-xl/8 dark:text-zinc-300">
                   Build a skincare routine from the list below. For step 2,
-                  there isn&apos;t much reason to deviate from Tretinoin, or
-                  Differin as a plan B. This should always be the nucleus of
+                  there isn&apos;t much reason to deviate from Tretinoin (or
+                  Differin as a plan B). This should always be the nucleus of
                   your skincare routine.
                 </p>
                 <p className="mt-6 text-lg font-medium text-pretty text-zinc-700 sm:text-xl/8 dark:text-zinc-300">
