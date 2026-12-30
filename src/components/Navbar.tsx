@@ -11,10 +11,10 @@ import {
 } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
-  BeakerIcon,
-  FaceSmileIcon,
   ListBulletIcon,
-  SunIcon,
+  QuestionMarkCircleIcon,
+  ShieldCheckIcon,
+  SparklesIcon,
 } from "@heroicons/react/24/outline";
 import Badge, { type BadgeColor } from "@/components/Badge";
 import DarkModeToggle from "@/components/DarkModeToggle";
@@ -38,7 +38,7 @@ export const links: NavLink[] = [
   {
     id: "information",
     label: "Why Tretinoin?",
-    icon: BeakerIcon,
+    icon: QuestionMarkCircleIcon,
     color: "sky",
     parts: [
       { id: "routine", label: "Routine" },
@@ -50,14 +50,14 @@ export const links: NavLink[] = [
   {
     id: "cleansers",
     label: "Cleansers",
-    icon: FaceSmileIcon,
+    icon: SparklesIcon,
     color: "amber",
     parts: [{ id: "exfoliants", label: "Exfoliants" }],
   },
   {
     id: "protect",
     label: "Moisturizers/sunscreen",
-    icon: SunIcon,
+    icon: ShieldCheckIcon,
     color: "emerald",
     parts: [
       { id: "moisturizers", label: "Moisturizers" },
