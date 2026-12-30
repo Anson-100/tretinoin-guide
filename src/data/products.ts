@@ -66,7 +66,7 @@ export const productGroups: {
   {
     title: "Separate products",
     intro:
-      "If you'd rather keep moisturizer and sunscreen separate, use these two together in the morning. The gel works well on its own at night, too.",
+      "If you'd rather keep moisturizer and sunscreen separate, use these two together in the morning. The Ultra-Light Moisturizing Gel can be used both morning and night.",
     // Moisturizer first, sunscreen second (the routine builder relies on this).
     products: [
       {
@@ -86,9 +86,9 @@ export const productGroups: {
     ],
   },
   {
-    title: "Nighttime",
+    title: "Nighttime (optional)",
     intro:
-      "Lightweight moisturizers for before you go to bed. If your skin is dry at the end of the day, which is a good possibility, apply these before or after applying tretinoin at night. These go well with the all-in-one daytime options above.",
+      "Lightweight moisturizers for before you go to bed. This is optional, but it's definitely a good idea to have a lightweight nighttime moisturizer around. If your skin is dry at the end of the day, which is a good possibility, apply these before or after applying tretinoin at night. These go well with the all-in-one daytime options above.",
     products: [
       {
         label: "For extra moisture at night",
