@@ -38,7 +38,7 @@ export const productGroups: {
   {
     title: "Daytime, all in one",
     intro:
-      "Moisturizers with SPF built in so step 3 is a single product in the morning.",
+      "Moisturizers with SPF built in so step 3 is a single product in the morning. Pair one of these with a nighttime moisturizer below.",
     products: [
       {
         label: "Best all-around option",
@@ -57,7 +57,7 @@ export const productGroups: {
       {
         label: "Lighter option",
         name: "CeraVe Ultra-Light Moisturizing Lotion SPF 30",
-        info: "A lightweight daily moisturizer with broad-spectrum SPF 30, so step 3 is one product.",
+        info: "A lightweight daily moisturizer with broad-spectrum SPF 30, so step 3 is one product in the morning.",
         image: "/images/cerave-ultra-light-lotion-spf30.jpg",
         href: "https://www.amazon.com/CeraVe-Ultra-Light-Lotion-Moisturizer-Sunscreen/dp/B077TQR6ZW",
       },
@@ -66,7 +66,7 @@ export const productGroups: {
   {
     title: "Separate products",
     intro:
-      "If you'd rather keep moisturizer and sunscreen separate, use these two together in the morning. The gel works well on its own at night, too.",
+      "If you'd rather keep moisturizer and sunscreen separate, use these two together in the morning. Use the gel on its own at night, too, so you don't need a different nighttime moisturizer.",
     // Moisturizer first, sunscreen second (the routine builder relies on this).
     products: [
       {
@@ -88,7 +88,7 @@ export const productGroups: {
   {
     title: "Nighttime",
     intro:
-      "Lightweight moisturizers for before you go to bed. If your skin is dry at the end of the day, which is good possibility, apply these before or after applying tretinoin at night. Pair one of these with one of the daytime options above.",
+      "Lightweight moisturizers for before you go to bed. If your skin is dry at the end of the day, which is a good possibility, apply these before or after applying tretinoin at night. Pair one of these with one of the all-in-one daytime options above.",
     products: [
       {
         label: "For extra moisture at night",

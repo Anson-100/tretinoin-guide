@@ -42,6 +42,13 @@ export default function Protect() {
             sunscreens contain moisturizers anyway, so this may be a good option
             for many people.
           </p>
+          <p className="mt-6">
+            If you get a separate sunscreen, you can find a nice lightweight
+            moisturizer and use it for both morning and night. If you get a
+            moisturizer with sunscreen in it, use that in the morning. It&apos;s
+            best practice to also get a lightweight moisturizer without
+            sunscreen for nighttime.
+          </p>
           {/* ── Moisturizers ── */}
           <Badge color="emerald" className="mt-16 mb-4">
             Moisturizers
@@ -160,10 +167,11 @@ export default function Protect() {
           </p>
           <h3 className={headingClass}>Some good options</h3>
           <p className="mt-6">
-            The simplest route is a moisturizer with SPF built in, so step 3 is
-            a single product. If you&apos;d rather keep them separate, pair a
-            moisturizer with a sunscreen. Any of these will work well alongside
-            Tretinoin.
+            One route is a moisturizer with SPF built in for the morning, plus a
+            lightweight moisturizer without SPF for night. If
+            you&apos;d rather keep them separate, pair a moisturizer with a
+            sunscreen in the morning and use the same moisturizer at night. Any
+            of these will work well alongside Tretinoin.
           </p>
         </FadeIn>
 

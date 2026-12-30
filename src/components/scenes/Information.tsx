@@ -458,7 +458,7 @@ export default function Information() {
             out there will target one of these three steps. Tretinoin is the
             highest percentage, most effective product to use for your step 2
             product. You also need to find a good cleanser for step 1 and, for
-            step 3, a moisturizer, a sunscreen, or a product that combines the
+            step 3, a moisturizer and a sunscreen, or a product that combines the
             two. Some suggestions are included in the sections below.
           </p>
           {/* ── Tretinoin photo, disabled for now ──
