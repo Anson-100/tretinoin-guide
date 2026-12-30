@@ -38,7 +38,7 @@ export const productGroups: {
   {
     title: "Daytime, all in one",
     intro:
-      "Moisturizers with SPF built in so step 3 is a single product in the morning. Pair one of these with a nighttime moisturizer below.",
+      "Moisturizers with SPF built in so step 3 is a single product in the morning. Adding in a nighttime moisturizer from below is often a good idea.",
     products: [
       {
         label: "Best all-around option",
@@ -88,7 +88,7 @@ export const productGroups: {
   {
     title: "Nighttime",
     intro:
-      "Lightweight moisturizers for before you go to bed. If your skin is dry at the end of the day, which is a good possibility, apply these before or after applying tretinoin at night. Pair one of these with one of the all-in-one daytime options above.",
+      "Lightweight moisturizers for before you go to bed. If your skin is dry at the end of the day, which is a good possibility, apply these before or after applying tretinoin at night. These go well with the all-in-one daytime options above.",
     products: [
       {
         label: "For extra moisture at night",
