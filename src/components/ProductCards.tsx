@@ -22,6 +22,12 @@ const accents = {
     fade: "from-amber-100 via-amber-50/80",
     focus: "focus-visible:outline-amber-700",
   },
+  sky: {
+    label: "text-sky-700",
+    pill: "text-sky-700 ring-sky-700/20",
+    fade: "from-sky-100 via-sky-50/80",
+    focus: "focus-visible:outline-sky-700",
+  },
   emerald: {
     label: "text-emerald-700",
     pill: "text-emerald-700 ring-emerald-700/20",
@@ -61,7 +67,7 @@ export default function ProductCards({
       {products.map((product) => (
         <article
           key={product.name}
-          className="group relative isolate flex flex-col justify-end overflow-hidden rounded-xl bg-white px-8 pt-80 pb-8 shadow-lg sm:pt-96 dark:brightness-85"
+          className="group relative isolate flex flex-col justify-end overflow-hidden rounded-xl bg-white px-8 pt-80 pb-8 shadow-lg touch:max-sm:pt-88 sm:pt-96 dark:brightness-85"
         >
           <Image
             alt={product.name}
@@ -69,12 +75,13 @@ export default function ProductCards({
             fill
             sizes="(min-width: 1024px) 400px, (min-width: 672px) 672px, 100vw"
             // Hover/keyboard focus: photo zooms in slightly, except when on an "other version" button.
-            className="-z-10 object-contain transition-transform duration-300 ease-out group-focus-within:scale-105 group-hover:scale-105 group-has-[[data-other-link]:focus]:scale-100 group-has-[[data-other-link]:hover]:scale-100"
+            // Touch screens: photo sits at the top, clear of the taller text block.
+            className="-z-10 object-contain touch:object-top transition-transform duration-300 ease-out group-focus-within:scale-105 group-hover:scale-105 group-has-[[data-other-link]:focus]:scale-100 group-has-[[data-other-link]:hover]:scale-100"
           />
-          {/* "Amazon link" pill that fades in on hover/focus. */}
+          {/* "Amazon link" pill that fades in on hover/focus. Touch screens get the one below the info instead. */}
           <span
             aria-hidden="true"
-            className={`pointer-events-none absolute top-4 right-4 opacity-0 transition-opacity duration-300 group-focus-within:opacity-100 group-hover:opacity-100 group-has-[[data-other-link]:focus]:opacity-0 group-has-[[data-other-link]:hover]:opacity-0 ${pillBase} ${accent.pill}`}
+            className={`touch:hidden pointer-events-none absolute top-4 right-4 opacity-0 transition-opacity duration-300 group-focus-within:opacity-100 group-hover:opacity-100 group-has-[[data-other-link]:focus]:opacity-0 group-has-[[data-other-link]:hover]:opacity-0 ${pillBase} ${accent.pill}`}
           >
             <ArrowTopRightOnSquareIcon className="size-5" />
             Amazon link
@@ -103,6 +110,14 @@ export default function ProductCards({
             </a>
           </h4>
           <p className="mt-2 text-lg/7 text-zinc-700">{product.info}</p>
+          {/* Touch screens can't hover, so the link is always spelled out there. */}
+          <span
+            aria-hidden="true"
+            className={`mouse:hidden pointer-events-none mt-4 self-start ${pillBase} ${accent.pill}`}
+          >
+            <ArrowTopRightOnSquareIcon className="size-5" />
+            Amazon link
+          </span>
 
           {/* Other versions: top-left corner (keeps the text low and readable),
               above the stretched tile link (z-10) so clicking one opens that
@@ -110,7 +125,7 @@ export default function ProductCards({
           {product.otherLinks && (
             // Hidden until the tile is hovered/focused, like the "Amazon link" pill.
             // Touch screens can't hover, so there it stays visible (and tappable).
-            <div className="absolute top-4 left-4 z-10 flex flex-wrap gap-3 transition-opacity duration-300 group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100 [@media(hover:hover)]:pointer-events-none [@media(hover:hover)]:opacity-0">
+            <div className="absolute top-4 left-4 z-10 flex flex-wrap gap-3 transition-opacity duration-300 group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100 mouse:pointer-events-none mouse:opacity-0">
               {product.otherLinks.map((link) => (
                 <a
                   key={link.href}

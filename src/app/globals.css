@@ -2,6 +2,11 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Can the visitor hover? Phones and tablets are `touch`, computers are `mouse`.
+   Some Android phones claim to support hover, so check the pointer too. */
+@custom-variant touch (@media (hover: none), (pointer: coarse));
+@custom-variant mouse (@media (hover: hover) and (pointer: fine));
+
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
