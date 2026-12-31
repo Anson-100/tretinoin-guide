@@ -468,7 +468,7 @@ export default function CellTurnover({
     },
   ];
   const tagClass =
-    "absolute -translate-y-1/2 rounded-full bg-white/90 px-2 py-0.5 text-sm font-semibold whitespace-nowrap text-zinc-800 shadow-sm ring-1 ring-zinc-900/10 dark:bg-taupe-900/90 dark:text-zinc-200 dark:ring-white/10";
+    "absolute -translate-y-1/2 rounded-full bg-white/90 px-2 py-0.5 text-base font-semibold whitespace-nowrap text-zinc-800 shadow-sm ring-1 ring-zinc-900/10 dark:bg-taupe-900/90 dark:text-zinc-200 dark:ring-white/10";
 
   // The drawing plus its problem tags. Before the screen size is known (server
   // render) both layouts are output and the sm: classes show the right one.
@@ -554,7 +554,7 @@ export default function CellTurnover({
                 {layer.name}
               </p>
               {layer.note && (
-                <p className="text-sm/5 text-zinc-600 dark:text-zinc-400">
+                <p className="text-base/5 text-zinc-600 dark:text-zinc-400">
                   {layer.note}
                 </p>
               )}

@@ -71,7 +71,7 @@ function StepTile({
         >
           {number}
         </span>
-        <span className="text-sm font-semibold text-zinc-900 sm:text-xl dark:text-zinc-100">
+        <span className="text-lg font-semibold text-zinc-900 sm:text-xl dark:text-zinc-100">
           {label}
         </span>
       </div>

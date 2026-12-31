@@ -158,7 +158,7 @@ export default function SectionBanner({
           <span className="flex flex-col items-center gap-x-3 sm:flex-row">
             {step && (
               <strong
-                className={`text-sm font-semibold sm:text-lg ${styles.text}`}
+                className={`text-base font-semibold sm:text-lg ${styles.text}`}
               >
                 Step {step}
               </strong>
