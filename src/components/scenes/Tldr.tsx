@@ -25,12 +25,13 @@ export default function Tldr() {
                 />
                 Use Tretinoin.
               </h2>
-              <p className="mt-6 text-lg font-medium text-pretty text-zinc-700 sm:text-xl/8 dark:text-zinc-300">
+              {/* Left-aligned on phones so the lines share an edge; centered from sm up. */}
+              <p className="mt-6 text-left text-lg font-medium text-pretty text-zinc-700 sm:text-center sm:text-xl/8 dark:text-zinc-300">
                 Remember, Tretinoin makes your skin sensitive to the sun,
                 especially in the beginning. This is not something to be taken
                 lightly.
               </p>
-              <p className="mt-6 text-lg font-medium text-pretty text-zinc-700 sm:text-xl/8 dark:text-zinc-300">
+              <p className="mt-6 text-left text-lg font-medium text-pretty text-zinc-700 sm:text-center sm:text-xl/8 dark:text-zinc-300">
                 {/* Good habits in blue (sky), bad ones in orange. */}
                 Nothing will make your skin look good if you aren&apos;t
                 drinking enough{" "}
@@ -50,7 +51,7 @@ export default function Tldr() {
                 </span>
                 .
               </p>
-              <p className="mt-6 text-lg font-medium text-pretty text-zinc-700 sm:text-xl/8 dark:text-zinc-300">
+              <p className="mt-6 text-left text-lg font-medium text-pretty text-zinc-700 sm:text-center sm:text-xl/8 dark:text-zinc-300">
                 The skin is the largest organ in your body, weighing around 8
                 lbs in most people, and everything you are doing right and doing
                 wrong will show up in your complexion. Take care of your health
