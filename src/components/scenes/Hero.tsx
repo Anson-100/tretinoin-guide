@@ -6,8 +6,8 @@ const steps = [
     number: 1,
     label: "Cleanse",
     color: "text-amber-600 dark:text-amber-400",
-    tile: "bg-amber-100 dark:bg-amber-950",
-    ring: "ring-amber-600/30 dark:ring-amber-400/30",
+    tile: "bg-amber-100/50 dark:bg-amber-950/40",
+    ring: "ring-amber-600/20 dark:ring-amber-400/20",
     image: null,
     // Lowest tile — steps rise left to right.
     column: "pt-16 sm:pt-80 lg:pt-36 xl:pt-80",
@@ -31,8 +31,8 @@ const steps = [
     number: 3,
     label: "Protect",
     color: "text-emerald-600 dark:text-emerald-400",
-    tile: "bg-emerald-100 dark:bg-emerald-950",
-    ring: "ring-emerald-600/30 dark:ring-emerald-400/30",
+    tile: "bg-emerald-100/50 dark:bg-emerald-950/40",
+    ring: "ring-emerald-600/20 dark:ring-emerald-400/20",
     image: null,
     column: "pt-0",
   },
@@ -55,7 +55,7 @@ function StepTile({
 }) {
   return (
     <div className="">
-      {/* Picture: the product for this step, or a big "?" in the
+      {/* Picture: the product for this step, or a quiet "?" in the
           step's color when it's up to you (gray looked like a broken image). */}
       <div
         className={`relative flex aspect-2/3  w-full items-center justify-center overflow-hidden rounded-xl shadow-lg ${tile}`}
@@ -72,7 +72,7 @@ function StepTile({
           <span
             role="img"
             aria-label="Your choice"
-            className={`text-8xl font-bold select-none sm:text-9xl ${color}`}
+            className={`text-5xl font-medium opacity-70 select-none sm:text-7xl ${color}`}
           >
             ?
           </span>
