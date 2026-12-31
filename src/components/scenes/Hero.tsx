@@ -15,7 +15,8 @@ const steps = [
     number: 2,
     label: "Treat",
     color: "text-sky-600 dark:text-sky-400",
-    // Square photo shown whole inside the 2:3 tile; bg matches the photo's backdrop.
+    // Phones: zoomed in 2x on the left side so the label is readable.
+    // sm and up: square photo shown whole; bg matches the photo's backdrop.
     image: {
       src: "/images/tretinoin-cream.jpg",
       alt: "Tretinoin cream tube and box",
@@ -54,8 +55,8 @@ function StepTile({
             src={image.src}
             alt={image.alt}
             fill
-            sizes="176px"
-            className="object-contain"
+            sizes="(min-width: 640px) 176px, 60vw"
+            className="origin-[4%_50%] scale-[1.33] object-cover object-[4%_50%] sm:scale-100 sm:object-contain"
           />
         ) : (
           <QuestionMarkCircleIcon
