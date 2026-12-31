@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import useIsPhone from "./useIsPhone";
+import PairButtons from "@/components/PairButtons";
 
 // ---- Layouts (SVG units) ----
 // The SVG is only the skin; layer labels are HTML (real site type, readable at
@@ -494,72 +495,63 @@ export default function CellTurnover({
   return (
     <figure className={`mx-auto w-full max-w-md sm:max-w-none ${className}`}>
       {/* Same frame as the hero tiles and product photos. */}
-      <div className="relative flex overflow-hidden rounded-xl bg-white shadow-lg dark:bg-taupe-900">
-        <div className="relative min-w-0 flex-1">
-          {/* Underline tabs (like the navbar active link): their own row on phones, inside the animation (top left) on wider screens. */}
+      <div className="relative overflow-hidden rounded-xl bg-white shadow-lg dark:bg-taupe-900">
+        {/* Their own row, so they never cover the pimple or the shedding cells. */}
+        <div className="px-4 pt-3 pb-2 sm:px-3">
+          <PairButtons
+            label="Skin type"
+            left={MODES.normal.label}
+            right={MODES.tretinoin.label}
+            isRight={mode === "tretinoin"}
+            size="sm"
+            onChange={(isRight) => selectMode(isRight ? "tretinoin" : "normal")}
+          />
+        </div>
+        <div className="flex">
+          <div className="relative min-w-0 flex-1">
+            {isPhone !== false && (
+              <div className="relative sm:hidden">
+                {picture(PHONE)}
+                {/* Layer labels: tags down the right edge, clear of the pore and line. */}
+                {layers.map((layer, i) => (
+                  <span
+                    key={layer.name}
+                    aria-hidden="true"
+                    className={`right-2 ${tagClass}`}
+                    style={{ top: `${(PHONE.labelY[i] / PHONE.h) * 100}%` }}
+                  >
+                    {layer.name}
+                  </span>
+                ))}
+              </div>
+            )}
+            {isPhone !== true && (
+              <div className="relative hidden sm:block">{picture(WIDE)}</div>
+            )}
+          </div>
+
+          {/* Labels column (wider screens): same height as the SVG, labels placed by y. */}
           <div
-            role="group"
-            aria-label="Skin type"
-            className="flex gap-x-4 px-4 pt-3 pb-2 sm:absolute sm:top-3 sm:left-4 sm:z-10 sm:p-0"
+            aria-hidden="true"
+            className="relative hidden w-52 flex-none border-l border-zinc-900/10 sm:block dark:border-white/10"
           >
-            {(Object.keys(MODES) as Mode[]).map((m) => (
-              <button
-                key={m}
-                type="button"
-                onClick={() => selectMode(m)}
-                aria-pressed={mode === m}
-                className={`border-b-2 pb-0.5 text-base font-semibold transition-colors hover:cursor-pointer ${
-                  mode === m
-                    ? "border-sky-600 text-zinc-900 dark:border-sky-500 dark:text-zinc-100"
-                    : "border-transparent text-zinc-500 hover:border-zinc-300 hover:text-zinc-800 dark:text-zinc-400 dark:hover:border-zinc-600 dark:hover:text-zinc-200"
-                }`}
+            {layers.map((layer, i) => (
+              <div
+                key={layer.name}
+                className="absolute inset-x-0 -translate-y-1/2 px-4"
+                style={{ top: `${(WIDE.labelY[i] / WIDE.h) * 100}%` }}
               >
-                {MODES[m].label}
-              </button>
+                <p className="text-base/5 font-semibold text-zinc-800 dark:text-zinc-200">
+                  {layer.name}
+                </p>
+                {layer.note && (
+                  <p className="text-base/5 text-zinc-600 dark:text-zinc-400">
+                    {layer.note}
+                  </p>
+                )}
+              </div>
             ))}
           </div>
-          {isPhone !== false && (
-            <div className="relative sm:hidden">
-              {picture(PHONE)}
-              {/* Layer labels: tags down the right edge, clear of the pore and line. */}
-              {layers.map((layer, i) => (
-                <span
-                  key={layer.name}
-                  aria-hidden="true"
-                  className={`right-2 ${tagClass}`}
-                  style={{ top: `${(PHONE.labelY[i] / PHONE.h) * 100}%` }}
-                >
-                  {layer.name}
-                </span>
-              ))}
-            </div>
-          )}
-          {isPhone !== true && (
-            <div className="relative hidden sm:block">{picture(WIDE)}</div>
-          )}
-        </div>
-
-        {/* Labels column (wider screens): same height as the SVG, labels placed by y. */}
-        <div
-          aria-hidden="true"
-          className="relative hidden w-52 flex-none border-l border-zinc-900/10 sm:block dark:border-white/10"
-        >
-          {layers.map((layer, i) => (
-            <div
-              key={layer.name}
-              className="absolute inset-x-0 -translate-y-1/2 px-4"
-              style={{ top: `${(WIDE.labelY[i] / WIDE.h) * 100}%` }}
-            >
-              <p className="text-base/5 font-semibold text-zinc-800 dark:text-zinc-200">
-                {layer.name}
-              </p>
-              {layer.note && (
-                <p className="text-base/5 text-zinc-600 dark:text-zinc-400">
-                  {layer.note}
-                </p>
-              )}
-            </div>
-          ))}
         </div>
 
         <div className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-gray-900/10 ring-inset dark:ring-white/10" />
