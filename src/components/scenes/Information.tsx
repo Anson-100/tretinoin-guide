@@ -123,8 +123,8 @@ export default function Information() {
               and the pattern was always the same. I was sent home with a
               prescription of some sort (including antibiotics at one point) but
               never with a clear explanation; just the impression that whatever
-              they gave was supposed to be a magic fix. I don't remember any of
-              them actually using the term "skincare".
+              they gave was supposed to be a magic fix. I don&apos;t remember
+              any of them actually using the term &quot;skincare&quot;.
             </p>
             <p className="mt-8 text-xl/8 dark:text-zinc-300">
               I&apos;ve also watched dozens of hours of skincare videos and
@@ -142,9 +142,10 @@ export default function Information() {
               This web page is meant to present things in a way where you can
               quickly form a basic mental model for skincare and get started
               with the process in the most effective way possible. This web page
-              is a software update for your brain on this topic. Once you've
-              finished reading you will be able to understand just about every
-              video you watch, article you read, and product you see.
+              is a software update for your brain on this topic. Once
+              you&apos;ve finished reading you will be able to understand just
+              about every video you watch, article you read, and product you
+              see.
             </p>
             <h3 className={headingClass}>What is skincare?</h3>
             <p className="mt-6">
@@ -314,8 +315,8 @@ export default function Information() {
                         className="size-5 text-white"
                       />
                     </span>
-                  {/* Phones: steps and availability go under the text; side by side is too wide. */}
-                  <div className="flex min-w-0 flex-1 flex-col justify-between gap-x-4 gap-y-2 sm:flex-row">
+                    {/* Phones: steps and availability go under the text; side by side is too wide. */}
+                    <div className="flex min-w-0 flex-1 flex-col justify-between gap-x-4 gap-y-2 sm:flex-row">
                       <p>
                         <strong className="text-xl font-semibold text-zinc-800 dark:text-zinc-200">
                           {stage.name}
@@ -323,7 +324,7 @@ export default function Information() {
                         <br />
                         {stage.content}
                       </p>
-                    <div className="flex flex-wrap items-center gap-x-3 whitespace-nowrap sm:flex-col sm:flex-nowrap sm:items-end sm:gap-y-1 sm:text-right">
+                      <div className="flex flex-wrap items-center gap-x-3 whitespace-nowrap sm:flex-col sm:flex-nowrap sm:items-end sm:gap-y-1 sm:text-right">
                         <span className="font-semibold text-zinc-800 dark:text-zinc-200">
                           {stage.stepsAway === 0
                             ? "Active"
@@ -343,7 +344,9 @@ export default function Information() {
                             />
                           ))}
                         </div>
-                      <span className="w-full sm:w-auto">{stage.availability}</span>
+                        <span className="w-full sm:w-auto">
+                          {stage.availability}
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -435,11 +438,11 @@ export default function Information() {
               one step of conversion, which is why Differin is the best second
               choice.
             </p>
-        </FadeIn>
+          </FadeIn>
 
-        <ProductCards products={[differin]} color="sky" className="mt-10" />
+          <ProductCards products={[differin]} color="sky" className="mt-10" />
 
-        <FadeIn className="mx-auto max-w-3xl text-lg/8 text-zinc-700 dark:text-zinc-400">
+          <FadeIn className="mx-auto max-w-3xl text-lg/8 text-zinc-700 dark:text-zinc-400">
             <h3 className={headingClass}>
               So what is the main takeaway before we move on?
             </h3>
