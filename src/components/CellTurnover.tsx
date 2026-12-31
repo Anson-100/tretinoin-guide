@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import skinTagColors from "./skinTagColors";
+import SkinPlaceholder from "./SkinPlaceholder";
 import useIsPhone from "./useIsPhone";
 import PairButtons from "@/components/PairButtons";
 
@@ -476,7 +477,11 @@ export default function CellTurnover({
   // render) both layouts are output and the sm: classes show the right one.
   const picture = (layout: Layout) => (
     <>
-      <Skin layout={layout} anim={anim} className="block" />
+      {isPhone === null ? (
+        <SkinPlaceholder w={layout.w} h={layout.h} />
+      ) : (
+        <Skin layout={layout} anim={anim} className="block" />
+      )}
       {problemTags(layout).map((tag) => (
         <span
           key={tag.x}

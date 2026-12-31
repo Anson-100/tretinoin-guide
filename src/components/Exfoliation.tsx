@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import skinTagColors from "./skinTagColors";
+import SkinPlaceholder from "./SkinPlaceholder";
 import useIsPhone from "./useIsPhone";
 
 // Two animations that share one skin drawing, so they always match:
@@ -535,7 +536,11 @@ export default function Exfoliation({
 
   const picture = (scene: Scene) => (
     <>
-      <Skin scene={scene} kind={kind} t={t} />
+      {isPhone === null ? (
+        <SkinPlaceholder w={scene.w} h={scene.h} />
+      ) : (
+        <Skin scene={scene} kind={kind} t={t} />
+      )}
       {tagsFor(kind, scene, t).map((tag) => (
         <span
           key={tag.text}
