@@ -28,6 +28,15 @@ export const cleanserOptions: Product[] = [
   },
 ];
 
+// Step 2: the over-the-counter alternative to Tretinoin.
+export const differin: Product = {
+  label: "Best alternative",
+  name: "Differin Adapalene Gel 0.1%",
+  info: "An over-the-counter active retinoid that requires no conversion steps.",
+  image: "/images/differin-gel.jpg",
+  href: "https://www.amazon.com/Differin-Adapalene-prescription-strength-treatment/dp/B07ZTN5N1V?th=1",
+};
+
 // Step 3: moisturizers and sunscreen, in groups: daytime all-in-one, separate
 // products, nighttime. (The routine builder relies on this group order.)
 export const productGroups: {
