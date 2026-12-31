@@ -8,9 +8,13 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.usetretinoin.com"),
   title: "Skincare Stuff",
   description:
     "A plain-language guide to Tretinoin: what it does, the benefits, the drawbacks, a simple routine, and videos from doctors. For informational purposes only.",
+  // Link previews. The picture is opengraph-image.png, next to this file.
+  openGraph: { type: "website", url: "/" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
