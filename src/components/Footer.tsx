@@ -46,7 +46,7 @@ export default function Footer() {
 
         <div className="mt-14 pb-3 text-center text-zinc-700 dark:text-zinc-400">
           <p>For informational purposes only.</p>
-          <p>&copy; {year} Skincare Stuff. All rights reserved.</p>
+          <p>&copy; {year} UseTretinoin.com. All rights reserved.</p>
         </div>
       </div>
     </footer>
