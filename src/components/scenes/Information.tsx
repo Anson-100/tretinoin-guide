@@ -107,18 +107,18 @@ export default function Information() {
     <section id="information" className="scroll-mt-[72px]">
       <SectionBanner step={2} title="Why Tretinoin?">
         <div className="px-6 py-24 sm:py-32 lg:px-8">
-          <FadeIn className="mx-auto max-w-3xl text-lg/8 text-zinc-700 dark:text-zinc-400">
+          <FadeIn className="mx-auto max-w-3xl text-lg/8 text-zinc-700 dark:text-zinc-500">
             <h2 className="text-4xl font-semibold tracking-tight text-pretty text-sky-600 sm:text-5xl dark:text-sky-400">
               What is Tretinoin? What is even the point of this web page?
             </h2>
-            <p className="mt-8 text-xl/8 dark:text-zinc-400">
+            <p className="mt-8 text-xl/8 dark:text-zinc-300">
               Having a youthful, glowing complexion improves quality of life and
               that is a fact of life. Most topical skincare products claim to
               deliver this result but fail to do so. Tretinoin will noticeably
               improve your complexion if used correctly in a routine with a
               couple of other products that support it.
             </p>
-            <p className="mt-8 text-xl/8 dark:text-zinc-400">
+            <p className="mt-8 text-xl/8 dark:text-zinc-300">
               I&apos;ve been to many appointments with several dermatologists
               and the pattern was always the same. I was sent home with a
               prescription of some sort (including antibiotics at one point) but
@@ -126,19 +126,19 @@ export default function Information() {
               they gave was supposed to be a magic fix. I don&apos;t remember
               any of them actually using the term &quot;skincare&quot;.
             </p>
-            <p className="mt-8 text-xl/8 dark:text-zinc-400">
+            <p className="mt-8 text-xl/8 dark:text-zinc-300">
               I&apos;ve also watched dozens of hours of skincare videos and
               tried dozens of products. Many of these videos created more
               confusion and many of the products I tried weren&apos;t very
               effective, despite some of them being quite pricey.
             </p>
-            <p className="mt-6 text-xl/8 dark:text-zinc-400">
+            <p className="mt-6 text-xl/8 dark:text-zinc-300">
               It seems there are two main causes of friction when it comes to
               learning something new: knowing where to start and filtering out
               all of the information (and products) you don&apos;t actually
               need.
             </p>
-            <p className="mt-6 text-xl/8 dark:text-zinc-400">
+            <p className="mt-6 text-xl/8 dark:text-zinc-300">
               This web page is meant to present things in a way where you can
               quickly form a basic mental model for skincare and get started
               with the process in the most effective way possible. This web page
@@ -451,7 +451,7 @@ export default function Information() {
 
           <ProductCards products={[differin]} color="sky" className="mt-10" />
 
-          <FadeIn className="mx-auto max-w-3xl text-lg/8 text-zinc-700 dark:text-zinc-400">
+          <FadeIn className="mx-auto max-w-3xl text-lg/8 text-zinc-700 dark:text-zinc-500">
             <h3 className={headingClass}>
               So what is the main takeaway before we move on?
             </h3>

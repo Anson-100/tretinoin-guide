@@ -31,18 +31,18 @@ export default function Protect() {
     <section id="protect" className="scroll-mt-[72px]">
       <SectionBanner step={3} title="Moisturizers/sunscreen">
         <div className="px-6 py-24 sm:py-32 lg:px-8">
-          <FadeIn className="mx-auto max-w-3xl text-lg/8 text-zinc-700 dark:text-zinc-400">
+          <FadeIn className="mx-auto max-w-3xl text-lg/8 text-zinc-700 dark:text-zinc-500">
             <h2 className="text-4xl font-semibold tracking-tight text-pretty text-emerald-600 sm:text-5xl dark:text-emerald-400">
               Are we almost done? What do I need to know about moisturizers and
               sunscreen?
             </h2>
-            <p className="mt-8 text-xl/8 dark:text-zinc-400">
+            <p className="mt-8 text-xl/8 dark:text-zinc-300">
               You can either buy a separate product for a moisturizer and
               sunscreen or you can buy something that contains both. A lot of
               sunscreens contain moisturizers anyway, so this may be a good
               option for many people.
             </p>
-            <p className="mt-6">
+            <p className="mt-6 dark:text-zinc-400">
               If you get a separate sunscreen, you can find a nice lightweight
               moisturizer and use it for both morning and night. If you use an
               all-in-one sunscreen moisturizer for the morning, adding in a
@@ -198,7 +198,7 @@ export default function Protect() {
           {productGroups.map((group) => (
             <div key={group.title}>
               {/* Group heading + note in the text column, then its tiles. */}
-              <FadeIn className="mx-auto mt-20 max-w-3xl text-lg/8 text-zinc-700 dark:text-zinc-400">
+              <FadeIn className="mx-auto mt-20 max-w-3xl text-lg/8 text-zinc-700 dark:text-zinc-500">
                 <h4 className="text-2xl font-semibold tracking-tight text-pretty text-zinc-800 dark:text-zinc-200">
                   {group.title}
                 </h4>

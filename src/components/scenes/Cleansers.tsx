@@ -33,12 +33,12 @@ export default function Cleansers() {
     <section id="cleansers" className="scroll-mt-[72px]">
       <SectionBanner step={1} title="Cleansers">
         <div className="px-6 py-24 sm:py-32 lg:px-8">
-          <FadeIn className="mx-auto max-w-3xl text-lg/8 text-zinc-700 dark:text-zinc-400">
+          <FadeIn className="mx-auto max-w-3xl text-lg/8 text-zinc-700 dark:text-zinc-500">
             <h2 className="text-4xl font-semibold tracking-tight text-pretty text-amber-600 sm:text-5xl dark:text-amber-400">
               What cleanser product should I use?
             </h2>
 
-            <p className="mt-8 text-xl/8 dark:text-zinc-400">
+            <p className="mt-8 text-xl/8 dark:text-zinc-300">
               No need to get fancy here. Just go to Target or Walmart or
               Walgreens and buy something made by CeraVe. This brand
               specifically leaves added fragrances out of their products. This
@@ -48,7 +48,7 @@ export default function Cleansers() {
               with a cleanser from a major brand that is gentle and not harsh on
               your skin.
             </p>
-            <p className="mt-8 text-xl/8 dark:text-zinc-400">
+            <p className="mt-8 text-xl/8 dark:text-zinc-300">
               Neutrogena and La Roche-Posay have decent cleanser products but
               some of them contain added fragrance. Avoid brands like Clean &
               Clear and St. Ives. Their products are usually harsh, full of
