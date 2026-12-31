@@ -78,10 +78,10 @@ export default function ProductCards({
             // Touch screens: photo sits at the top, clear of the taller text block.
             className="-z-10 object-contain touch:object-top transition-transform duration-300 ease-out group-focus-within:scale-105 group-hover:scale-105 group-has-[[data-other-link]:focus]:scale-100 group-has-[[data-other-link]:hover]:scale-100"
           />
-          {/* "Amazon link" pill that fades in on hover/focus. Touch screens get the one below the info instead. */}
+          {/* "Amazon link" pill that fades in on hover/focus. Touch screens can't hover, so there it always shows. */}
           <span
             aria-hidden="true"
-            className={`touch:hidden pointer-events-none absolute top-4 right-4 opacity-0 transition-opacity duration-300 group-focus-within:opacity-100 group-hover:opacity-100 group-has-[[data-other-link]:focus]:opacity-0 group-has-[[data-other-link]:hover]:opacity-0 ${pillBase} ${accent.pill}`}
+            className={`pointer-events-none absolute top-4 right-4 transition-opacity mouse:opacity-0 duration-300 group-focus-within:opacity-100 group-hover:opacity-100 mouse:group-has-[[data-other-link]:focus]:opacity-0 mouse:group-has-[[data-other-link]:hover]:opacity-0 ${pillBase} ${accent.pill}`}
           >
             <ArrowTopRightOnSquareIcon className="size-5" />
             Amazon link
@@ -110,22 +110,15 @@ export default function ProductCards({
             </a>
           </h4>
           <p className="mt-2 text-lg/7 text-zinc-700">{product.info}</p>
-          {/* Touch screens can't hover, so the link is always spelled out there. */}
-          <span
-            aria-hidden="true"
-            className={`mouse:hidden pointer-events-none mt-4 self-start ${pillBase} ${accent.pill}`}
-          >
-            <ArrowTopRightOnSquareIcon className="size-5" />
-            Amazon link
-          </span>
 
           {/* Other versions: top-left corner (keeps the text low and readable),
+              or under the "Amazon link" pill on phones, where both don't fit side by side;
               above the stretched tile link (z-10) so clicking one opens that
               version instead of the main product. */}
           {product.otherLinks && (
             // Hidden until the tile is hovered/focused, like the "Amazon link" pill.
             // Touch screens can't hover, so there it stays visible (and tappable).
-            <div className="absolute top-4 left-4 z-10 flex flex-wrap gap-3 transition-opacity duration-300 group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100 mouse:pointer-events-none mouse:opacity-0">
+            <div className="absolute top-16 right-4 z-10 flex flex-wrap justify-end gap-3 sm:top-4 sm:right-auto sm:left-4 sm:justify-start transition-opacity duration-300 group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100 mouse:pointer-events-none mouse:opacity-0">
               {product.otherLinks.map((link) => (
                 <a
                   key={link.href}
