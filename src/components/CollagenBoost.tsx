@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import skinTagColors from "./skinTagColors";
+import SkinPlaceholder from "./SkinPlaceholder";
 import useIsPhone from "./useIsPhone";
 import PairButtons from "@/components/PairButtons";
 
@@ -316,7 +317,11 @@ export default function CollagenBoost({
   // (server render) both layouts are output and the sm: classes show the right one.
   const picture = (scene: Scene) => (
     <>
-      <Skin scene={scene} anim={anim} className="block" />
+      {isPhone === null ? (
+        <SkinPlaceholder w={scene.w} h={scene.h} />
+      ) : (
+        <Skin scene={scene} anim={anim} className="block" />
+      )}
       <span
         aria-hidden="true"
         className={`absolute left-3 -translate-y-1/2 rounded-full px-2 py-0.5 text-base font-semibold whitespace-nowrap shadow-sm ring-1 ${skinTagColors.layer}`}
