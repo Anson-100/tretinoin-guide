@@ -172,8 +172,8 @@ export default function Protect() {
           <p className="mt-6">
             No. Tretinoin doesn&apos;t turn you into a vampire. In the
             beginning, it may be good to avoid spending an entire day at the
-            beach. If you do, just make sure to use sunscreen, reapply when
-            necessary, and have a source of shade, if possible.
+            beach. However, if you must, just make sure to use sunscreen,
+            reapply when necessary, and have a source of shade, if possible.
           </p>
           <p className="mt-6 italic">
             I have found that, even staying consistent with my skincare and
