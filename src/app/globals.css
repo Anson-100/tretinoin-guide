@@ -4,7 +4,12 @@
 
 /* Can the visitor hover? Phones and tablets are `touch`, computers are `mouse`.
    Some Android phones claim to support hover, so check the pointer too. */
-@custom-variant touch (@media (hover: none), (pointer: coarse));
+@custom-variant touch {
+  /* Block form: the one-line form splits at the comma and outputs broken CSS. */
+  @media (hover: none), (pointer: coarse) {
+    @slot;
+  }
+}
 @custom-variant mouse (@media (hover: hover) and (pointer: fine));
 
 @theme inline {
