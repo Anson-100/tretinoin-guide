@@ -4,7 +4,6 @@ import { useEffect, useState, type ReactNode } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowTopRightOnSquareIcon, CheckIcon } from "@heroicons/react/20/solid";
-import { QuestionMarkCircleIcon } from "@heroicons/react/24/outline";
 import { cleanserOptions, differin, productGroups } from "@/data/products";
 
 /**
@@ -98,6 +97,10 @@ function toggleProtect(selected: string[], name: string): string[] {
 const accents = {
   amber: {
     number: "text-amber-600 dark:text-amber-400",
+    // Empty "?" tile, same soft tint as the hero, laid over the page color so
+    // the section's stripes don't show through.
+    empty: "from-amber-100/50 to-amber-100/50 dark:from-amber-950/40 dark:to-amber-950/40",
+    emptyRing: "ring-amber-600/20 dark:ring-amber-400/20",
     link: "text-amber-700 ring-amber-700/20 focus-visible:outline-amber-700",
     badge:
       "text-amber-700 ring-amber-600/30 hover:bg-amber-500/10 focus-visible:outline-amber-600 dark:text-amber-400 dark:ring-amber-400/30",
@@ -105,6 +108,10 @@ const accents = {
   },
   sky: {
     number: "text-sky-600 dark:text-sky-400",
+    // Empty "?" tile, same soft tint as the hero, laid over the page color so
+    // the section's stripes don't show through.
+    empty: "from-sky-100/50 to-sky-100/50 dark:from-sky-950/40 dark:to-sky-950/40",
+    emptyRing: "ring-sky-600/20 dark:ring-sky-400/20",
     link: "text-sky-700 ring-sky-700/20 focus-visible:outline-sky-700",
     badge:
       "text-sky-700 ring-sky-600/30 hover:bg-sky-500/10 focus-visible:outline-sky-600 dark:text-sky-400 dark:ring-sky-400/30",
@@ -112,6 +119,10 @@ const accents = {
   },
   emerald: {
     number: "text-emerald-600 dark:text-emerald-400",
+    // Empty "?" tile, same soft tint as the hero, laid over the page color so
+    // the section's stripes don't show through.
+    empty: "from-emerald-100/50 to-emerald-100/50 dark:from-emerald-950/40 dark:to-emerald-950/40",
+    emptyRing: "ring-emerald-600/20 dark:ring-emerald-400/20",
     link: "text-emerald-700 ring-emerald-700/20 focus-visible:outline-emerald-700",
     badge:
       "text-emerald-700 ring-emerald-600/30 hover:bg-emerald-500/10 focus-visible:outline-emerald-600 dark:text-emerald-400 dark:ring-emerald-400/30",
@@ -147,7 +158,7 @@ function Face({
       inert={!showing}
       // White product photos: dim the whole face in dark mode so the white
       // around the photo matches the dimmed photo.
-      className={`absolute inset-0 flex items-center justify-center overflow-hidden rounded-xl shadow-lg backface-hidden ${option ? option.bg : "bg-white dark:bg-taupe-900"} ${option?.bg === "bg-white" ? "dark:brightness-85" : ""} ${back ? "rotate-y-180" : ""}`}
+      className={`absolute inset-0 flex items-center justify-center overflow-hidden rounded-xl shadow-lg backface-hidden ${option ? option.bg : `bg-taupe-200 bg-linear-to-b dark:bg-taupe-950 ${accents[accent].empty}`} ${option?.bg === "bg-white" ? "dark:brightness-85" : ""} ${back ? "rotate-y-180" : ""}`}
     >
       {option ? (
         <Image
@@ -158,13 +169,17 @@ function Face({
           className={option.cover ? "object-cover" : "object-contain"}
         />
       ) : (
-        <QuestionMarkCircleIcon
+        <span
           aria-hidden="true"
-          className="size-10 text-zinc-400 sm:size-16 dark:text-zinc-500"
-        />
+          className={`text-5xl font-medium opacity-70 select-none sm:text-7xl ${accents[accent].number}`}
+        >
+          ?
+        </span>
       )}
       {/* Same ring as the hero step tiles. */}
-      <div className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-gray-900/10 ring-inset dark:ring-white/10" />
+      <div
+        className={`pointer-events-none absolute inset-0 rounded-xl ring-1 ring-inset ${option ? "ring-gray-900/10 dark:ring-white/10" : accents[accent].emptyRing}`}
+      />
       {option?.href && (
         <a
           href={option.href}
