@@ -35,7 +35,7 @@ export default function DarkModeToggle({ className = "" }: Props) {
       type="button"
       onClick={toggle}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      className={`rounded-full p-1 text-zinc-400 transition-colors hover:cursor-pointer hover:text-zinc-600 dark:hover:text-zinc-200 ${className}`}
+      className={`rounded-full p-1 text-zinc-500 transition-colors hover:cursor-pointer hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200 ${className}`}
     >
       {isDark ? <SunIcon className="size-6" /> : <MoonIcon className="size-6" />}
     </button>

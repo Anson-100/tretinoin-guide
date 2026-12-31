@@ -279,7 +279,7 @@ export default function Navbar() {
                 {isMenuToggled ? "Close menu" : "Open menu"}
               </span>
               <svg
-                className="w-6 text-zinc-400"
+                className="w-6 text-zinc-500 dark:text-zinc-400"
                 fill="none"
                 viewBox="0 0 24 24"
                 strokeWidth={1.5}

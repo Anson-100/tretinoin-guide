@@ -7,18 +7,37 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
+const description =
+    "A plain-language guide to Tretinoin: what it does, the benefits, the drawbacks, a simple routine, and videos from doctors. For informational purposes only.";
+const shareTitle = "Use Tretinoin: a simple skincare guide";
+const shareImage = {
+  url: "https://www.usetretinoin.com/og-usetretinoin.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "UseTretinoin.com: Use Tretinoin. 1 Cleanse, 2 Treat, 3 Protect.",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.usetretinoin.com"),
-  title: "Skincare Stuff",
-  description:
-    "A plain-language guide to Tretinoin: what it does, the benefits, the drawbacks, a simple routine, and videos from doctors. For informational purposes only.",
-  // Link previews. The picture is opengraph-image.png, next to this file.
+  title: "UseTretinoin.com",
+  description,
+  // Link previews. The picture is public/og-usetretinoin.jpg. If it changes,
+  // give it a new file name, because apps keep a saved copy of the old one.
   openGraph: {
     type: "website",
     url: "/",
-    title: "Use Tretinoin: a simple skincare guide",
+    siteName: "UseTretinoin.com",
+    title: shareTitle,
+    description,
+    images: [{ ...shareImage, secureUrl: shareImage.url }],
   },
-  twitter: { card: "summary_large_image" },
+  twitter: {
+    card: "summary_large_image",
+    title: shareTitle,
+    description,
+    images: [shareImage],
+  },
 };
 
 export default function RootLayout({
