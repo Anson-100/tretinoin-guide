@@ -1,4 +1,3 @@
-import { QuestionMarkCircleIcon } from "@heroicons/react/24/outline";
 import Image from "next/image";
 import FadeIn from "@/components/FadeIn";
 
@@ -7,6 +6,8 @@ const steps = [
     number: 1,
     label: "Cleanse",
     color: "text-amber-600 dark:text-amber-400",
+    tile: "bg-amber-100 dark:bg-amber-950",
+    ring: "ring-amber-600/30 dark:ring-amber-400/30",
     image: null,
     // Lowest tile — steps rise left to right.
     column: "pt-16 sm:pt-80 lg:pt-36 xl:pt-80",
@@ -15,12 +16,14 @@ const steps = [
     number: 2,
     label: "Treat",
     color: "text-sky-600 dark:text-sky-400",
+    // bg matches the photo's backdrop.
+    tile: "bg-[#d0d4d8]",
+    ring: "ring-gray-900/10 dark:ring-white/10",
     // Phones: zoomed in 2x on the left side so the label is readable.
-    // sm and up: square photo shown whole; bg matches the photo's backdrop.
+    // sm and up: square photo shown whole.
     image: {
       src: "/images/tretinoin-cream.jpg",
       alt: "Tretinoin cream tube and box",
-      bg: "bg-[#d0d4d8]",
     },
     column: "pt-8 sm:pt-52 lg:pt-36",
   },
@@ -28,6 +31,8 @@ const steps = [
     number: 3,
     label: "Protect",
     color: "text-emerald-600 dark:text-emerald-400",
+    tile: "bg-emerald-100 dark:bg-emerald-950",
+    ring: "ring-emerald-600/30 dark:ring-emerald-400/30",
     image: null,
     column: "pt-0",
   },
@@ -37,18 +42,23 @@ function StepTile({
   number,
   label,
   color,
+  tile,
+  ring,
   image,
 }: {
   number: number;
   label: string;
   color: string;
-  image: { src: string; alt: string; bg: string } | null;
+  tile: string;
+  ring: string;
+  image: { src: string; alt: string } | null;
 }) {
   return (
     <div className="">
-      {/* Picture: the product for this step, or a "?" when it's up to you. */}
+      {/* Picture: the product for this step, or a big "?" in the
+          step's color when it's up to you (gray looked like a broken image). */}
       <div
-        className={`relative flex aspect-2/3  w-full items-center justify-center overflow-hidden rounded-xl shadow-lg ${image ? image.bg : "bg-white dark:bg-taupe-900"}`}
+        className={`relative flex aspect-2/3  w-full items-center justify-center overflow-hidden rounded-xl shadow-lg ${tile}`}
       >
         {image ? (
           <Image
@@ -59,12 +69,17 @@ function StepTile({
             className="origin-[4%_50%] scale-[1.33] object-cover object-[4%_50%] sm:scale-100 sm:object-contain"
           />
         ) : (
-          <QuestionMarkCircleIcon
+          <span
+            role="img"
             aria-label="Your choice"
-            className="size-10 text-zinc-400 sm:size-16 dark:text-zinc-500"
-          />
+            className={`text-8xl font-bold select-none sm:text-9xl ${color}`}
+          >
+            ?
+          </span>
         )}
-        <div className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-gray-900/10 ring-inset dark:ring-white/10" />
+        <div
+          className={`pointer-events-none absolute inset-0 rounded-xl ring-1 ring-inset ${ring}`}
+        />
       </div>
       <div className="mt-3 flex items-baseline gap-1.5 sm:mt-4 sm:gap-2">
         <span
@@ -120,6 +135,8 @@ export default function Hero() {
                     number={step.number}
                     label={step.label}
                     color={step.color}
+                    tile={step.tile}
+                    ring={step.ring}
                     image={step.image}
                   />
                 </FadeIn>
