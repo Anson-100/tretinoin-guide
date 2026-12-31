@@ -5,21 +5,21 @@ import { AnimatePresence, motion } from "motion/react";
 import { BookmarkIcon } from "@heroicons/react/20/solid";
 
 const KEY = "scroll-position";
-const OFF_KEY = "scroll-memory-off"; // set for good once they turn it off
-const NOTICE_MS = 5000; // how long the "saved your spot" notice stays up
+const OFF_KEY = "scroll-memory-off"; // set for good once they tick "Don't show again"
 
 /**
  * Remembers how far down the page someone was (localStorage) and puts them
  * back there when they return later, with a notice explaining why. It stays
  * on however far they scroll (some people skim to the bottom before reading)
- * until they choose "Don't save my spot", which turns it off for good.
+ * and the notice stays up until they tap a button. Ticking "Don't show again"
+ * first turns the whole thing off for good.
  */
 export default function ScrollMemory() {
   const [showNotice, setShowNotice] = useState(false);
+  const [dontShowAgain, setDontShowAgain] = useState(false);
 
   useEffect(() => {
     if (localStorage.getItem(OFF_KEY) !== null) return;
-    let noticeTimer: number | undefined;
 
     // Restore once the page (images, videos' frames) has laid out, so the
     // saved position still lands on the same content.
@@ -27,10 +27,7 @@ export default function ScrollMemory() {
       const saved = Number(localStorage.getItem(KEY));
       if (saved > 0) window.scrollTo({ top: saved, behavior: "instant" });
       // Only explain it when it's a noticeable jump (past the first screen).
-      if (saved > window.innerHeight) {
-        setShowNotice(true);
-        noticeTimer = window.setTimeout(() => setShowNotice(false), NOTICE_MS);
-      }
+      if (saved > window.innerHeight) setShowNotice(true);
     };
     let rafId = 0;
     if (document.readyState === "complete") {
@@ -66,38 +63,24 @@ export default function ScrollMemory() {
       document.removeEventListener("visibilitychange", onHide);
       window.removeEventListener("pagehide", save);
       window.clearTimeout(timer);
-      window.clearTimeout(noticeTimer);
       cancelAnimationFrame(rafId);
     };
   }, []);
 
-  // The notice sits in the middle of the screen, so get out of the way as soon
-  // as they start reading (scroll wheel, touch scroll, or keyboard).
-  useEffect(() => {
-    if (!showNotice) return;
-    const dismiss = () => setShowNotice(false);
-    window.addEventListener("wheel", dismiss, { passive: true });
-    window.addEventListener("touchmove", dismiss, { passive: true });
-    window.addEventListener("keydown", dismiss);
-    return () => {
-      window.removeEventListener("wheel", dismiss);
-      window.removeEventListener("touchmove", dismiss);
-      window.removeEventListener("keydown", dismiss);
-    };
-  }, [showNotice]);
-
-  const startOver = () => {
+  const close = () => {
+    if (dontShowAgain) {
+      localStorage.setItem(OFF_KEY, "1");
+      localStorage.removeItem(KEY);
+    }
     setShowNotice(false);
+  };
+
+  const backToTop = () => {
+    close();
     const reduce = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
     window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
-  };
-
-  const turnOff = () => {
-    localStorage.setItem(OFF_KEY, "1");
-    localStorage.removeItem(KEY);
-    setShowNotice(false);
   };
 
   const buttonClass =
@@ -118,46 +101,39 @@ export default function ScrollMemory() {
             className="pointer-events-auto w-full max-w-md overflow-hidden rounded-xl bg-white shadow-xl dark:bg-taupe-900"
           >
             <div className="bg-sky-500/10 p-6 outline -outline-offset-1 outline-sky-500/20">
-              <div className="flex">
-                <div className="shrink-0">
-                  <BookmarkIcon
-                    aria-hidden="true"
-                    className="mt-0.5 size-6 text-sky-600 dark:text-sky-400"
-                  />
-                </div>
-                <div className="ml-3">
-                  <h3 className="text-xl font-semibold text-sky-700 dark:text-sky-300">
-                    Welcome back!
-                  </h3>
-                  <p className="mt-2 text-lg text-zinc-700 dark:text-zinc-300">
-                    We saved your spot, so you&apos;re right where you left
-                    off.
-                  </p>
-                  <div className="mt-4 -mx-3 -my-1.5 flex flex-wrap gap-x-2">
-                    <button
-                      type="button"
-                      onClick={() => setShowNotice(false)}
-                      className={buttonClass}
-                    >
-                      Keep reading
-                    </button>
-                    <button
-                      type="button"
-                      onClick={startOver}
-                      className={buttonClass}
-                    >
-                      Start from top
-                    </button>
-                    <button
-                      type="button"
-                      onClick={turnOff}
-                      className={buttonClass}
-                    >
-                      Don&apos;t save my spot
-                    </button>
-                  </div>
-                </div>
+              <div className="flex items-center gap-x-3">
+                <BookmarkIcon
+                  aria-hidden="true"
+                  className="size-6 shrink-0 text-sky-600 dark:text-sky-400"
+                />
+                <h3 className="text-xl font-semibold text-sky-700 dark:text-sky-300">
+                  Welcome back!
+                </h3>
               </div>
+              <p className="mt-2 text-lg text-zinc-700 dark:text-zinc-300">
+                We saved your spot, so you&apos;re right where you left off.
+              </p>
+              <div className="mt-3 -mx-3 flex flex-wrap gap-x-2">
+                <button
+                  type="button"
+                  onClick={backToTop}
+                  className={buttonClass}
+                >
+                  Back to top
+                </button>
+                <button type="button" onClick={close} className={buttonClass}>
+                  Continue reading
+                </button>
+              </div>
+              <label className="mt-2 flex w-fit cursor-pointer items-center gap-x-2.5 py-1 text-base text-zinc-700 dark:text-zinc-300">
+                <input
+                  type="checkbox"
+                  checked={dontShowAgain}
+                  onChange={(e) => setDontShowAgain(e.target.checked)}
+                  className="size-5 cursor-pointer accent-sky-600"
+                />
+                Don&apos;t show again
+              </label>
             </div>
           </motion.div>
         </div>
