@@ -3,9 +3,9 @@
 import { useEffect, useState, type ReactNode } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
-import { CheckIcon } from "@heroicons/react/20/solid";
+import { ArrowTopRightOnSquareIcon, CheckIcon } from "@heroicons/react/20/solid";
 import { QuestionMarkCircleIcon } from "@heroicons/react/24/outline";
-import { cleanserOptions, productGroups } from "@/data/products";
+import { cleanserOptions, differin, productGroups } from "@/data/products";
 
 /**
  * "Your routine" picker in the TLDR: the 3 hero step tiles, staggered the same
@@ -22,16 +22,19 @@ type Option = {
   bg: string;
   /** Fill the tile (crop) instead of showing the whole photo. */
   cover?: boolean;
+  /** Amazon page, shown as a circle on the tile. Tretinoin is prescription, so it has none. */
+  href?: string;
 };
 
 // Step 3 product kinds, used for the "which two" rules.
 type Kind = "day" | "moisturizer" | "sunscreen" | "night";
 
-const toOption = (p: { name: string; image: string }): Option => ({
+const toOption = (p: { name: string; image: string; href: string }): Option => ({
   name: p.name,
   short: p.name.replace(/^CeraVe /, ""),
   image: p.image,
   bg: "bg-white",
+  href: p.href,
 });
 
 const cleanse: Option[] = cleanserOptions.map(toOption);
@@ -49,6 +52,7 @@ const treat: Option[] = [
     short: "Differin",
     image: "/images/differin-gel.jpg",
     bg: "bg-white",
+    href: differin.href,
   },
 ];
 
@@ -94,18 +98,21 @@ function toggleProtect(selected: string[], name: string): string[] {
 const accents = {
   amber: {
     number: "text-amber-600 dark:text-amber-400",
+    link: "text-amber-700 ring-amber-700/20 focus-visible:outline-amber-700",
     badge:
       "text-amber-700 ring-amber-600/30 hover:bg-amber-500/10 focus-visible:outline-amber-600 dark:text-amber-400 dark:ring-amber-400/30",
     selected: "bg-amber-500/20 ring-amber-500/70 dark:ring-amber-400/70",
   },
   sky: {
     number: "text-sky-600 dark:text-sky-400",
+    link: "text-sky-700 ring-sky-700/20 focus-visible:outline-sky-700",
     badge:
       "text-sky-700 ring-sky-600/30 hover:bg-sky-500/10 focus-visible:outline-sky-600 dark:text-sky-400 dark:ring-sky-400/30",
     selected: "bg-sky-500/20 ring-sky-500/70 dark:ring-sky-400/70",
   },
   emerald: {
     number: "text-emerald-600 dark:text-emerald-400",
+    link: "text-emerald-700 ring-emerald-700/20 focus-visible:outline-emerald-700",
     badge:
       "text-emerald-700 ring-emerald-600/30 hover:bg-emerald-500/10 focus-visible:outline-emerald-600 dark:text-emerald-400 dark:ring-emerald-400/30",
     selected: "bg-emerald-500/20 ring-emerald-500/70 dark:ring-emerald-400/70",
@@ -122,9 +129,22 @@ const findOption = (name: string | null) =>
   [...cleanse, ...treat, ...protect].find((o) => o.name === name) ?? null;
 
 /** One face of a tile: the product photo, or a "?" when nothing is picked. */
-function Face({ option, back }: { option: Option | null; back?: boolean }) {
+function Face({
+  option,
+  accent,
+  showing,
+  back,
+}: {
+  option: Option | null;
+  accent: Accent;
+  /** Is this the side facing the visitor? */
+  showing: boolean;
+  back?: boolean;
+}) {
   return (
     <div
+      // Keeps the link on the turned-away side out of keyboard reach.
+      inert={!showing}
       // White product photos: dim the whole face in dark mode so the white
       // around the photo matches the dimmed photo.
       className={`absolute inset-0 flex items-center justify-center overflow-hidden rounded-xl shadow-lg backface-hidden ${option ? option.bg : "bg-white dark:bg-taupe-900"} ${option?.bg === "bg-white" ? "dark:brightness-85" : ""} ${back ? "rotate-y-180" : ""}`}
@@ -145,12 +165,29 @@ function Face({ option, back }: { option: Option | null; back?: boolean }) {
       )}
       {/* Same ring as the hero step tiles. */}
       <div className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-gray-900/10 ring-inset dark:ring-white/10" />
+      {option?.href && (
+        <a
+          href={option.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${option.name} on Amazon (opens in a new tab)`}
+          className={`absolute top-2 right-2 flex size-10 items-center justify-center rounded-full bg-white/90 shadow-sm ring-1 transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 ${accents[accent].link}`}
+        >
+          <ArrowTopRightOnSquareIcon aria-hidden="true" className="size-5" />
+        </a>
+      )}
     </div>
   );
 }
 
 /** A tile that flips over to reveal each new pick (or the "?" again). */
-function FlipTile({ option }: { option: Option | null }) {
+function FlipTile({
+  option,
+  accent,
+}: {
+  option: Option | null;
+  accent: Accent;
+}) {
   const reduceMotion = useReducedMotion();
   // Two faces; every change flips the tile and draws the new pick on the face
   // that ends up showing.
@@ -176,8 +213,17 @@ function FlipTile({ option }: { option: Option | null }) {
           reduceMotion ? { duration: 0 } : { duration: 0.6, ease: "easeInOut" }
         }
       >
-        <Face option={tile.faces[0]} />
-        <Face option={tile.faces[1]} back />
+        <Face
+          option={tile.faces[0]}
+          accent={accent}
+          showing={tile.flips % 2 === 0}
+        />
+        <Face
+          option={tile.faces[1]}
+          accent={accent}
+          showing={tile.flips % 2 === 1}
+          back
+        />
       </motion.div>
     </div>
   );
@@ -227,7 +273,7 @@ function StepColumn({
     <div className={className}>
       <div className="flex gap-4">
         {tiles.map((option, i) => (
-          <FlipTile key={i} option={option} />
+          <FlipTile key={i} option={option} accent={accent} />
         ))}
       </div>
       <div className="mt-4 flex items-baseline gap-2">
