@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import skinTagColors from "./skinTagColors";
 import useIsPhone from "./useIsPhone";
 import PairButtons from "@/components/PairButtons";
 
@@ -469,7 +470,7 @@ export default function CellTurnover({
     },
   ];
   const tagClass =
-    "absolute -translate-y-1/2 rounded-full bg-white/90 px-2 py-0.5 text-base font-semibold whitespace-nowrap text-zinc-800 shadow-sm ring-1 ring-zinc-900/10 dark:bg-taupe-900/90 dark:text-zinc-200 dark:ring-white/10";
+    "absolute -translate-y-1/2 rounded-full px-2 py-0.5 text-base font-semibold whitespace-nowrap shadow-sm ring-1";
 
   // The drawing plus its problem tags. Before the screen size is known (server
   // render) both layouts are output and the sm: classes show the right one.
@@ -480,7 +481,7 @@ export default function CellTurnover({
         <span
           key={tag.x}
           aria-hidden="true"
-          className={`-translate-x-1/2 ${tagClass}`}
+          className={`-translate-x-1/2 ${tagClass} ${skinTagColors.feature}`}
           style={{
             left: `${(tag.x / layout.w) * 100}%`,
             top: `${(tag.y / layout.h) * 100}%`,
@@ -517,7 +518,7 @@ export default function CellTurnover({
                   <span
                     key={layer.name}
                     aria-hidden="true"
-                    className={`right-2 ${tagClass}`}
+                    className={`right-2 ${tagClass} ${skinTagColors.layer}`}
                     style={{ top: `${(PHONE.labelY[i] / PHONE.h) * 100}%` }}
                   >
                     {layer.name}
@@ -541,7 +542,7 @@ export default function CellTurnover({
                 className="absolute inset-x-0 -translate-y-1/2 px-4"
                 style={{ top: `${(WIDE.labelY[i] / WIDE.h) * 100}%` }}
               >
-                <p className="text-base/5 font-semibold text-zinc-800 dark:text-zinc-200">
+                <p className="text-base/5 font-semibold text-sky-700 dark:text-sky-400">
                   {layer.name}
                 </p>
                 {layer.note && (
