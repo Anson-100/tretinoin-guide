@@ -164,6 +164,25 @@ export default function Protect() {
             mental model, which will help you make the best decision for you and
             filter information effectively if you decide to do more research.
           </p>
+          {/* ── Sunshine ── */}
+          <Badge id="sunshine" color="emerald" className="mt-16 mb-4">
+            Sunshine
+          </Badge>
+          <h3 className={headingClass}>Do I need to avoid sunlight?</h3>
+          <p className="mt-6">
+            No. Tretinoin doesn&apos;t turn you into a vampire. In the
+            beginning, it may be good to avoid spending an entire day at the
+            beach. If you do, just make sure to use sunscreen, reapply when
+            necessary, and have a source of shade, if possible.
+          </p>
+          <p className="mt-6 italic">
+            I have found that, even staying consistent with my skincare and
+            having everything dialed in, my complexion can still look a bit
+            uneven if I don&apos;t get a little sun here and there, with
+            sunscreen on. Just enough sunlight can do wonders and is often the
+            only way to really unlock the full potential of my complexion (this
+            isn&apos;t advice; just a personal anecdote).
+          </p>
           <h3 className={headingClass}>Some good options</h3>
           <p className="mt-6">
             The simplest route is a moisturizer with SPF built in, so step 3 is

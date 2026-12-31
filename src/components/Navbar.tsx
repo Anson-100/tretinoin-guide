@@ -62,6 +62,7 @@ export const links: NavLink[] = [
     parts: [
       { id: "moisturizers", label: "Moisturizers" },
       { id: "sunscreen", label: "Sunscreen" },
+      { id: "sunshine", label: "Sunshine" },
     ],
   },
   // Muted for now, along with <Scams /> in page.tsx.
