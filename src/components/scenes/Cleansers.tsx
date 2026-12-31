@@ -1,5 +1,6 @@
 import { HandThumbDownIcon, HandThumbUpIcon } from "@heroicons/react/24/solid";
 import Badge from "@/components/Badge";
+import Exfoliation from "@/components/Exfoliation";
 import FadeIn from "@/components/FadeIn";
 import ProductCards from "@/components/ProductCards";
 import { cleanserOptions } from "@/data/products";
@@ -11,14 +12,16 @@ const cleanserPoints = [
   {
     title: "Chemical exfoliation.",
     good: true,
+    kind: "chemical",
     body: "This is the process of exfoliating with a chemical that loosens and breaks up the dead skin cells that shouldn't be there. This is the best way to go about exfoliating the skin on the face and neck without causing damage.",
   },
   {
     title: "Mechanical exfoliation.",
     good: false,
+    kind: "mechanical",
     body: "This is the process of exfoliating with an abrasive material to remove dirt and loosen up dead skin cells clinging to the skin's outer surface. This absolutely causes damage to the skin on your face and neck and any cleanser with exfoliating beads or the word 'scrub' on the label should be avoided because they are basically liquid sandpaper. ",
   },
-];
+] as const;
 
 const headingClass =
   // mt-16 always, except directly under a <Badge> (the badge has the gap).
@@ -108,26 +111,29 @@ export default function Cleansers() {
               the skin of your face and neck. They are abrasive, harmful, and
               borderline criminal.
             </p>
-            <ul role="list" className="mt-8 max-w-xl space-y-8">
+            <ul role="list" className="mt-8 space-y-12">
               {cleanserPoints.map((point) => (
-                <li key={point.title} className="flex items-start gap-x-3">
-                  {point.good ? (
-                    <HandThumbUpIcon
-                      aria-label="Recommended"
-                      className="mt-1 size-6 flex-none text-emerald-600 dark:text-emerald-400"
-                    />
-                  ) : (
-                    <HandThumbDownIcon
-                      aria-label="Avoid"
-                      className="mt-1 size-6 flex-none text-red-600 dark:text-red-400"
-                    />
-                  )}
-                  <span>
-                    <strong className="text-xl font-semibold text-zinc-800 dark:text-zinc-200">
-                      {point.title}
-                    </strong>{" "}
-                    {point.body}
-                  </span>
+                <li key={point.title}>
+                  <div className="flex max-w-xl items-start gap-x-3">
+                    {point.good ? (
+                      <HandThumbUpIcon
+                        aria-label="Recommended"
+                        className="mt-1 size-6 flex-none text-emerald-600 dark:text-emerald-400"
+                      />
+                    ) : (
+                      <HandThumbDownIcon
+                        aria-label="Avoid"
+                        className="mt-1 size-6 flex-none text-red-600 dark:text-red-400"
+                      />
+                    )}
+                    <span>
+                      <strong className="text-xl font-semibold text-zinc-800 dark:text-zinc-200">
+                        {point.title}
+                      </strong>{" "}
+                      {point.body}
+                    </span>
+                  </div>
+                  <Exfoliation kind={point.kind} className="mt-6" />
                 </li>
               ))}
             </ul>
