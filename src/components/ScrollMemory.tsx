@@ -5,60 +5,27 @@ import { AnimatePresence, motion } from "motion/react";
 import { BookmarkIcon } from "@heroicons/react/20/solid";
 
 const KEY = "scroll-position";
-const FINISHED_KEY = "reached-footer"; // set for good once they get to the footer
+const OFF_KEY = "scroll-memory-off"; // set for good once they turn it off
 const NOTICE_MS = 5000; // how long the "saved your spot" notice stays up
 
 /**
  * Remembers how far down the page someone was (localStorage) and puts them
- * back there when they return later, with a notice explaining why. Once they
- * have scrolled all the way to the footer they're done: no more jumping back
- * and no more notice, on this visit or any later one.
+ * back there when they return later, with a notice explaining why. It stays
+ * on however far they scroll (some people skim to the bottom before reading)
+ * until they choose "Don't save my spot", which turns it off for good.
  */
 export default function ScrollMemory() {
   const [showNotice, setShowNotice] = useState(false);
 
   useEffect(() => {
+    if (localStorage.getItem(OFF_KEY) !== null) return;
     let noticeTimer: number | undefined;
-
-    let finished = localStorage.getItem(FINISHED_KEY) !== null;
-    let ready = false; // the page has loaded, so its height can be trusted
-    let lastY = 0;
-    let lastHeight = 0;
-    const pageHeight = () => document.documentElement.scrollHeight;
-    const footerInView = () => {
-      const footer = document.querySelector("footer")?.getBoundingClientRect();
-      // At least half of it, so a sliver at the bottom of the screen doesn't count.
-      return !!footer && footer.top + footer.height / 2 <= window.innerHeight;
-    };
-    const finish = () => {
-      finished = true;
-      localStorage.setItem(FINISHED_KEY, "1");
-      setShowNotice(false);
-    };
-    // Only scrolling down to the footer counts. If the page height changed too,
-    // it was a section opening or closing that moved things, not the reader.
-    const checkFinished = () => {
-      if (finished || !ready) return;
-      const y = window.scrollY;
-      const height = pageHeight();
-      if (y > lastY && height === lastHeight && footerInView()) finish();
-      lastY = y;
-      lastHeight = height;
-    };
 
     // Restore once the page (images, videos' frames) has laid out, so the
     // saved position still lands on the same content.
     const restore = () => {
-      const saved = finished ? 0 : Number(localStorage.getItem(KEY));
+      const saved = Number(localStorage.getItem(KEY));
       if (saved > 0) window.scrollTo({ top: saved, behavior: "instant" });
-      ready = true;
-      lastY = window.scrollY;
-      lastHeight = pageHeight();
-      // They had already left off at the footer.
-      if (saved > 0 && Math.abs(lastY - saved) <= 1 && footerInView()) {
-        finish();
-        return;
-      }
       // Only explain it when it's a noticeable jump (past the first screen).
       if (saved > window.innerHeight) {
         setShowNotice(true);
@@ -75,10 +42,11 @@ export default function ScrollMemory() {
 
     // Save while scrolling, at most every 250ms, plus when the tab is hidden/closed.
     let timer: number | undefined;
-    const save = () =>
+    const save = () => {
+      if (localStorage.getItem(OFF_KEY) !== null) return; // turned off this visit
       localStorage.setItem(KEY, String(Math.round(window.scrollY)));
+    };
     const onScroll = () => {
-      checkFinished();
       if (timer !== undefined) return;
       timer = window.setTimeout(() => {
         timer = undefined;
@@ -126,6 +94,12 @@ export default function ScrollMemory() {
     window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
   };
 
+  const turnOff = () => {
+    localStorage.setItem(OFF_KEY, "1");
+    localStorage.removeItem(KEY);
+    setShowNotice(false);
+  };
+
   const buttonClass =
     "rounded-md px-3 py-1.5 text-base font-semibold text-sky-700 hover:cursor-pointer hover:bg-sky-500/10 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-sky-500/50 dark:text-sky-300";
 
@@ -159,7 +133,7 @@ export default function ScrollMemory() {
                     We saved your spot, so you&apos;re right where you left
                     off.
                   </p>
-                  <div className="mt-4 -mx-3 -my-1.5 flex gap-x-2">
+                  <div className="mt-4 -mx-3 -my-1.5 flex flex-wrap gap-x-2">
                     <button
                       type="button"
                       onClick={() => setShowNotice(false)}
@@ -173,6 +147,13 @@ export default function ScrollMemory() {
                       className={buttonClass}
                     >
                       Start from top
+                    </button>
+                    <button
+                      type="button"
+                      onClick={turnOff}
+                      className={buttonClass}
+                    >
+                      Don&apos;t save my spot
                     </button>
                   </div>
                 </div>
