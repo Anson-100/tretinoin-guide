@@ -10,8 +10,8 @@ const stars = [
   { x: -25, y: -8, size: 11, spin: -60 },
   { x: -18, y: -27, size: 14, spin: -40 },
   { x: 1, y: -36, size: 12, spin: 30 },
-  { x: 20, y: -28, size: 15, spin: 50 },
-  { x: 31, y: -11, size: 10, spin: 70 },
+  { x: 17, y: -31, size: 15, spin: 50 },
+  { x: 29, y: -18, size: 10, spin: 70 },
 ];
 
 /** Thumbs up that pops once, with a few gold stars, when scrolled into view. */
