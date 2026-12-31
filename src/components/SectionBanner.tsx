@@ -154,10 +154,17 @@ export default function SectionBanner({
           />
         </span>
         <span className="flex items-center gap-x-3 text-lg text-zinc-900 dark:text-zinc-100">
-          {step && (
-            <strong className={`font-semibold ${styles.text}`}>Step {step}</strong>
-          )}
-          <span className="text-xl font-semibold">{title}</span>
+          {/* Phones: small "Step N" above the title, so a long title still fits. */}
+          <span className="flex flex-col items-center gap-x-3 sm:flex-row">
+            {step && (
+              <strong
+                className={`text-sm font-semibold sm:text-lg ${styles.text}`}
+              >
+                Step {step}
+              </strong>
+            )}
+            <span className="text-xl font-semibold">{title}</span>
+          </span>
           <ChevronDownIcon
             aria-hidden="true"
             className={`size-5 transition-transform duration-400 ease-in-out motion-reduce:transition-none ${open ? "" : "rotate-180"} ${styles.text}`}

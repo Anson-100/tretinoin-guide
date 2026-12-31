@@ -1,8 +1,6 @@
 import { Fragment } from "react";
-import Image from "next/image";
 import {
   ArrowDownIcon,
-  ArrowTopRightOnSquareIcon,
   CheckIcon,
   InformationCircleIcon,
 } from "@heroicons/react/20/solid";
@@ -10,7 +8,9 @@ import Badge from "@/components/Badge";
 import CellTurnover from "@/components/CellTurnover";
 import CollagenBoost from "@/components/CollagenBoost";
 import FadeIn from "@/components/FadeIn";
+import ProductCards from "@/components/ProductCards";
 import SectionBanner from "@/components/SectionBanner";
+import { differin } from "@/data/products";
 
 const points = [
   {
@@ -306,7 +306,8 @@ export default function Information() {
                       className="size-5 text-white"
                     />
                   </span>
-                  <div className="flex min-w-0 flex-1 justify-between gap-x-4">
+                  {/* Phones: steps and availability go under the text; side by side is too wide. */}
+                  <div className="flex min-w-0 flex-1 flex-col justify-between gap-x-4 gap-y-2 sm:flex-row">
                     <p>
                       <strong className="text-xl font-semibold text-zinc-800 dark:text-zinc-200">
                         {stage.name}
@@ -314,7 +315,7 @@ export default function Information() {
                       <br />
                       {stage.content}
                     </p>
-                    <div className="flex flex-col items-end gap-y-1 text-right whitespace-nowrap">
+                    <div className="flex flex-wrap items-center gap-x-3 whitespace-nowrap sm:flex-col sm:flex-nowrap sm:items-end sm:gap-y-1 sm:text-right">
                       <span className="font-semibold text-zinc-800 dark:text-zinc-200">
                         {stage.stepsAway === 0
                           ? "Active"
@@ -334,7 +335,7 @@ export default function Information() {
                           />
                         ))}
                       </div>
-                      <span>{stage.availability}</span>
+                      <span className="w-full sm:w-auto">{stage.availability}</span>
                     </div>
                   </div>
                 </div>
@@ -425,31 +426,11 @@ export default function Information() {
             one step of conversion, which is why Differin is the best second
             choice.
           </p>
-          {/* Square product photo on white, shown whole in a 16:9 frame (same frame as the videos). */}
-          {/* Links to Amazon, with the same hover as the cleanser cards. */}
-          <a
-            href="https://www.amazon.com/Differin-Adapalene-prescription-strength-treatment/dp/B07ZTN5N1V?th=1"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Differin Adapalene Gel on Amazon (opens in a new tab)"
-            className="group relative mt-10 block aspect-video w-full overflow-hidden rounded-xl bg-white shadow-lg focus:outline-none dark:brightness-85"
-          >
-            <Image
-              alt="Differin Adapalene Gel 0.1% box and pump bottle"
-              src="/images/differin-gel.jpg"
-              fill
-              sizes="(min-width: 768px) 768px, 100vw"
-              className="object-contain transition-transform duration-300 ease-out group-hover:scale-105 group-focus-visible:scale-105"
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute top-4 right-4 flex items-center gap-x-1.5 rounded-full bg-white/90 px-3 py-1 text-lg font-semibold text-sky-700 opacity-0 shadow-sm ring-1 ring-sky-700/20 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
-            >
-              <ArrowTopRightOnSquareIcon className="size-5" />
-              Amazon link
-            </span>
-            <span className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-gray-900/10 ring-inset dark:ring-white/10" />
-          </a>
+        </FadeIn>
+
+        <ProductCards products={[differin]} color="sky" className="mt-10" />
+
+        <FadeIn className="mx-auto max-w-3xl text-lg/8 text-zinc-700 dark:text-zinc-400">
           <h3 className={headingClass}>
             So what is the main takeaway before we move on?
           </h3>
