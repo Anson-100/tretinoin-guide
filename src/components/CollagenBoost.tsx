@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import useIsPhone from "./useIsPhone";
+import PairButtons from "@/components/PairButtons";
 
 // ---- Layouts (SVG units) ----
 // The SVG is only the skin; the "Surface" label and collagen meter are HTML so
@@ -329,27 +330,16 @@ export default function CollagenBoost({
     <figure className={`mx-auto w-full max-w-md sm:max-w-none ${className}`}>
       {/* Same frame as the hero tiles and product photos. */}
       <div className="relative overflow-hidden rounded-xl bg-white shadow-lg dark:bg-taupe-900">
-        {/* Underline tabs (like the navbar active link): their own row on phones, inside the animation (top left) on wider screens. */}
-        <div
-          role="group"
-          aria-label="Skin type"
-          className="flex gap-x-4 px-4 pt-3 sm:absolute sm:top-3 sm:left-4 sm:z-10 sm:p-0"
-        >
-          {(Object.keys(MODES) as Mode[]).map((m) => (
-            <button
-              key={m}
-              type="button"
-              onClick={() => selectMode(m)}
-              aria-pressed={mode === m}
-              className={`border-b-2 pb-0.5 text-base font-semibold transition-colors hover:cursor-pointer ${
-                mode === m
-                  ? "border-sky-600 text-zinc-900 dark:border-sky-500 dark:text-zinc-100"
-                  : "border-transparent text-zinc-500 hover:border-zinc-300 hover:text-zinc-800 dark:text-zinc-400 dark:hover:border-zinc-600 dark:hover:text-zinc-200"
-              }`}
-            >
-              {MODES[m].label}
-            </button>
-          ))}
+        {/* Their own row on phones, inside the animation (top left) on wider screens. */}
+        <div className="px-4 pt-3 sm:absolute sm:top-3 sm:left-3 sm:z-10 sm:p-0">
+          <PairButtons
+            label="Skin type"
+            left={MODES.aging.label}
+            right={MODES.tretinoin.label}
+            isRight={mode === "tretinoin"}
+            size="sm"
+            onChange={(isRight) => selectMode(isRight ? "tretinoin" : "aging")}
+          />
         </div>
 
         {/* Collagen meter: its own row on phones, top right on wider screens. */}
