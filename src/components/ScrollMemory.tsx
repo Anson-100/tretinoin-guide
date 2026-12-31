@@ -110,7 +110,7 @@ export default function ScrollMemory() {
                   Welcome back!
                 </h3>
               </div>
-              <p className="mt-2 text-lg text-zinc-700 dark:text-zinc-300">
+              <p className="mt-2 text-lg text-zinc-700 dark:text-zinc-400">
                 We saved your spot, so you&apos;re right where you left off.
               </p>
               <div className="mt-3 -mx-3 flex flex-wrap gap-x-2">

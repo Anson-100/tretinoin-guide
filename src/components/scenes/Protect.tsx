@@ -36,7 +36,7 @@ export default function Protect() {
               Are we almost done? What do I need to know about moisturizers and
               sunscreen?
             </h2>
-            <p className="mt-8 text-xl/8 dark:text-zinc-300">
+            <p className="mt-8 text-xl/8 dark:text-zinc-400">
               You can either buy a separate product for a moisturizer and
               sunscreen or you can buy something that contains both. A lot of
               sunscreens contain moisturizers anyway, so this may be a good

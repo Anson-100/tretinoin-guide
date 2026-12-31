@@ -112,7 +112,7 @@ export default function Hero() {
                 </span>
               </FadeIn>
               <FadeIn delay={0.1}>
-                <p className="mt-8 text-lg font-medium text-pretty text-zinc-700 sm:max-w-md sm:text-xl/8 lg:max-w-none dark:text-zinc-300">
+                <p className="mt-8 text-lg font-medium text-pretty text-zinc-700 sm:max-w-md sm:text-xl/8 lg:max-w-none dark:text-zinc-400">
                   <span className="text-sky-600 dark:text-sky-400">
                     New to skincare? Looksmaxxing? Anti-aging? Acne?
                   </span>{" "}

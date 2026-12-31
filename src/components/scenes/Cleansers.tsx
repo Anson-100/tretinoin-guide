@@ -38,7 +38,7 @@ export default function Cleansers() {
               What cleanser product should I use?
             </h2>
 
-            <p className="mt-8 text-xl/8 dark:text-zinc-300">
+            <p className="mt-8 text-xl/8 dark:text-zinc-400">
               No need to get fancy here. Just go to Target or Walmart or
               Walgreens and buy something made by CeraVe. This brand
               specifically leaves added fragrances out of their products. This
@@ -48,7 +48,7 @@ export default function Cleansers() {
               with a cleanser from a major brand that is gentle and not harsh on
               your skin.
             </p>
-            <p className="mt-8 text-xl/8 dark:text-zinc-300">
+            <p className="mt-8 text-xl/8 dark:text-zinc-400">
               Neutrogena and La Roche-Posay have decent cleanser products but
               some of them contain added fragrance. Avoid brands like Clean &
               Clear and St. Ives. Their products are usually harsh, full of
