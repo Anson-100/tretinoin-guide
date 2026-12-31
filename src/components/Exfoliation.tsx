@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import skinTagColors from "./skinTagColors";
 import useIsPhone from "./useIsPhone";
 
 // Two animations that share one skin drawing, so they always match:
@@ -343,7 +344,7 @@ function Grit({ scene, t }: { scene: Scene; t: number }) {
 
 const ARIA: Record<Kind, string> = {
   chemical:
-    "Animation of chemical exfoliation: acid soaks into the layer of dead cells on the skin, dissolves the glue between them, and they let go, leaving the skin underneath intact.",
+    "Animation of chemical exfoliation: acid soaks into the layer of dead cells on the skin, dissolves the bonds between them, and they let go, leaving the skin underneath intact.",
   mechanical:
     "Animation of mechanical exfoliation: rough grit scrapes back and forth across the skin, rips dead cells off unevenly, and leaves microscopic lacerations.",
 };
@@ -455,36 +456,36 @@ type Tag = {
   y: number;
   show: number; // opacity
   side?: "left" | "right"; // centered when left out
-  danger?: boolean;
+  color: keyof typeof skinTagColors;
 };
 
 function tagsFor(kind: Kind, { surfaceY, baseY, cuts }: Scene, t: number): Tag[] {
   const end = LOOP - FADE;
   const above = surfaceY - 62;
-  const living: Tag = { text: "Living cells", y: baseY - 18, show: 1, side: "right" };
+  const living: Tag = { text: "Living cells", color: "layer", y: baseY - 18, show: 1, side: "right" };
   if (kind === "chemical") {
     const y = surfaceY + 38;
     return [
       living,
-      { text: "Dead cells", y: above, show: during(t, 0, 3.4), side: "right" },
-      { text: "Acid", y: 28, show: during(t, 0.4, 2.6), side: "left" },
-      { text: "Glue dissolves", y, show: during(t, 2.7, 4.7) },
-      { text: "Dead cells let go", y, show: during(t, 5.2, 7) },
-      { text: "Skin stays intact", y, show: during(t, 7.5, end) },
+      { text: "Dead cells", color: "layer", y: above, show: during(t, 0, 3.4), side: "right" },
+      { text: "Acid", color: "feature", y: 28, show: during(t, 0.4, 2.6), side: "left" },
+      { text: "Bond dissolves", color: "feature", y, show: during(t, 2.7, 4.7) },
+      { text: "Dead cells let go", color: "feature", y, show: during(t, 5.2, 7) },
+      { text: "Skin stays intact", color: "feature", y, show: during(t, 7.5, end) },
     ];
   }
   const deepest = Math.max(...cuts.map((c) => c.depth));
   return [
     living,
-    { text: "Dead cells", y: above, show: during(t, 0, 1), side: "right" },
-    { text: "Rough grit", y: 28, show: during(t, 1, 6.6) },
+    { text: "Dead cells", color: "layer", y: above, show: during(t, 0, 1), side: "right" },
+    { text: "Rough grit", color: "feature", y: 28, show: during(t, 1, 6.6) },
     {
       text: "Microscopic lacerations",
       y: surfaceY + deepest + 26,
       show: during(t, 3, end),
-      danger: true,
+      color: "danger",
     },
-    { text: "Uneven, patchy surface", y: surfaceY - 46, show: during(t, 7.5, end) },
+    { text: "Uneven, patchy surface", color: "feature", y: surfaceY - 46, show: during(t, 7.5, end) },
   ];
 }
 
@@ -541,11 +542,7 @@ export default function Exfoliation({
           aria-hidden="true"
           className={`absolute -translate-y-1/2 rounded-full px-2.5 py-0.5 text-base/6 font-semibold whitespace-nowrap shadow-sm ring-1 ${
             tag.side ? SIDE[tag.side] : "left-1/2 -translate-x-1/2"
-          } ${
-            tag.danger
-              ? "bg-red-700 text-white ring-red-900/20"
-              : "bg-white/90 text-zinc-800 ring-zinc-900/10 dark:bg-taupe-900/90 dark:text-zinc-200 dark:ring-white/10"
-          }`}
+          } ${skinTagColors[tag.color]}`}
           style={{
             top: `${(tag.y / scene.h) * 100}%`,
             opacity: tag.show.toFixed(2),

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import skinTagColors from "./skinTagColors";
 import useIsPhone from "./useIsPhone";
 import PairButtons from "@/components/PairButtons";
 
@@ -318,7 +319,7 @@ export default function CollagenBoost({
       <Skin scene={scene} anim={anim} className="block" />
       <span
         aria-hidden="true"
-        className="absolute left-3 -translate-y-1/2 rounded-full bg-white/90 px-2 py-0.5 text-base font-semibold whitespace-nowrap text-zinc-800 shadow-sm ring-1 ring-zinc-900/10 dark:bg-taupe-900/90 dark:text-zinc-200 dark:ring-white/10"
+        className={`absolute left-3 -translate-y-1/2 rounded-full px-2 py-0.5 text-base font-semibold whitespace-nowrap shadow-sm ring-1 ${skinTagColors.layer}`}
         style={{ top: `${(scene.labelY / scene.h) * 100}%` }}
       >
         Surface
