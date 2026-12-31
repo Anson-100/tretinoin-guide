@@ -305,15 +305,21 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Tapping anywhere outside the menu closes it, without also pressing
-          whatever is underneath (e.g. a product tile). */}
-      {isMenuToggled && (
-        <div
-          aria-hidden="true"
-          onClick={() => setIsMenuToggled(false)}
-          className="fixed inset-0 z-40 xl:hidden"
-        />
-      )}
+      {/* Dims the page behind the menu. Tapping anywhere outside the menu closes
+          it, without also pressing whatever is underneath (e.g. a product tile). */}
+      <AnimatePresence>
+        {isMenuToggled && (
+          <motion.div
+            aria-hidden="true"
+            onClick={() => setIsMenuToggled(false)}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, pointerEvents: "none" }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+            className="fixed inset-0 z-40 bg-black/50 backdrop-blur-xs xl:hidden dark:bg-black/60"
+          />
+        )}
+      </AnimatePresence>
       {/* MOBILE MENU: sits over the bar's bottom line and shadow, so there's no
           divider where the two meet and the panel's edge runs on from the line.
           The clip-path keeps the panel's own shadow off the bar. */}
