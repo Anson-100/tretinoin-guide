@@ -155,15 +155,17 @@ export default function Protect() {
               So why not just use a mineral sunscreen to be safe?
             </h3>
             <p className="mt-6">
-              This is definitely an option. The downside is that mineral
-              sunscreens often leave a white cast and can feel thick or chalky.
-              Tinted versions help a lot with the white cast.
+              This is definitely an option. The downside is that a lot of
+              mineral sunscreens leave a white cast and can feel thick or
+              chalky. Some are decent though. The CeraVe Invisible Mineral
+              Sunscreen SPF 50 is one I like a lot; it goes on light and
+              doesn&apos;t leave a white cast.
             </p>
             <p className="mt-6">
-              This information is meant to give you the facts needed to form a
-              mental model, which will help you make the best decision for you
-              and filter information effectively if you decide to do more
-              research.
+              As mentioned previously, this information is meant to give you the
+              facts needed to form a mental model, which will help you make the
+              best decision for you and filter information effectively if you
+              decide to do more research.
             </p>
             {/* ── Sunshine ── */}
             <Badge id="sunshine" color="emerald" className="mt-16 mb-4">
