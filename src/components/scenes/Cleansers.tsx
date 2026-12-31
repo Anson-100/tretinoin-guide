@@ -1,10 +1,11 @@
-import { HandThumbDownIcon, HandThumbUpIcon } from "@heroicons/react/24/solid";
+import { HandThumbDownIcon } from "@heroicons/react/24/solid";
 import Badge from "@/components/Badge";
 import Exfoliation from "@/components/Exfoliation";
 import FadeIn from "@/components/FadeIn";
 import ProductCards from "@/components/ProductCards";
 import { cleanserOptions } from "@/data/products";
 import SectionBanner from "@/components/SectionBanner";
+import ThumbsUp from "@/components/ThumbsUp";
 
 // Step 1 = Cleanse, so this section's accent is amber (hero step color).
 
@@ -116,10 +117,7 @@ export default function Cleansers() {
                 <li key={point.title}>
                   <div className="flex max-w-xl items-start gap-x-3">
                     {point.good ? (
-                      <HandThumbUpIcon
-                        aria-label="Recommended"
-                        className="mt-1 size-6 flex-none text-emerald-600 dark:text-emerald-400"
-                      />
+                      <ThumbsUp />
                     ) : (
                       <HandThumbDownIcon
                         aria-label="Avoid"
