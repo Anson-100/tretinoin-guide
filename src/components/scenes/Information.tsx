@@ -224,6 +224,15 @@ export default function Information() {
               with the right products for you.
             </p>
             <h3 className={headingClass}>
+              What about toners, serums, and all that other stuff?
+            </h3>
+            <p className="mt-6">
+              They can be used, and some can be great additions, but they are
+              satellites. These 3 steps are the main stack that everything else
+              orbits. Get the stack down first, then add extras if you want
+              them.
+            </p>
+            <h3 className={headingClass}>
               Great, so what is the big deal about Tretinoin? Why should this be
               the nucleus of my routine?
             </h3>
