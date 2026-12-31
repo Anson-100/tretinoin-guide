@@ -27,7 +27,7 @@ export default function Footer() {
         <Logo large />
         <nav
           aria-label="Footer"
-          className="mt-6 flex flex-wrap items-center justify-center gap-x-12 gap-y-3 text-base/6"
+          className="mt-6 flex flex-wrap items-center justify-center gap-x-12 gap-y-3 "
         >
           {links.map((link) => (
             <a
@@ -44,7 +44,7 @@ export default function Footer() {
           ))}
         </nav>
 
-        <div className="mt-14 pb-3 text-center text-base/6 text-zinc-700 dark:text-zinc-400">
+        <div className="mt-14 pb-3 text-center text-zinc-700 dark:text-zinc-400">
           <p>For informational purposes only.</p>
           <p>&copy; {year} Skincare Stuff. All rights reserved.</p>
         </div>

@@ -26,7 +26,7 @@ const points = [
   {
     title: "Protect.",
     color: "text-emerald-600 dark:text-emerald-400",
-    body: "After cleansing your skin to make it not dirty and putting something on your skin to make it look better, you need to protect this investment and lock in the changes. This is accomplished with moisturizers and sunscreens.",
+    body: "After cleansing your skin to make it not dirty and putting something on your skin to make it look better, you need to protect this investment and lock in the changes. This is accomplished with moisturizer and sunscreen.",
   },
 ];
 
