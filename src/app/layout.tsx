@@ -13,7 +13,11 @@ export const metadata: Metadata = {
   description:
     "A plain-language guide to Tretinoin: what it does, the benefits, the drawbacks, a simple routine, and videos from doctors. For informational purposes only.",
   // Link previews. The picture is opengraph-image.png, next to this file.
-  openGraph: { type: "website", url: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    title: "Use Tretinoin: a simple skincare guide",
+  },
   twitter: { card: "summary_large_image" },
 };
 
