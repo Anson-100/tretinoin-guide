@@ -176,15 +176,15 @@ export default function Protect() {
               No. Tretinoin doesn&apos;t turn you into a vampire. In the
               beginning, it may be good to avoid spending an entire day at the
               beach. However, if you must, just make sure to use sunscreen,
-              reapply when necessary, and have a source of shade, if possible.
+              reapply when necessary, and have a source of shade.
             </p>
             <p className="mt-6 italic">
               I have found that, even when totally consistent with my skincare
               and having everything dialed in, my complexion can still look a
-              bit uneven if I don&apos;t get a little sun here and there, with
-              sunscreen on. Just enough sunlight can do wonders and is often the
-              only way to really unlock the full potential of my complexion
-              (this isn&apos;t advice; just a personal anecdote).
+              bit uneven if I don&apos;t get a little sun here and there (with
+              sunscreen, of course). An hour or two of sunlight can work wonders
+              and is often the only way to really unlock the full potential of
+              my complexion (this isn&apos;t advice; just a personal anecdote).
             </p>
             <h3 className={headingClass}>Some good options</h3>
             <p className="mt-6">
