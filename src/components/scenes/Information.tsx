@@ -112,7 +112,7 @@ export default function Information() {
               What is Tretinoin? What is even the point of this web page?
             </h2>
             <p className="mt-8 text-xl/8 dark:text-zinc-300">
-              Having a youthful glowing complexion improves quality of life and
+              Having a youthful, glowing complexion improves quality of life and
               that is a fact of life. Most topical skincare products claim to
               deliver this result but fail to do so. Tretinoin will noticeably
               improve your complexion if used correctly in a routine with a
@@ -190,8 +190,8 @@ export default function Information() {
               <div className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-gray-900/10 ring-inset dark:ring-white/10" />
             </figure>
             <h3 className={headingClass}>
-              My skincare only needs 3 steps? Does that mean I only need 3
-              products? Which ones?
+              My skincare routine only needs 3 steps? Does that mean I only need
+              3 products? Which ones?
             </h3>
             <p className="mt-6">
               You probably noticed the cards at the top of this page. Think of
