@@ -194,11 +194,11 @@ export default function Information() {
               3 products? Which ones?
             </h3>
             <p className="mt-6">
-              You probably noticed the cards at the top of this page. Think of
-              that when you are at the store looking at products and deciding
-              which ones to buy. And, yes, less is more when it comes to the
-              number of products involved in your routine. After all, we all
-              have lives to live.
+              You probably noticed the three cards at the top of this page.
+              Think of that when you are at the store looking at products and
+              deciding which ones to buy. And, yes, less is more when it comes
+              to the number of products involved in your routine. After all, we
+              all have lives to live.
             </p>
             <ol role="list" className="mt-8 max-w-xl space-y-8">
               {points.map((point, i) => (
