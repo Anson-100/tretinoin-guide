@@ -39,13 +39,14 @@ export default function Cleansers() {
             </h2>
 
             <p className="mt-8 text-xl/8 dark:text-zinc-300">
-              No need to get fancy here. Just go to Walmart or Walgreens and buy
-              something made by CeraVe. This brand specifically leaves added
-              fragrances out of their products. This is good because they
-              don&apos;t serve a purpose and there is no requirement to list
-              what fragrances are made of, which means they could be harmful.
-              The objective is to fill in the blank for step 1 with a cleanser
-              from a major brand that is gentle and not harsh on your skin.
+              No need to get fancy here. Just go to Target or Walmart or
+              Walgreens and buy something made by CeraVe. This brand
+              specifically leaves added fragrances out of their products. This
+              is good because they don&apos;t serve a purpose and there is no
+              requirement to list what fragrances are made of, which means they
+              could be harmful. The objective is to fill in the blank for step 1
+              with a cleanser from a major brand that is gentle and not harsh on
+              your skin.
             </p>
             <p className="mt-8 text-xl/8 dark:text-zinc-300">
               Neutrogena and La Roche-Posay have decent cleanser products but
