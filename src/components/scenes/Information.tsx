@@ -107,7 +107,7 @@ export default function Information() {
     <section id="information" className="scroll-mt-[72px]">
       <SectionBanner step={2} title="Why Tretinoin?">
         <div className="px-6 py-24 sm:py-32 lg:px-8">
-          <FadeIn className="mx-auto max-w-3xl text-lg/8 text-zinc-700 dark:text-zinc-500">
+          <FadeIn className="mx-auto max-w-3xl text-lg/8 text-zinc-700 dark:text-zinc-300">
             <h2 className="text-4xl font-semibold tracking-tight text-pretty text-sky-600 sm:text-5xl dark:text-sky-400">
               What is Tretinoin? What is even the point of this web page?
             </h2>
@@ -451,7 +451,7 @@ export default function Information() {
 
           <ProductCards products={[differin]} color="sky" className="mt-10" />
 
-          <FadeIn className="mx-auto max-w-3xl text-lg/8 text-zinc-700 dark:text-zinc-500">
+          <FadeIn className="mx-auto max-w-3xl text-lg/8 text-zinc-700 dark:text-zinc-300">
             <h3 className={headingClass}>
               So what is the main takeaway before we move on?
             </h3>

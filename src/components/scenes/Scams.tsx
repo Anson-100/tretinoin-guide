@@ -64,7 +64,7 @@ export default function Scams() {
               <h3 className="mt-3 text-2xl font-semibold tracking-tight text-zinc-800 dark:text-zinc-200">
                 {item.name}
               </h3>
-              <p className="mt-4 text-lg/8 text-zinc-700 dark:text-zinc-500">
+              <p className="mt-4 text-lg/8 text-zinc-700 dark:text-zinc-300">
                 {item.body}
               </p>
             </article>
