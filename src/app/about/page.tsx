@@ -41,11 +41,11 @@ export default function About() {
           <div className="mx-auto max-w-2xl lg:grid lg:max-w-none lg:grid-cols-2 lg:items-center lg:gap-x-16">
             <FadeIn>
               <h1 className="text-5xl font-semibold tracking-tight text-balance text-zinc-900 sm:text-7xl dark:text-zinc-100">
-                Hi, I&apos;m Michael.
+                Who made this?
               </h1>
               <p className="mt-8 max-w-xl text-lg font-medium text-pretty text-zinc-700 sm:text-xl/8 dark:text-zinc-300">
                 I&apos;m not a doctor, just someone who spent years figuring out
-                skincare the hard way. I hope this page saves you some time and
+                skincare the hard way. I hope this site saves you some time and
                 money.
               </p>
               <Link
@@ -61,8 +61,8 @@ export default function About() {
             >
               {/* The whole photo at its own 3:4 shape, never cropped. */}
               <Image
-                src="/images/michael.jpg"
-                alt="Michael, smiling and looking to the side"
+                src="/images/about.jpg"
+                alt="The person who made this site, smiling and looking to the side"
                 width={1200}
                 height={1600}
                 priority
