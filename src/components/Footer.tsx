@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useSyncExternalStore } from "react";
 import Logo from "@/components/Logo";
 import { links, scrollToSection } from "@/components/Navbar";
@@ -11,6 +13,7 @@ const getYear = () => new Date().getFullYear();
 const getServerYear = () => null;
 
 export default function Footer() {
+  const onGuide = usePathname() === "/";
   const year = useSyncExternalStore(subscribe, getYear, getServerYear);
 
   return (
@@ -30,18 +33,25 @@ export default function Footer() {
           className="mt-6 flex flex-wrap items-center justify-center gap-x-12 gap-y-3 "
         >
           {links.map((link) => (
-            <a
+            <Link
               key={link.id}
-              href={`#${link.id}`}
+              href={`/#${link.id}`}
               onClick={(e) => {
+                if (!onGuide) return; // let the link open the guide
                 e.preventDefault();
                 scrollToSection(link.id);
               }}
               className="text-zinc-800 hover:underline dark:text-zinc-200"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
+          <Link
+            href="/about"
+            className="text-zinc-800 hover:underline dark:text-zinc-200"
+          >
+            About
+          </Link>
         </nav>
 
         <div className="mt-14 pb-3 text-center text-zinc-700 dark:text-zinc-400">
