@@ -112,11 +112,11 @@ export default function Information() {
               What is Tretinoin? What is even the point of this web page?
             </h2>
             <p className="mt-8 text-xl/8 dark:text-zinc-300">
-              Having a youthful, glowing complexion improves quality of life and
-              that is a fact of life. Most topical skincare products claim to
-              deliver this result but fail to do so. Tretinoin will noticeably
-              improve your complexion if used correctly in a routine with a
-              couple of other products that support it.
+              Having a youthful, glowing, blemish-free complexion improves
+              quality of life and that is a fact of life. Most topical skincare
+              products claim to deliver this result but fail to do so. Tretinoin
+              will noticeably improve your complexion if used correctly in a
+              routine with a couple of other products that support it.
             </p>
             <p className="mt-8 text-xl/8 dark:text-zinc-300">
               I&apos;ve been to many appointments with several dermatologists
@@ -137,7 +137,7 @@ export default function Information() {
               learning something new: knowing where to start and filtering out
               all of the information (and products) you don&apos;t actually
               need. I made this for my younger self and anyone else who wants to
-              understand skincare and put together an s-tier routine without
+              understand skincare and put together an S-tier routine without
               wasting time and money.
             </p>
             <p className="mt-6 text-xl/8 dark:text-zinc-300">
