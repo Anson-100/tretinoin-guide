@@ -353,7 +353,8 @@ export default function Navbar() {
       </AnimatePresence>
       {/* MOBILE MENU: sits over the bar's bottom line and shadow, so there's no
           divider where the two meet and the panel's edge runs on from the line.
-          The clip-path keeps the panel's own shadow off the bar. */}
+          The clip-path keeps the panel's own shadow off the bar. Its bottom edge
+          stops 5/6 of the way down the screen, and the rest scrolls inside. */}
       <AnimatePresence>
         {isMenuToggled && (
           <motion.div
@@ -362,7 +363,7 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="fixed top-[72px] right-0 z-50 [clip-path:inset(0_-1rem_-1rem_-1rem)] dark:top-[70px] max-h-[calc(100dvh-72px)] w-7/8 overflow-y-auto overscroll-contain bg-taupe-200 rounded-bl-2xl shadow-[-4px_0_6px_-2px_rgba(0,0,0,0.06),0_4px_6px_-2px_rgba(0,0,0,0.08)] md:w-2/5 md:rounded-bl-lg xl:hidden dark:border-b-2 dark:border-l-2 dark:border-taupe-800 dark:bg-taupe-950 dark:shadow-none"
+            className="fixed top-[72px] right-0 z-50 [clip-path:inset(0_-1rem_-1rem_-1rem)] dark:top-[70px] max-h-[calc(100dvh*5/6-72px)] w-7/8 overflow-y-auto overscroll-contain bg-taupe-200 rounded-bl-2xl shadow-[-4px_0_6px_-2px_rgba(0,0,0,0.06),0_4px_6px_-2px_rgba(0,0,0,0.08)] md:w-2/5 md:rounded-bl-lg xl:hidden dark:border-b-2 dark:border-l-2 dark:border-taupe-800 dark:bg-taupe-950 dark:shadow-none"
           >
             <div className="mx-2 mt-2 flex flex-col items-center text-lg sm:mx-4">
               <ul role="list" className="mb-4 w-full">
