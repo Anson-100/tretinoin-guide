@@ -22,10 +22,17 @@ const sunscreen = toOption(
     .flatMap((g) => g.products)
     .find((p) => p.name === "CeraVe Invisible Mineral Sunscreen SPF 50")!,
 );
+// The one Michael uses. The guide itself keeps its own Tretinoin photo.
+const myTretinoin: Option = {
+  ...tretinoin,
+  image: "/images/tretinoin-cream-padagis.jpg",
+  bg: "bg-white",
+};
 // Not one of the guide's recommendations, so it's only listed here.
 const snailCream: Option = {
   name: "COSRX Advanced Snail 92 All in One Cream",
   short: "COSRX Snail 92 Cream",
+  image: "/images/cosrx-snail-92-cream.jpg",
   bg: "bg-white",
   href: "https://www.amazon.com/dp/B01LEJ5MSK",
 };
@@ -74,7 +81,7 @@ export default function MyRoutine() {
               // The label above the tile fills the rest of the stagger.
               className="lg:pt-10"
               time="At night"
-              tiles={[tretinoin]}
+              tiles={[myTretinoin]}
             >
               <Names color="sky" names={["Tretinoin 0.05%"]} />
             </StepColumn>
