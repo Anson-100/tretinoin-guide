@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const inter = Inter({
@@ -59,6 +60,8 @@ export default function RootLayout({
         className={`${inter.className} bg-taupe-200 dark:bg-taupe-950 font-sans text-zinc-700 dark:text-zinc-300 antialiased`}
       >
         {children}
+        {/* Counts visits. Private numbers, in the Analytics tab on Vercel. */}
+        <Analytics />
       </body>
     </html>
   );
