@@ -78,11 +78,10 @@ export default function MyRoutine() {
               number={2}
               label="Treat"
               accent="sky"
-              // The label above the tile fills the rest of the stagger.
-              className="lg:pt-10"
-              time="At night"
+              className="lg:pt-18"
               tiles={[myTretinoin]}
             >
+              <p className={timeClass}>At night</p>
               <Names color="sky" names={["Tretinoin 0.05%"]} />
             </StepColumn>
             <StepColumn
