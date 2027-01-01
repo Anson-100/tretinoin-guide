@@ -63,8 +63,8 @@ const PHONE: Layout = {
 const SHED_START = 0.88; // fraction of a cell's life spent rising before it sheds
 
 const MODES = {
-  normal: { label: "Normal skin", seconds: 30 },
-  tretinoin: { label: "On tretinoin", seconds: 15 },
+  normal: { label: "Normal/aging skin", seconds: 30 },
+  tretinoin: { label: "On tret", seconds: 15 },
 } as const;
 type Mode = keyof typeof MODES;
 
@@ -255,7 +255,7 @@ function Skin({
       viewBox={`0 0 ${w} ${h}`}
       className={`w-full dark:brightness-85 ${className}`}
       role="img"
-      aria-label="Animation of skin cell turnover: new cells form at the bottom of the epidermis, rise, flatten, and shed from the surface. Untreated, dead cells cling to the surface and clog a pore into a pimple, and a fine line creases the surface. On tretinoin, cells shed cleanly, the pore clears, and the line fills in."
+      aria-label="Animation of skin cell turnover: new cells form at the bottom of the epidermis, rise, flatten, and shed from the surface. In normal/aging skin, dead cells cling to the surface and clog a pore into a pimple, and a fine line creases the surface. On tretinoin, cells shed cleanly, the pore clears, and the line fills in."
     >
       <defs>
         <clipPath id={`ct-skin-${id}`}>

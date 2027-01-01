@@ -14,7 +14,8 @@ type Props = {
 
 /**
  * Picks one of two options. Two joined buttons: the picked one stays pressed
- * in, and the other one is raised and a little grayed out.
+ * in, and the other one is raised and a little grayed out. On phones each is as
+ * wide as its text, so a long label fits; on wider screens they match.
  */
 export default function PairButtons({
   label,
@@ -54,7 +55,7 @@ export default function PairButtons({
     <div
       role="radiogroup"
       aria-label={label}
-      className="relative inline-grid grid-cols-2 text-base font-semibold select-none"
+      className="relative inline-grid grid-cols-[auto_auto] text-base font-semibold select-none sm:grid-cols-2"
     >
       {side(left, false)}
       {side(right, true)}

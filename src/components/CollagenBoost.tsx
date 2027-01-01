@@ -44,8 +44,8 @@ const PHONE: Layout = {
 };
 
 const MODES = {
-  aging: { label: "Aging skin" },
-  tretinoin: { label: "With tretinoin" },
+  aging: { label: "Normal/aging skin" },
+  tretinoin: { label: "On tret" },
 } as const;
 type Mode = keyof typeof MODES;
 
@@ -193,7 +193,7 @@ function Skin({
       viewBox={`0 0 ${w} ${h}`}
       className={`w-full dark:brightness-85 ${className}`}
       role="img"
-      aria-label="Skin cross-section showing the collagen mesh under the surface, sparse in aging skin and dense with tretinoin."
+      aria-label="Skin cross-section showing the collagen mesh under the surface, sparse in normal/aging skin and dense on tretinoin."
     >
       <defs>
         <clipPath id={`cb-dermis-${id}`}>

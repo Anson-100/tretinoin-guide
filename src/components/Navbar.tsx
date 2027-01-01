@@ -9,12 +9,15 @@ import {
   type ComponentType,
   type SVGProps,
 } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import {
   ListBulletIcon,
   QuestionMarkCircleIcon,
   ShieldCheckIcon,
   SparklesIcon,
+  UserCircleIcon,
 } from "@heroicons/react/24/outline";
 import Badge, { type BadgeColor } from "@/components/Badge";
 import DarkModeToggle from "@/components/DarkModeToggle";
@@ -80,11 +83,11 @@ export const links: NavLink[] = [
 const sectionIds = links.map((l) => l.id);
 
 /** Smoothly scrolls to a section, offset by the fixed navbar height. No route/hash change. */
-export function scrollToSection(id: string) {
+export function scrollToSection(id: string, how?: ScrollBehavior) {
   const prefersReduced = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
   ).matches;
-  const behavior: ScrollBehavior = prefersReduced ? "auto" : "smooth";
+  const behavior = how ?? (prefersReduced ? "auto" : "smooth");
 
   if (id === "top") {
     window.scrollTo({ top: 0, behavior });
@@ -97,7 +100,11 @@ export function scrollToSection(id: string) {
 }
 
 /** Smoothly scrolls to a badge inside a section, opening the section first if it's collapsed. */
-function scrollToPart(sectionId: string, partId: string) {
+function scrollToPart(
+  sectionId: string,
+  partId: string,
+  how?: ScrollBehavior,
+) {
   document
     .getElementById(sectionId)
     ?.dispatchEvent(new Event(OPEN_SECTION_EVENT));
@@ -111,10 +118,21 @@ function scrollToPart(sectionId: string, partId: string) {
     el = el.offsetParent as HTMLElement | null;
   }
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
+  window.scrollTo({ top, behavior: how ?? (reduce ? "auto" : "smooth") });
+}
+
+/** Jumps straight to the section or badge named in a link like "/#cleansers". */
+export function jumpToHash(id: string) {
+  const section = links.find((l) => l.parts?.some((part) => part.id === id));
+  if (section) scrollToPart(section.id, id, "instant");
+  else scrollToSection(id, "instant");
 }
 
 export default function Navbar() {
+  // On other pages (e.g. /about) the links lead back to the guide.
+  const pathname = usePathname();
+  const onGuide = pathname === "/";
+  const onAbout = pathname === "/about";
   const [isMenuToggled, setIsMenuToggled] = useState(false);
   const [activeId, setActiveId] = useState<string | null>(null);
 
@@ -177,8 +195,9 @@ export default function Navbar() {
 
   const handleNavClick = useCallback(
     (e: MouseEvent<HTMLAnchorElement>, id: string, partId?: string) => {
-      e.preventDefault();
       setIsMenuToggled(false);
+      if (!onGuide) return; // let the link open the guide
+      e.preventDefault();
       // Highlight the clicked link right away and keep it through the scroll,
       // even if the page can't scroll far enough to bring the section to the top.
       setActiveId(id === "top" ? null : id);
@@ -187,14 +206,14 @@ export default function Navbar() {
       if (partId) scrollToPart(id, partId);
       else scrollToSection(id);
     },
-    [extendClickLock],
+    [extendClickLock, onGuide],
   );
 
   const isActive = (id: string) => activeId === id;
 
-  const desktopLinkClass = (id: string) =>
+  const desktopLinkClass = (active: boolean) =>
     `flex items-center justify-center whitespace-nowrap mt-1 pb-1 px-1 mx-2 border-b-2 font-semibold text-zinc-900 dark:text-zinc-100 transition-colors ${
-      isActive(id)
+      active
         ? "border-sky-600 dark:border-sky-500"
         : "border-transparent hover:border-zinc-300 dark:hover:border-zinc-700"
     }`;
@@ -202,44 +221,44 @@ export default function Navbar() {
   const mobileLinkClass =
     "font-semibold pt-4 pb-2 w-full px-4 mx-auto flex items-center text-zinc-900 hover:text-sky-600 dark:text-zinc-100 dark:hover:text-sky-500";
 
-  const mobileLabelClass = (id: string) =>
-    `border-b-2 ${isActive(id) ? "border-sky-600 dark:border-sky-500" : "border-transparent"}`;
+  const mobileLabelClass = (active: boolean) =>
+    `border-b-2 ${active ? "border-sky-600 dark:border-sky-500" : "border-transparent"}`;
 
   const renderDesktopLink = (link: NavLink) => (
-    <a
+    <Link
       key={link.id}
-      href={`#${link.id}`}
+      href={`/#${link.id}`}
       onClick={(e) => handleNavClick(e, link.id)}
       aria-current={isActive(link.id) ? "true" : undefined}
-      className={desktopLinkClass(link.id)}
+      className={desktopLinkClass(isActive(link.id))}
     >
       {link.label}
-    </a>
+    </Link>
   );
 
   const renderMobileLink = (link: NavLink) => (
     <li key={link.id}>
-      <a
-        href={`#${link.id}`}
+      <Link
+        href={`/#${link.id}`}
         onClick={(e) => handleNavClick(e, link.id)}
         aria-current={isActive(link.id) ? "true" : undefined}
         className={mobileLinkClass}
       >
         <link.icon aria-hidden="true" className="mr-4 size-6 flex-none" />
-        <span className={mobileLabelClass(link.id)}>{link.label}</span>
-      </a>
+        <span className={mobileLabelClass(isActive(link.id))}>{link.label}</span>
+      </Link>
       {link.parts && (
         // Indented to line up with the section labels.
         <ul role="list" className="flex flex-col items-start gap-2.5 pt-1.5 pr-4 pb-2 pl-14">
           {link.parts.map((part) => (
             <li key={part.id}>
-              <a
-                href={`#${part.id}`}
+              <Link
+                href={`/#${part.id}`}
                 onClick={(e) => handleNavClick(e, link.id, part.id)}
                 className="block rounded-full text-base transition-opacity hover:opacity-75"
               >
                 <Badge color={link.color}>{part.label}</Badge>
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
@@ -252,16 +271,28 @@ export default function Navbar() {
       <div className="fixed top-0 z-50 flex h-[72px] w-full items-center justify-between border-b-taupe-800 bg-taupe-200 px-6 shadow-[0_4px_6px_-2px_rgba(0,0,0,0.08)] dark:border-b-2 dark:bg-taupe-950 dark:shadow-none">
         <div className="mx-auto flex w-full max-w-7xl items-center justify-between">
           {/* LEFT SIDE */}
-          <a
-            href="#top"
+          <Link
+            href="/#top"
             onClick={(e) => handleNavClick(e, "top")}
           >
             <Logo />
-          </a>
+          </Link>
 
           {/* RIGHT SIDE — desktop */}
           <div className="hidden items-center gap-4 pl-4 xl:flex">
             {links.map(renderDesktopLink)}
+            {/* About is its own page, so a line sets it apart from the section links. */}
+            <div
+              aria-hidden="true"
+              className="h-6 w-px bg-zinc-400 dark:bg-zinc-600"
+            />
+            <Link
+              href="/about"
+              aria-current={onAbout ? "page" : undefined}
+              className={desktopLinkClass(onAbout)}
+            >
+              About
+            </Link>
             <DarkModeToggle />
           </div>
 
@@ -336,6 +367,20 @@ export default function Navbar() {
             <div className="mx-2 mt-2 flex flex-col items-center text-lg sm:mx-4">
               <ul role="list" className="mb-4 w-full">
                 {links.map(renderMobileLink)}
+                <li className="mt-3 border-t border-zinc-400 pt-1 dark:border-zinc-600">
+                  <Link
+                    href="/about"
+                    onClick={() => setIsMenuToggled(false)}
+                    aria-current={onAbout ? "page" : undefined}
+                    className={mobileLinkClass}
+                  >
+                    <UserCircleIcon
+                      aria-hidden="true"
+                      className="mr-4 size-6 flex-none"
+                    />
+                    <span className={mobileLabelClass(onAbout)}>About</span>
+                  </Link>
+                </li>
               </ul>
             </div>
           </motion.div>
