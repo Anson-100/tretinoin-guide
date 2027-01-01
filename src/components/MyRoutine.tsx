@@ -25,7 +25,6 @@ const sunscreen = toOption(
 const snailCream: Option = {
   name: "COSRX Advanced Snail 92 All in One Cream",
   short: "COSRX Snail 92 Cream",
-  image: "/images/cosrx-snail-92-cream.png",
   bg: "bg-white",
   href: "https://www.amazon.com/dp/B01LEJ5MSK",
 };

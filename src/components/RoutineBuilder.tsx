@@ -16,7 +16,8 @@ export type Option = {
   name: string;
   /** Shorter name for the badge. */
   short: string;
-  image: string;
+  /** Without a photo, the tile shows the short name instead. */
+  image?: string;
   /** Background behind the photo (matches the photo's backdrop). */
   bg: string;
   /** Fill the tile (crop) instead of showing the whole photo. */
@@ -99,6 +100,8 @@ function toggleProtect(selected: string[], name: string): string[] {
 const accents = {
   amber: {
     number: "text-amber-600 dark:text-amber-400",
+    // On a white tile, in both modes.
+    name: "text-amber-700",
     // Empty "?" tile, same soft tint as the hero, laid over the page color so
     // the section's stripes don't show through.
     empty: "from-amber-100/50 to-amber-100/50 dark:from-amber-950/40 dark:to-amber-950/40",
@@ -110,6 +113,8 @@ const accents = {
   },
   sky: {
     number: "text-sky-600 dark:text-sky-400",
+    // On a white tile, in both modes.
+    name: "text-sky-700",
     // Empty "?" tile, same soft tint as the hero, laid over the page color so
     // the section's stripes don't show through.
     empty: "from-sky-100/50 to-sky-100/50 dark:from-sky-950/40 dark:to-sky-950/40",
@@ -121,6 +126,8 @@ const accents = {
   },
   emerald: {
     number: "text-emerald-600 dark:text-emerald-400",
+    // On a white tile, in both modes.
+    name: "text-emerald-700",
     // Empty "?" tile, same soft tint as the hero, laid over the page color so
     // the section's stripes don't show through.
     empty: "from-emerald-100/50 to-emerald-100/50 dark:from-emerald-950/40 dark:to-emerald-950/40",
@@ -162,7 +169,13 @@ function Face({
       // around the photo matches the dimmed photo.
       className={`absolute inset-0 flex items-center justify-center overflow-hidden rounded-xl shadow-lg backface-hidden ${option ? option.bg : `bg-taupe-200 bg-linear-to-b dark:bg-taupe-950 ${accents[accent].empty}`} ${option?.bg === "bg-white" ? "dark:brightness-85" : ""} ${back ? "rotate-y-180" : ""}`}
     >
-      {option ? (
+      {option && !option.image ? (
+        <span
+          className={`px-4 text-center text-xl font-semibold text-balance sm:text-2xl ${accents[accent].name}`}
+        >
+          {option.short}
+        </span>
+      ) : option?.image ? (
         <Image
           src={option.image}
           alt={option.name}
