@@ -44,9 +44,9 @@ export default function About() {
                 Who made this?
               </h1>
               <p className="mt-8 max-w-xl text-lg font-medium text-pretty text-zinc-700 sm:text-xl/8 dark:text-zinc-300">
-                I&apos;m not a doctor, just someone who spent years figuring out
-                skincare the hard way. I hope this site saves you some time and
-                money.
+                My name is Michael. I&apos;m not a doctor, just someone who
+                spent years figuring out skincare the hard way. I hope this site
+                saves you some time and money.
               </p>
               <Link
                 href="/"
