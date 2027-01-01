@@ -316,7 +316,6 @@ export function StepColumn({
   label,
   accent,
   className,
-  time,
   tiles,
   children,
 }: {
@@ -324,14 +323,11 @@ export function StepColumn({
   label: string;
   accent: Accent;
   className: string;
-  /** When to do this step, shown above its tile. */
-  time?: string;
   tiles: (Option | null)[];
   children: ReactNode;
 }) {
   return (
     <div className={className}>
-      {time && <p className={timeClass}>{time}</p>}
       <div className="flex gap-4">
         {tiles.map((option, i) => (
           <FlipTile key={i} option={option} accent={accent} />
@@ -419,11 +415,10 @@ export default function RoutineBuilder() {
         number={2}
         label="Treat"
         accent="sky"
-        // The label above the tile fills the rest of the stagger.
-        className="lg:pt-10"
-        time="At night"
+        className="lg:pt-18"
         tiles={[findOption(routine.treat)]}
       >
+        <p className={timeClass}>At night</p>
         <div className="@container flex flex-wrap gap-2">
           {treat.map((o) => (
             <OptionBadge
