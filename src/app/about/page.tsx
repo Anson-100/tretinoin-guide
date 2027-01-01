@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import FadeIn from "@/components/FadeIn";
+import FadeInNow from "@/components/FadeInNow";
 import Footer from "@/components/Footer";
 import MyRoutine from "@/components/MyRoutine";
 import Navbar from "@/components/Navbar";
@@ -11,7 +11,10 @@ const description = "Who is behind UseTretinoin.com.";
 
 export const metadata: Metadata = {
   title,
-  description,
+  // For search results. Link previews keep the shorter one above.
+  description:
+    "Who made UseTretinoin.com, and the simple routine they currently use: cleanser, Tretinoin 0.05%, moisturizer, and mineral sunscreen.",
+  alternates: { canonical: "/about" },
   openGraph: {
     type: "website",
     url: "/about",
@@ -41,7 +44,7 @@ export default function About() {
           />
           <div className="mx-auto w-full max-w-7xl px-6 pt-32 pb-24 lg:px-8">
             <div className="mx-auto max-w-2xl lg:grid lg:max-w-none lg:grid-cols-2 lg:items-center lg:gap-x-16">
-              <FadeIn>
+              <FadeInNow>
                 <h1 className="text-5xl font-semibold tracking-tight text-balance text-zinc-900 sm:text-7xl dark:text-zinc-100">
                   Who made this?
                 </h1>
@@ -64,8 +67,8 @@ export default function About() {
                 >
                   <span aria-hidden="true">&larr;</span> Back to the guide
                 </Link>
-              </FadeIn>
-              <FadeIn
+              </FadeInNow>
+              <FadeInNow
                 delay={0.1}
                 className="mt-12 w-full max-w-md lg:mt-0 lg:justify-self-end"
               >
@@ -79,7 +82,7 @@ export default function About() {
                   sizes="(min-width: 496px) 448px, 90vw"
                   className="h-auto w-full rounded-2xl shadow-lg outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
                 />
-              </FadeIn>
+              </FadeInNow>
             </div>
           </div>
         </section>
