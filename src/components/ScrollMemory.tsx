@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { BookmarkIcon } from "@heroicons/react/20/solid";
 import { jumpToHash } from "@/components/Navbar";
@@ -30,6 +30,14 @@ function followHash() {
  */
 export default function ScrollMemory() {
   const [showNotice, setShowNotice] = useState(false);
+
+  // Coming from /about through a section link: jump before the first paint, so
+  // the top of the guide doesn't show first. followHash() below then repeats
+  // the jump once the page has settled, and tidies the address.
+  useLayoutEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id && document.readyState === "complete") jumpToHash(id);
+  }, []);
 
   useEffect(() => {
     if (localStorage.getItem(OFF_KEY) !== null) {
