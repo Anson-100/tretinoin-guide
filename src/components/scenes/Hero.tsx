@@ -1,5 +1,5 @@
 import Image from "next/image";
-import FadeIn from "@/components/FadeIn";
+import FadeInNow from "@/components/FadeInNow";
 
 const steps = [
   {
@@ -65,6 +65,7 @@ function StepTile({
             src={image.src}
             alt={image.alt}
             fill
+            preload
             sizes="(min-width: 640px) 176px, 60vw"
             className="origin-[4%_50%] scale-[1.33] object-cover object-[4%_50%] sm:scale-100 sm:object-contain"
           />
@@ -103,15 +104,15 @@ export default function Hero() {
         <div className="mx-auto max-w-7xl px-6 pt-36 pb-32 sm:pt-60 lg:px-8 lg:pt-32">
           <div className="mx-auto max-w-2xl gap-x-14 lg:mx-0 lg:flex lg:max-w-none lg:items-center">
             <div className="relative w-full lg:max-w-xl lg:shrink-0 xl:max-w-2xl">
-              <FadeIn className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
+              <FadeInNow className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
                 <h1 className="text-5xl font-semibold tracking-tight text-pretty text-zinc-900 sm:text-7xl dark:text-zinc-100">
                   Tretinoin
                 </h1>
                 <span className="text-lg font-medium text-zinc-700 sm:text-2xl dark:text-zinc-300">
                   <span className="sr-only">Pronounced </span>/ TRET-ih-no-in /
                 </span>
-              </FadeIn>
-              <FadeIn delay={0.1}>
+              </FadeInNow>
+              <FadeInNow delay={0.1}>
                 <p className="mt-8 text-lg font-medium text-pretty text-zinc-700 sm:max-w-md sm:text-xl/8 lg:max-w-none dark:text-zinc-300">
                   <span className="text-sky-600 dark:text-sky-400">
                     New to skincare? Looksmaxxing? Anti-aging? Acne?
@@ -120,13 +121,13 @@ export default function Hero() {
                   Tretinoin and building a skincare routine around it is likely
                   the solution you are looking for.
                 </p>
-              </FadeIn>
+              </FadeInNow>
             </div>
 
             {/* Step tiles: shrink to fit on mobile so nothing is cropped; fixed w-44 from sm up. */}
             <div className="mt-14 flex justify-center gap-4 sm:-mt-44 sm:justify-start sm:gap-8 sm:pl-20 lg:mt-0 lg:pl-0">
               {steps.map((step, i) => (
-                <FadeIn
+                <FadeInNow
                   key={step.number}
                   delay={0.15 + i * 0.1}
                   className={`max-w-44 min-w-0 flex-1 sm:w-44 sm:flex-none ${step.column}`}
@@ -139,7 +140,7 @@ export default function Hero() {
                     ring={step.ring}
                     image={step.image}
                   />
-                </FadeIn>
+                </FadeInNow>
               ))}
             </div>
           </div>

@@ -25,3 +25,16 @@ html {
     scroll-behavior: auto;
   }
 }
+
+/* FadeInNow: the top of each page fades and slides up as soon as it loads. */
+@media (prefers-reduced-motion: no-preference) {
+  .fade-in-now {
+    animation: fade-in-now 0.6s ease-out backwards;
+  }
+}
+@keyframes fade-in-now {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
