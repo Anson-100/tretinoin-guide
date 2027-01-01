@@ -136,7 +136,9 @@ export default function Information() {
               It seems there are two main causes of friction when it comes to
               learning something new: knowing where to start and filtering out
               all of the information (and products) you don&apos;t actually
-              need.
+              need. I made this for my younger self and anyone else who wants to
+              understand skincare and put together an s-tier routine without
+              wasting time and money.
             </p>
             <p className="mt-6 text-xl/8 dark:text-zinc-300">
               This web page is meant to present things in a way where you can
