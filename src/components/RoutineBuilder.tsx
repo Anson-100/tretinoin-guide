@@ -152,9 +152,10 @@ const findOption = (name: string | null) =>
   [...cleanse, ...treat, ...protect].find((o) => o.name === name) ?? null;
 
 // Same hover/keyboard focus zoom as the product tiles (ProductCards), inside
-// the tile so nothing around it moves. Off for reduced motion.
+// the tile so nothing around it moves. Only on tiles that are links. Off for
+// reduced motion.
 const zoom =
-  "transition-transform duration-300 ease-out motion-safe:group-focus-within/tile:scale-105 motion-safe:group-hover/tile:scale-105";
+  "transition-transform duration-300 ease-out motion-safe:group-has-[:focus-visible]/tile:scale-105 motion-safe:group-hover/tile:scale-105";
 
 /** One face of a tile: the product photo, or a "?" when nothing is picked. */
 function Face({
@@ -179,7 +180,7 @@ function Face({
     >
       {option && !option.image ? (
         <span
-          className={`px-4 text-center text-xl font-semibold text-balance sm:text-2xl ${zoom} ${accents[accent].name}`}
+          className={`px-4 text-center text-xl font-semibold text-balance sm:text-2xl ${option.href ? zoom : ""} ${accents[accent].name}`}
         >
           {option.short}
         </span>
@@ -189,7 +190,7 @@ function Face({
           alt={option.name}
           fill
           sizes="176px"
-          className={`${zoom} ${option.cover ? "object-cover" : "object-contain"}`}
+          className={`${option.href ? zoom : ""} ${option.cover ? "object-cover" : "object-contain"}`}
         />
       ) : (
         <span
@@ -209,14 +210,19 @@ function Face({
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`${option.name} on Amazon (opens in a new tab)`}
-          // Covers the whole tile; the circle is just the visual cue.
+          // Covers the whole tile; the icon is just the visual cue.
           className={`absolute inset-0 rounded-xl focus-visible:outline-2 focus-visible:-outline-offset-2 ${accents[accent].link}`}
         >
           <span
             aria-hidden="true"
-            className={`absolute top-2 right-2 flex size-10 items-center justify-center rounded-full bg-white/90 shadow-sm ring-1 transition-colors group-hover/tile:bg-white ${accents[accent].icon}`}
+            className={`absolute top-2 right-2 flex h-10 items-center rounded-full px-2.5 bg-white/90 shadow-sm ring-1 transition-colors group-hover/tile:bg-white ${accents[accent].icon}`}
           >
-            <ArrowTopRightOnSquareIcon className="size-5" />
+            {/* Zero wide until hover/keyboard focus, so the circle grows to the
+                left into an "Amazon" pill. Phones keep just the icon. */}
+            <span className="w-0 overflow-hidden text-base font-semibold whitespace-nowrap opacity-0 transition-[width,opacity] duration-300 ease-out motion-reduce:transition-none mouse:group-hover/tile:w-18 mouse:group-hover/tile:opacity-100 mouse:group-has-[:focus-visible]/tile:w-18 mouse:group-has-[:focus-visible]/tile:opacity-100">
+              <span className="pl-1">Amazon</span>
+            </span>
+            <ArrowTopRightOnSquareIcon className="size-5 flex-none" />
           </span>
         </a>
       )}
