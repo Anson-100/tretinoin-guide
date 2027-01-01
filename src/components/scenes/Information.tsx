@@ -76,7 +76,7 @@ const retinoidConversion = [
 const tretinoinWarnings = [
   {
     title: "Dryness, redness, sensitivity, and breakouts when you first start.",
-    body: "There is a loading phase with Tretinoin that may involve these symptoms. It doesn't mean you are having a bad reaction, it means your skin is adjusting and acclimating to the retinoic acid. Things usually settle down after 2 to 6 weeks. You can also put some Vaseline on your lips before applying Tretinoin to your face and neck, to block it and keep it from drying out your lips.",
+    body: "There is a loading phase with Tretinoin that may involve these symptoms. It doesn't mean you are having a bad reaction, it means your skin is adjusting and acclimating to the retinoic acid. Things usually settle down after 6 to 12 weeks. You can also put some Vaseline on your lips before applying Tretinoin to your face and neck, to block it and keep it from drying out your lips.",
   },
 
   {
@@ -396,7 +396,7 @@ export default function Information() {
             <p className="mt-6">
               Clogs that were already forming in your skin will get pushed to
               the surface faster than they otherwise would have so there could
-              be initial breakouts, as well. Generally, after 2 to 6 weeks, your
+              be initial breakouts, as well. Generally, after 6 to 12 weeks, your
               skin will have adapted to this new regimen and it will become the
               new normal. After that, consistency will be rewarded by
               incremental, yet very noticeable improvements.
