@@ -59,8 +59,7 @@ export default function MyRoutine() {
             What I currently use
           </h2>
           <p className="mt-6 text-lg font-medium text-pretty text-zinc-700 sm:text-xl/8 dark:text-zinc-300">
-            This is what works for my skin, so you don&apos;t have to copy it
-            exactly.
+            This is what works for my skin.
           </p>
         </FadeIn>
         <FadeIn className="mt-16">
