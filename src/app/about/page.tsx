@@ -49,7 +49,14 @@ export default function About() {
                   My name is Anson. I&apos;m not a dermatologist, just someone
                   who spent years figuring out skincare the hard way. I hope
                   this site saves you some time and money. What I currently use
-                  in my routine can be found below.
+                  in my routine can be{" "}
+                  <a
+                    href="#my-routine"
+                    className="text-sky-700 underline decoration-sky-700/50 underline-offset-4 hover:decoration-sky-700 dark:text-sky-400 dark:decoration-sky-400/50 dark:hover:decoration-sky-400"
+                  >
+                    found below
+                  </a>
+                  .
                 </p>
                 <Link
                   href="/"

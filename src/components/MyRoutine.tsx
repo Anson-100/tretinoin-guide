@@ -52,7 +52,10 @@ function Names({ color, names }: { color: BadgeColor; names: string[] }) {
 export default function MyRoutine() {
   return (
     // Same faint diagonal lines as the routine builder's band in the TLDR.
-    <section className="bg-[image:repeating-linear-gradient(315deg,var(--stripe)_0,var(--stripe)_1px,transparent_0,transparent_50%)] bg-[size:10px_10px] px-6 py-20 [--stripe:rgb(24_24_27/0.05)] sm:py-24 lg:px-8 dark:[--stripe:rgb(255_255_255/0.05)]">
+    <section
+      id="my-routine"
+      className="scroll-mt-[72px] bg-[image:repeating-linear-gradient(315deg,var(--stripe)_0,var(--stripe)_1px,transparent_0,transparent_50%)] bg-[size:10px_10px] px-6 py-20 [--stripe:rgb(24_24_27/0.05)] sm:py-24 lg:px-8 dark:[--stripe:rgb(255_255_255/0.05)]"
+    >
       <div className="mx-auto max-w-7xl">
         <FadeIn className="mx-auto max-w-2xl sm:text-center">
           <h2 className="text-3xl font-semibold tracking-tight text-balance text-sky-600 sm:text-4xl dark:text-sky-400">
