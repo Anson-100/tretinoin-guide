@@ -52,7 +52,7 @@ export default function About() {
                   in my routine can be{" "}
                   <a
                     href="#my-routine"
-                    className="text-sky-700 underline decoration-sky-700/50 underline-offset-4 hover:decoration-sky-700 dark:text-sky-400 dark:decoration-sky-400/50 dark:hover:decoration-sky-400"
+                    className="underline decoration-sky-700/50 underline-offset-4 hover:decoration-sky-700 dark:decoration-sky-400/50 dark:hover:decoration-sky-400"
                   >
                     found below
                   </a>
