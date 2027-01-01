@@ -4,6 +4,7 @@ import Badge, { type BadgeColor } from "@/components/Badge";
 import FadeIn from "@/components/FadeIn";
 import {
   StepColumn,
+  timeClass,
   toOption,
   tretinoin,
   type Option,
@@ -41,9 +42,6 @@ function Names({ color, names }: { color: BadgeColor; names: string[] }) {
   );
 }
 
-const timeClass =
-  "mb-2 text-base font-semibold text-zinc-700 dark:text-zinc-300";
-
 export default function MyRoutine() {
   return (
     // Same faint diagonal lines as the routine builder's band in the TLDR.
@@ -73,7 +71,9 @@ export default function MyRoutine() {
               number={2}
               label="Treat"
               accent="sky"
-              className="lg:pt-18"
+              // The label above the tile fills the rest of the stagger.
+              className="lg:pt-10"
+              time="At night"
               tiles={[tretinoin]}
             >
               <Names color="sky" names={["Tretinoin 0.05%"]} />
