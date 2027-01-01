@@ -307,11 +307,16 @@ function OptionBadge({
   );
 }
 
+/** Time of day labels ("Morning", "At night"). */
+export const timeClass =
+  "mb-2 text-base font-semibold text-zinc-700 dark:text-zinc-300";
+
 export function StepColumn({
   number,
   label,
   accent,
   className,
+  time,
   tiles,
   children,
 }: {
@@ -319,11 +324,14 @@ export function StepColumn({
   label: string;
   accent: Accent;
   className: string;
+  /** When to do this step, shown above its tile. */
+  time?: string;
   tiles: (Option | null)[];
   children: ReactNode;
 }) {
   return (
     <div className={className}>
+      {time && <p className={timeClass}>{time}</p>}
       <div className="flex gap-4">
         {tiles.map((option, i) => (
           <FlipTile key={i} option={option} accent={accent} />
@@ -411,7 +419,9 @@ export default function RoutineBuilder() {
         number={2}
         label="Treat"
         accent="sky"
-        className="lg:pt-18"
+        // The label above the tile fills the rest of the stagger.
+        className="lg:pt-10"
+        time="At night"
         tiles={[findOption(routine.treat)]}
       >
         <div className="@container flex flex-wrap gap-2">
@@ -437,7 +447,7 @@ export default function RoutineBuilder() {
         <div className="space-y-4">
           {protectGroups.map((group) => (
             <div key={group.title}>
-              <p className="mb-2 text-base font-semibold text-zinc-700 dark:text-zinc-300">
+              <p className={timeClass}>
                 {group.title}
               </p>
               <div className="@container flex flex-wrap gap-2">
