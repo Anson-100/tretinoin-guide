@@ -14,7 +14,23 @@ const protectPoints = [
   },
   {
     title: "Occlusives.",
-    body: "Occlusives prevent moisture from escaping from the skin. Dimethicone and petrolatum are most common. ",
+    body: (
+      <>
+        Occlusives prevent moisture from escaping from the skin. Dimethicone and
+        petrolatum are most common. You have probably heard of pure petrolatum
+        under the name{" "}
+        <a
+          href="https://www.youtube.com/watch?v=KYctq8FliK4"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-zinc-800 underline decoration-emerald-600 decoration-2 underline-offset-4 hover:decoration-emerald-700 dark:text-zinc-200 dark:decoration-emerald-400 dark:hover:decoration-emerald-300"
+        >
+          Vaseline
+        </a>
+        . It has many, many uses and is one of the best skincare products of all
+        time.
+      </>
+    ),
   },
   {
     title: "Emollients.",
