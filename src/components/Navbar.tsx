@@ -17,6 +17,7 @@ import {
   QuestionMarkCircleIcon,
   ShieldCheckIcon,
   SparklesIcon,
+  UserCircleIcon,
 } from "@heroicons/react/24/outline";
 import Badge, { type BadgeColor } from "@/components/Badge";
 import DarkModeToggle from "@/components/DarkModeToggle";
@@ -129,7 +130,9 @@ export function jumpToHash(id: string) {
 
 export default function Navbar() {
   // On other pages (e.g. /about) the links lead back to the guide.
-  const onGuide = usePathname() === "/";
+  const pathname = usePathname();
+  const onGuide = pathname === "/";
+  const onAbout = pathname === "/about";
   const [isMenuToggled, setIsMenuToggled] = useState(false);
   const [activeId, setActiveId] = useState<string | null>(null);
 
@@ -208,9 +211,9 @@ export default function Navbar() {
 
   const isActive = (id: string) => activeId === id;
 
-  const desktopLinkClass = (id: string) =>
+  const desktopLinkClass = (active: boolean) =>
     `flex items-center justify-center whitespace-nowrap mt-1 pb-1 px-1 mx-2 border-b-2 font-semibold text-zinc-900 dark:text-zinc-100 transition-colors ${
-      isActive(id)
+      active
         ? "border-sky-600 dark:border-sky-500"
         : "border-transparent hover:border-zinc-300 dark:hover:border-zinc-700"
     }`;
@@ -218,8 +221,8 @@ export default function Navbar() {
   const mobileLinkClass =
     "font-semibold pt-4 pb-2 w-full px-4 mx-auto flex items-center text-zinc-900 hover:text-sky-600 dark:text-zinc-100 dark:hover:text-sky-500";
 
-  const mobileLabelClass = (id: string) =>
-    `border-b-2 ${isActive(id) ? "border-sky-600 dark:border-sky-500" : "border-transparent"}`;
+  const mobileLabelClass = (active: boolean) =>
+    `border-b-2 ${active ? "border-sky-600 dark:border-sky-500" : "border-transparent"}`;
 
   const renderDesktopLink = (link: NavLink) => (
     <Link
@@ -227,7 +230,7 @@ export default function Navbar() {
       href={`/#${link.id}`}
       onClick={(e) => handleNavClick(e, link.id)}
       aria-current={isActive(link.id) ? "true" : undefined}
-      className={desktopLinkClass(link.id)}
+      className={desktopLinkClass(isActive(link.id))}
     >
       {link.label}
     </Link>
@@ -242,7 +245,7 @@ export default function Navbar() {
         className={mobileLinkClass}
       >
         <link.icon aria-hidden="true" className="mr-4 size-6 flex-none" />
-        <span className={mobileLabelClass(link.id)}>{link.label}</span>
+        <span className={mobileLabelClass(isActive(link.id))}>{link.label}</span>
       </Link>
       {link.parts && (
         // Indented to line up with the section labels.
@@ -278,6 +281,18 @@ export default function Navbar() {
           {/* RIGHT SIDE — desktop */}
           <div className="hidden items-center gap-4 pl-4 xl:flex">
             {links.map(renderDesktopLink)}
+            {/* About is its own page, so a line sets it apart from the section links. */}
+            <div
+              aria-hidden="true"
+              className="h-6 w-px bg-zinc-400 dark:bg-zinc-600"
+            />
+            <Link
+              href="/about"
+              aria-current={onAbout ? "page" : undefined}
+              className={desktopLinkClass(onAbout)}
+            >
+              About
+            </Link>
             <DarkModeToggle />
           </div>
 
@@ -352,6 +367,20 @@ export default function Navbar() {
             <div className="mx-2 mt-2 flex flex-col items-center text-lg sm:mx-4">
               <ul role="list" className="mb-4 w-full">
                 {links.map(renderMobileLink)}
+                <li className="mt-3 border-t border-zinc-400 pt-1 dark:border-zinc-600">
+                  <Link
+                    href="/about"
+                    onClick={() => setIsMenuToggled(false)}
+                    aria-current={onAbout ? "page" : undefined}
+                    className={mobileLinkClass}
+                  >
+                    <UserCircleIcon
+                      aria-hidden="true"
+                      className="mr-4 size-6 flex-none"
+                    />
+                    <span className={mobileLabelClass(onAbout)}>About</span>
+                  </Link>
+                </li>
               </ul>
             </div>
           </motion.div>
