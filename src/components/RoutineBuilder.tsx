@@ -22,7 +22,7 @@ export type Option = {
   bg: string;
   /** Fill the tile (crop) instead of showing the whole photo. */
   cover?: boolean;
-  /** Amazon page, shown as a circle on the tile. Tretinoin is prescription, so it has none. */
+  /** Amazon page the whole tile links to. Tretinoin is prescription, so it has none. */
   href?: string;
 };
 
@@ -106,7 +106,8 @@ const accents = {
     // the section's stripes don't show through.
     empty: "from-amber-100/50 to-amber-100/50 dark:from-amber-950/40 dark:to-amber-950/40",
     emptyRing: "ring-amber-600/20 dark:ring-amber-400/20",
-    link: "text-amber-700 ring-amber-700/20 focus-visible:outline-amber-700",
+    link: "focus-visible:outline-amber-700",
+    icon: "text-amber-700 ring-amber-700/20",
     badge:
       "text-amber-700 ring-amber-600/30 hover:bg-amber-500/10 focus-visible:outline-amber-600 dark:text-amber-400 dark:ring-amber-400/30",
     selected: "bg-amber-500/20 ring-amber-500/70 dark:ring-amber-400/70",
@@ -119,7 +120,8 @@ const accents = {
     // the section's stripes don't show through.
     empty: "from-sky-100/50 to-sky-100/50 dark:from-sky-950/40 dark:to-sky-950/40",
     emptyRing: "ring-sky-600/20 dark:ring-sky-400/20",
-    link: "text-sky-700 ring-sky-700/20 focus-visible:outline-sky-700",
+    link: "focus-visible:outline-sky-700",
+    icon: "text-sky-700 ring-sky-700/20",
     badge:
       "text-sky-700 ring-sky-600/30 hover:bg-sky-500/10 focus-visible:outline-sky-600 dark:text-sky-400 dark:ring-sky-400/30",
     selected: "bg-sky-500/20 ring-sky-500/70 dark:ring-sky-400/70",
@@ -132,7 +134,8 @@ const accents = {
     // the section's stripes don't show through.
     empty: "from-emerald-100/50 to-emerald-100/50 dark:from-emerald-950/40 dark:to-emerald-950/40",
     emptyRing: "ring-emerald-600/20 dark:ring-emerald-400/20",
-    link: "text-emerald-700 ring-emerald-700/20 focus-visible:outline-emerald-700",
+    link: "focus-visible:outline-emerald-700",
+    icon: "text-emerald-700 ring-emerald-700/20",
     badge:
       "text-emerald-700 ring-emerald-600/30 hover:bg-emerald-500/10 focus-visible:outline-emerald-600 dark:text-emerald-400 dark:ring-emerald-400/30",
     selected: "bg-emerald-500/20 ring-emerald-500/70 dark:ring-emerald-400/70",
@@ -147,6 +150,11 @@ const emptyRoutine: Routine = { cleanse: null, treat: null, protect: [] };
 
 const findOption = (name: string | null) =>
   [...cleanse, ...treat, ...protect].find((o) => o.name === name) ?? null;
+
+// Same hover/keyboard focus zoom as the product tiles (ProductCards), inside
+// the tile so nothing around it moves. Off for reduced motion.
+const zoom =
+  "transition-transform duration-300 ease-out motion-safe:group-focus-within/tile:scale-105 motion-safe:group-hover/tile:scale-105";
 
 /** One face of a tile: the product photo, or a "?" when nothing is picked. */
 function Face({
@@ -167,11 +175,11 @@ function Face({
       inert={!showing}
       // White product photos: dim the whole face in dark mode so the white
       // around the photo matches the dimmed photo.
-      className={`absolute inset-0 flex items-center justify-center overflow-hidden rounded-xl shadow-lg backface-hidden ${option ? option.bg : `bg-taupe-200 bg-linear-to-b dark:bg-taupe-950 ${accents[accent].empty}`} ${option?.bg === "bg-white" ? "dark:brightness-85" : ""} ${back ? "rotate-y-180" : ""}`}
+      className={`group/tile absolute inset-0 flex items-center justify-center overflow-hidden rounded-xl shadow-lg backface-hidden ${option ? option.bg : `bg-taupe-200 bg-linear-to-b dark:bg-taupe-950 ${accents[accent].empty}`} ${option?.bg === "bg-white" ? "dark:brightness-85" : ""} ${back ? "rotate-y-180" : ""}`}
     >
       {option && !option.image ? (
         <span
-          className={`px-4 text-center text-xl font-semibold text-balance sm:text-2xl ${accents[accent].name}`}
+          className={`px-4 text-center text-xl font-semibold text-balance sm:text-2xl ${zoom} ${accents[accent].name}`}
         >
           {option.short}
         </span>
@@ -181,7 +189,7 @@ function Face({
           alt={option.name}
           fill
           sizes="176px"
-          className={option.cover ? "object-cover" : "object-contain"}
+          className={`${zoom} ${option.cover ? "object-cover" : "object-contain"}`}
         />
       ) : (
         <span
@@ -201,9 +209,15 @@ function Face({
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`${option.name} on Amazon (opens in a new tab)`}
-          className={`absolute top-2 right-2 flex size-10 items-center justify-center rounded-full bg-white/90 shadow-sm ring-1 transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 ${accents[accent].link}`}
+          // Covers the whole tile; the circle is just the visual cue.
+          className={`absolute inset-0 rounded-xl focus-visible:outline-2 focus-visible:-outline-offset-2 ${accents[accent].link}`}
         >
-          <ArrowTopRightOnSquareIcon aria-hidden="true" className="size-5" />
+          <span
+            aria-hidden="true"
+            className={`absolute top-2 right-2 flex size-10 items-center justify-center rounded-full bg-white/90 shadow-sm ring-1 transition-colors group-hover/tile:bg-white ${accents[accent].icon}`}
+          >
+            <ArrowTopRightOnSquareIcon className="size-5" />
+          </span>
         </a>
       )}
     </div>
