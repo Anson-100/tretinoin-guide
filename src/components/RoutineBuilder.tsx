@@ -261,10 +261,19 @@ function OptionBadge({
       type="button"
       aria-pressed={selected}
       onClick={onClick}
-      className={`flex cursor-pointer items-center gap-x-1 rounded-full px-3 py-1 text-left text-base font-medium ring-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${a.badge} ${selected ? a.selected : ""}`}
+      className={`flex cursor-pointer items-center rounded-full px-3 py-1 text-left text-base font-medium ring-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${a.badge} ${selected ? a.selected : ""}`}
     >
-      {selected && <CheckIcon aria-hidden="true" className="size-5 flex-none" />}
-      {option.short}
+      {/* Always there but zero wide until picked, so the checkmark can grow and
+          the badge widens with it. Same timing as the tile's flip. */}
+      <span
+        aria-hidden="true"
+        className={`flex-none transition-[width,scale] duration-600 ease-in-out motion-reduce:transition-none ${selected ? "w-6 scale-100" : "w-0 scale-0"}`}
+      >
+        <CheckIcon className="size-5" />
+      </span>
+      {/* Always leaves room for the padding and checkmark, so a long name on a
+          narrow phone doesn't jump to a second line when picked. */}
+      <span className="max-w-[calc(100cqw-3rem)]">{option.short}</span>
     </button>
   );
 }
@@ -356,7 +365,7 @@ export default function RoutineBuilder() {
         className="lg:pt-36"
         tiles={[findOption(routine.cleanse)]}
       >
-        <div className="flex flex-wrap gap-2">
+        <div className="@container flex flex-wrap gap-2">
           {cleanse.map((o) => (
             <OptionBadge
               key={o.name}
@@ -376,7 +385,7 @@ export default function RoutineBuilder() {
         className="lg:pt-18"
         tiles={[findOption(routine.treat)]}
       >
-        <div className="flex flex-wrap gap-2">
+        <div className="@container flex flex-wrap gap-2">
           {treat.map((o) => (
             <OptionBadge
               key={o.name}
@@ -402,7 +411,7 @@ export default function RoutineBuilder() {
               <p className="mb-2 text-base font-semibold text-zinc-700 dark:text-zinc-300">
                 {group.title}
               </p>
-              <div className="flex flex-wrap gap-2">
+              <div className="@container flex flex-wrap gap-2">
                 {group.options.map((o) => (
                   <OptionBadge
                     key={o.name}
