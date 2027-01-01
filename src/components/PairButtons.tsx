@@ -31,7 +31,7 @@ export default function PairButtons({
     const isPicked = isRight === isRightSide;
     return (
       <label
-        className={`flex cursor-pointer items-center justify-center border bg-linear-to-b whitespace-nowrap has-focus-visible:z-10 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-sky-500 ${
+        className={`flex cursor-pointer items-center justify-center border bg-linear-to-b text-center whitespace-nowrap max-[359px]:whitespace-normal has-focus-visible:z-10 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-sky-500 ${
           size === "sm" ? "px-2 py-1.5 sm:px-4" : "px-5 py-2.5"
         } ${isRightSide ? "rounded-r-lg" : "rounded-l-lg"} ${
           isPicked
