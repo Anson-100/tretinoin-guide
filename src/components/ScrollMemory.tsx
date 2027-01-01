@@ -3,9 +3,23 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { BookmarkIcon } from "@heroicons/react/20/solid";
+import { jumpToHash } from "@/components/Navbar";
 
 const KEY = "scroll-position";
 const OFF_KEY = "scroll-memory-off"; // set for good once they tap "Don't show again"
+
+// True once the guide has opened in this tab, so coming back from /about
+// returns to the same spot without the "Welcome back!" card.
+let openedBefore = false;
+
+/** Opens the section in a link like "/#cleansers", then tidies the address. */
+function followHash() {
+  const id = window.location.hash.slice(1);
+  if (!id) return false;
+  jumpToHash(id);
+  window.history.replaceState(window.history.state, "", "/");
+  return true;
+}
 
 /**
  * Remembers how far down the page someone was (localStorage) and puts them
@@ -18,15 +32,21 @@ export default function ScrollMemory() {
   const [showNotice, setShowNotice] = useState(false);
 
   useEffect(() => {
-    if (localStorage.getItem(OFF_KEY) !== null) return;
+    if (localStorage.getItem(OFF_KEY) !== null) {
+      const id = requestAnimationFrame(followHash);
+      return () => cancelAnimationFrame(id);
+    }
 
     // Restore once the page (images, videos' frames) has laid out, so the
     // saved position still lands on the same content.
     const restore = () => {
+      const returning = openedBefore;
+      openedBefore = true;
+      if (followHash()) return; // they picked a section, so go there instead
       const saved = Number(localStorage.getItem(KEY));
       if (saved > 0) window.scrollTo({ top: saved, behavior: "instant" });
       // Only explain it when it's a noticeable jump (past the first screen).
-      if (saved > window.innerHeight) setShowNotice(true);
+      if (saved > window.innerHeight && !returning) setShowNotice(true);
     };
     let rafId = 0;
     if (document.readyState === "complete") {
