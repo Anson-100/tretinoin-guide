@@ -64,7 +64,7 @@ export default function Tldr() {
               text above. */}
           <div className="flex-1 bg-[image:repeating-linear-gradient(315deg,var(--stripe)_0,var(--stripe)_1px,transparent_0,transparent_50%)] bg-[size:10px_10px] px-6 py-20 [--stripe:rgb(24_24_27/0.05)] sm:py-24 lg:px-8 dark:[--stripe:rgb(255_255_255/0.05)]">
             <div className="mx-auto max-w-7xl">
-              <FadeIn className="mx-auto max-w-2xl text-center">
+              <FadeIn className="mx-auto max-w-2xl">
                 <h3 className="text-2xl font-semibold tracking-tight text-balance text-sky-600 sm:text-3xl dark:text-sky-400">
                   Build a skincare routine from the list below
                 </h3>

@@ -74,7 +74,7 @@ export default function Cleansers() {
                 href="https://www.youtube.com/shorts/ZzYfnfhxhOo"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-zinc-800 underline decoration-amber-600/40 decoration-1 underline-offset-4 hover:decoration-amber-600 dark:text-zinc-200 dark:decoration-amber-400/40 dark:hover:decoration-amber-400"
+                className="text-zinc-800 underline decoration-amber-600 decoration-2 underline-offset-4 hover:decoration-amber-700 dark:text-zinc-200 dark:decoration-amber-400 dark:hover:decoration-amber-300"
               >
                 crushed up walnut shells (yes, seriously)
               </a>
