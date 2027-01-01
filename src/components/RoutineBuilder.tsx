@@ -107,9 +107,9 @@ const accents = {
     empty: "from-amber-100/50 to-amber-100/50 dark:from-amber-950/40 dark:to-amber-950/40",
     emptyRing: "ring-amber-600/20 dark:ring-amber-400/20",
     link: "focus-visible:outline-amber-700",
-    icon: "text-amber-700 ring-amber-700/20",
+    icon: "text-amber-800 ring-amber-700/20",
     badge:
-      "text-amber-700 ring-amber-600/30 hover:bg-amber-500/10 focus-visible:outline-amber-600 dark:text-amber-400 dark:ring-amber-400/30",
+      "text-amber-800 ring-amber-600/30 hover:bg-amber-500/10 focus-visible:outline-amber-600 dark:text-amber-300 dark:ring-amber-400/30",
     selected: "bg-amber-500/20 ring-amber-500/70 dark:ring-amber-400/70",
   },
   sky: {
@@ -121,9 +121,9 @@ const accents = {
     empty: "from-sky-100/50 to-sky-100/50 dark:from-sky-950/40 dark:to-sky-950/40",
     emptyRing: "ring-sky-600/20 dark:ring-sky-400/20",
     link: "focus-visible:outline-sky-700",
-    icon: "text-sky-700 ring-sky-700/20",
+    icon: "text-sky-800 ring-sky-700/20",
     badge:
-      "text-sky-700 ring-sky-600/30 hover:bg-sky-500/10 focus-visible:outline-sky-600 dark:text-sky-400 dark:ring-sky-400/30",
+      "text-sky-800 ring-sky-600/30 hover:bg-sky-500/10 focus-visible:outline-sky-600 dark:text-sky-300 dark:ring-sky-400/30",
     selected: "bg-sky-500/20 ring-sky-500/70 dark:ring-sky-400/70",
   },
   emerald: {
@@ -135,9 +135,9 @@ const accents = {
     empty: "from-emerald-100/50 to-emerald-100/50 dark:from-emerald-950/40 dark:to-emerald-950/40",
     emptyRing: "ring-emerald-600/20 dark:ring-emerald-400/20",
     link: "focus-visible:outline-emerald-700",
-    icon: "text-emerald-700 ring-emerald-700/20",
+    icon: "text-emerald-800 ring-emerald-700/20",
     badge:
-      "text-emerald-700 ring-emerald-600/30 hover:bg-emerald-500/10 focus-visible:outline-emerald-600 dark:text-emerald-400 dark:ring-emerald-400/30",
+      "text-emerald-800 ring-emerald-600/30 hover:bg-emerald-500/10 focus-visible:outline-emerald-600 dark:text-emerald-300 dark:ring-emerald-400/30",
     selected: "bg-emerald-500/20 ring-emerald-500/70 dark:ring-emerald-400/70",
   },
 };

@@ -18,19 +18,19 @@ export type Product = {
 const accents = {
   amber: {
     label: "text-amber-700",
-    pill: "text-amber-700 ring-amber-700/20",
+    pill: "text-amber-800 ring-amber-700/20",
     fade: "from-amber-100 via-amber-50/80",
     focus: "focus-visible:outline-amber-700",
   },
   sky: {
     label: "text-sky-700",
-    pill: "text-sky-700 ring-sky-700/20",
+    pill: "text-sky-800 ring-sky-700/20",
     fade: "from-sky-100 via-sky-50/80",
     focus: "focus-visible:outline-sky-700",
   },
   emerald: {
     label: "text-emerald-700",
-    pill: "text-emerald-700 ring-emerald-700/20",
+    pill: "text-emerald-800 ring-emerald-700/20",
     fade: "from-emerald-100 via-emerald-50/80",
     focus: "focus-visible:outline-emerald-700",
   },
