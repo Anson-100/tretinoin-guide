@@ -12,7 +12,7 @@ import { cleanserOptions, differin, productGroups } from "@/data/products";
  * show that product. Step 3 can hold two products (two tiles), within rules.
  */
 
-type Option = {
+export type Option = {
   name: string;
   /** Shorter name for the badge. */
   short: string;
@@ -28,7 +28,7 @@ type Option = {
 // Step 3 product kinds, used for the "which two" rules.
 type Kind = "day" | "moisturizer" | "sunscreen" | "night";
 
-const toOption = (p: { name: string; image: string; href: string }): Option => ({
+export const toOption = (p: { name: string; image: string; href: string }): Option => ({
   name: p.name,
   short: p.name.replace(/^CeraVe /, ""),
   image: p.image,
@@ -38,14 +38,16 @@ const toOption = (p: { name: string; image: string; href: string }): Option => (
 
 const cleanse: Option[] = cleanserOptions.map(toOption);
 
+export const tretinoin: Option = {
+  name: "Tretinoin",
+  short: "Tretinoin",
+  // Same photo as the hero's step 2 tile.
+  image: "/images/tretinoin-cream.jpg",
+  bg: "bg-[#d0d4d8]",
+};
+
 const treat: Option[] = [
-  {
-    name: "Tretinoin",
-    short: "Tretinoin",
-    // Same photo as the hero's step 2 tile.
-    image: "/images/tretinoin-cream.jpg",
-    bg: "bg-[#d0d4d8]",
-  },
+  tretinoin,
   {
     name: "Differin Gel",
     short: "Differin",
@@ -278,7 +280,7 @@ function OptionBadge({
   );
 }
 
-function StepColumn({
+export function StepColumn({
   number,
   label,
   accent,
