@@ -70,15 +70,16 @@ export default function Tldr() {
                 </h3>
                 <p className="mt-6 text-left text-lg font-medium text-pretty text-zinc-700 sm:text-xl/8 dark:text-zinc-300">
                   For step 2, there isn&apos;t much reason to deviate from
-                  Tretinoin (or Differin as a plan B). This should always be
-                  the nucleus of your skincare routine.
+                  Tretinoin (or Differin as a plan B). This should always be the
+                  nucleus of your skincare routine.
                 </p>
                 <p className="mt-6 text-left text-lg font-medium text-pretty text-zinc-700 sm:text-xl/8 dark:text-zinc-300">
-                  You can substitute in different products for steps 1 and 3,
-                  depending on what your preferences are, but building a routine
-                  out of the products below is a great way to create an S-tier
-                  skincare routine that is easy to stick with and make part of
-                  your lifestyle.
+                  You can always substitute in different products for steps 1
+                  and 3, depending on what your preferences are, and Tretinoin
+                  or Differin doesn&apos;t always have to be the only product you use
+                  for step 2. The point is to keep the routine simple and easy
+                  to maintain, especially in the beginning, so you can monitor
+                  the effects of Tretinoin, since it is quite strong.
                 </p>
               </FadeIn>
               <FadeIn className="mt-16">
