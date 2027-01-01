@@ -31,7 +31,7 @@ export default function Protect() {
     <section id="protect" className="scroll-mt-[72px]">
       <SectionBanner step={3} title="Moisturizers/sunscreen">
         <div className="px-6 py-24 sm:py-32 lg:px-8">
-          <FadeIn className="mx-auto max-w-3xl text-lg/8 text-zinc-700 dark:text-zinc-400">
+          <FadeIn className="mx-auto max-w-3xl text-lg/8 text-zinc-700 dark:text-zinc-300">
             <h2 className="text-4xl font-semibold tracking-tight text-pretty text-emerald-600 sm:text-5xl dark:text-emerald-400">
               Are we almost done? What do I need to know about moisturizers and
               sunscreen?
@@ -81,13 +81,13 @@ export default function Protect() {
             </h3>
             <p className="mt-6">
               This is where some experimentation will come into play.{" "}
-              <span className="text-zinc-800 dark:text-zinc-300">Lotions</span>{" "}
+              <span className="text-zinc-800 dark:text-zinc-200">Lotions</span>{" "}
               are a great place to start because they often contain all 3 types
               of moisturizing ingredients listed above.{" "}
-              <span className="text-zinc-800 dark:text-zinc-300">Gels</span> are
+              <span className="text-zinc-800 dark:text-zinc-200">Gels</span> are
               lighter weight and easier to apply, but often don&apos;t contain
               emollients.{" "}
-              <span className="text-zinc-800 dark:text-zinc-300">Creams</span>{" "}
+              <span className="text-zinc-800 dark:text-zinc-200">Creams</span>{" "}
               are denser in texture and usually contain more oils and
               occlusives, so they&apos;re more protective and feel heavier. If
               you see some other type of product you like, try it out, provided
@@ -108,7 +108,7 @@ export default function Protect() {
               aging: wrinkles, dark spots, uneven texture, and loss of firmness.
             </p>
             <p className="mt-6">
-              <span className="text-zinc-800 dark:text-zinc-300">
+              <span className="text-zinc-800 dark:text-zinc-200">
                 There are two types of UV rays.
               </span>{" "}
               UVB rays burn the skin. UVA rays go deeper and cause most of the
@@ -133,7 +133,7 @@ export default function Protect() {
               it makes sense.
             </p>
             <p className="mt-6">
-              <span className="text-zinc-800 dark:text-zinc-300">
+              <span className="text-zinc-800 dark:text-zinc-200">
                 There are 2 types of sunscreens.
               </span>{" "}
               Mineral sunscreens, made with zinc oxide or titanium dioxide, sit
@@ -198,7 +198,7 @@ export default function Protect() {
           {productGroups.map((group) => (
             <div key={group.title}>
               {/* Group heading + note in the text column, then its tiles. */}
-              <FadeIn className="mx-auto mt-20 max-w-3xl text-lg/8 text-zinc-700 dark:text-zinc-400">
+              <FadeIn className="mx-auto mt-20 max-w-3xl text-lg/8 text-zinc-700 dark:text-zinc-300">
                 <h4 className="text-2xl font-semibold tracking-tight text-pretty text-zinc-800 dark:text-zinc-200">
                   {group.title}
                 </h4>

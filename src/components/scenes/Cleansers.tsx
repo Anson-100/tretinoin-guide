@@ -33,7 +33,7 @@ export default function Cleansers() {
     <section id="cleansers" className="scroll-mt-[72px]">
       <SectionBanner step={1} title="Cleansers">
         <div className="px-6 py-24 sm:py-32 lg:px-8">
-          <FadeIn className="mx-auto max-w-3xl text-lg/8 text-zinc-700 dark:text-zinc-400">
+          <FadeIn className="mx-auto max-w-3xl text-lg/8 text-zinc-700 dark:text-zinc-300">
             <h2 className="text-4xl font-semibold tracking-tight text-pretty text-amber-600 sm:text-5xl dark:text-amber-400">
               What cleanser product should I use?
             </h2>
@@ -65,7 +65,7 @@ export default function Cleansers() {
             </p>
             <p className="mt-6">
               The key word when cleansing the skin on the face and neck is{" "}
-              <span className="font-semibold text-zinc-800 dark:text-zinc-300">
+              <span className="font-semibold text-zinc-800 dark:text-zinc-200">
                 &ldquo;gentle&rdquo;
               </span>
               . Relaxed, circular motions with the tips of your fingers. No
@@ -74,7 +74,7 @@ export default function Cleansers() {
                 href="https://www.youtube.com/shorts/ZzYfnfhxhOo"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-zinc-800 underline decoration-amber-600/40 decoration-1 underline-offset-4 hover:decoration-amber-600 dark:text-zinc-300 dark:decoration-amber-400/40 dark:hover:decoration-amber-400"
+                className="text-zinc-800 underline decoration-amber-600/40 decoration-1 underline-offset-4 hover:decoration-amber-600 dark:text-zinc-200 dark:decoration-amber-400/40 dark:hover:decoration-amber-400"
               >
                 crushed up walnut shells (yes, seriously)
               </a>
@@ -98,7 +98,7 @@ export default function Cleansers() {
               and mild in the beginning so you don&apos;t confuse the irritation
               from Tretinoin with irritation from your cleanser. It is probably
               a good idea to stick with something mild long term, as well.{" "}
-              <span className="text-zinc-800 dark:text-zinc-300">
+              <span className="text-zinc-800 dark:text-zinc-200">
                 {" "}
                 Remember, you don&apos;t cleanse your way to beautiful, glowy
                 skin.
