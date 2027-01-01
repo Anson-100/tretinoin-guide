@@ -228,6 +228,7 @@ export default function Navbar() {
     <Link
       key={link.id}
       href={`/#${link.id}`}
+      scroll={false} // ScrollMemory does the jump
       onClick={(e) => handleNavClick(e, link.id)}
       aria-current={isActive(link.id) ? "true" : undefined}
       className={desktopLinkClass(isActive(link.id))}
@@ -240,6 +241,7 @@ export default function Navbar() {
     <li key={link.id}>
       <Link
         href={`/#${link.id}`}
+        scroll={false} // ScrollMemory does the jump
         onClick={(e) => handleNavClick(e, link.id)}
         aria-current={isActive(link.id) ? "true" : undefined}
         className={mobileLinkClass}
@@ -254,6 +256,7 @@ export default function Navbar() {
             <li key={part.id}>
               <Link
                 href={`/#${part.id}`}
+                scroll={false} // ScrollMemory does the jump
                 onClick={(e) => handleNavClick(e, link.id, part.id)}
                 className="block rounded-full text-base transition-opacity hover:opacity-75"
               >
@@ -273,6 +276,7 @@ export default function Navbar() {
           {/* LEFT SIDE */}
           <Link
             href="/#top"
+            scroll={false} // ScrollMemory does the jump
             onClick={(e) => handleNavClick(e, "top")}
           >
             <Logo />

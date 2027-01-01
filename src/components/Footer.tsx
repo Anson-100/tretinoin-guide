@@ -36,6 +36,7 @@ export default function Footer() {
             <Link
               key={link.id}
               href={`/#${link.id}`}
+              scroll={false} // ScrollMemory does the jump
               onClick={(e) => {
                 if (!onGuide) return; // let the link open the guide
                 e.preventDefault();
