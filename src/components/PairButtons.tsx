@@ -1,9 +1,5 @@
 import { useId } from "react";
 
-/** The raised look of a button that is not pressed in. */
-export const RAISED =
-  "border-taupe-400 from-taupe-200 to-taupe-300 shadow-[inset_0_1px_0_rgb(255_255_255),inset_0_-2px_0_rgb(0_0_0/0.08),0_1px_2px_rgb(0_0_0/0.14),0_4px_8px_rgb(0_0_0/0.1)] hover:from-taupe-100 dark:border-taupe-600 dark:from-taupe-800 dark:to-taupe-900 dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_1px_2px_rgb(0_0_0/0.4)] dark:hover:from-taupe-700";
-
 type Props = {
   /** What is being picked, for screen readers */
   label: string;
@@ -39,7 +35,7 @@ export default function PairButtons({
         } ${isRightSide ? "rounded-r-lg" : "rounded-l-lg"} ${
           isPicked
             ? "border-taupe-700 from-taupe-700 to-taupe-600 text-white shadow-[inset_0_3px_5px_rgb(0_0_0/0.45)]"
-            : `${RAISED} text-zinc-600 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200`
+            : "border-taupe-400 from-taupe-200 to-taupe-300 text-zinc-600 shadow-[inset_0_1px_0_rgb(255_255_255),inset_0_-2px_0_rgb(0_0_0/0.08),0_1px_2px_rgb(0_0_0/0.14),0_4px_8px_rgb(0_0_0/0.1)] hover:from-taupe-100 hover:text-zinc-800 dark:border-taupe-600 dark:from-taupe-800 dark:to-taupe-900 dark:text-zinc-400 dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_1px_2px_rgb(0_0_0/0.4)] dark:hover:from-taupe-700 dark:hover:text-zinc-200"
         }`}
       >
         <input
