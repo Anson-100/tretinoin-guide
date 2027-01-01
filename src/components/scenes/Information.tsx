@@ -81,7 +81,7 @@ const tretinoinWarnings = [
 
   {
     title: "Use Tretinoin at night.",
-    body: "Use a pea-sized amount for your whole face on dry skin, starting every 2nd or 3rd night and working up to nightly. Tretinoin gets broken down by the sun, so don't waste it by using it in the morning. Tretinoin also makes your skin much more sensitive to sunlight. This makes the collagen in your skin more vulnerable to breakdown and you are taking Tretinoin to help your body make more. Don't get sun damage and don't cancel out one of the two primary benefits of this product.",
+    body: "Use a pea-sized amount for your whole face on dry skin, starting every 2nd or 3rd night and working up to nightly. You can also put some Vaseline on your lips before applying Tretinoin to your face and neck, to block it and keep it from drying out your lips. Tretinoin gets broken down by the sun, so don't waste it by using it in the morning. Tretinoin also makes your skin much more sensitive to sunlight. This makes the collagen in your skin more vulnerable to breakdown and you are taking Tretinoin to help your body make more. Don't get sun damage and don't cancel out one of the two primary benefits of this product.",
   },
   {
     title: "Use sunscreen.",
