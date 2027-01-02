@@ -3,6 +3,7 @@ import FadeIn from "@/components/FadeIn";
 import ProductCards from "@/components/ProductCards";
 import { productGroups } from "@/data/products";
 import SectionBanner from "@/components/SectionBanner";
+import SunProtection from "@/components/SunProtection";
 
 // Step 3 = Protect, so this section's accent is emerald (hero step color).
 
@@ -138,6 +139,7 @@ export default function Protect() {
               the progress it makes. Use a broad-spectrum SPF 30 or higher every
               morning, even on cloudy days.
             </p>
+            <SunProtection className="mt-10" />
             <h3 className={headingClass}>
               I&apos;ve heard sunscreen is unnecessary or even bad for you. Is
               there any truth to this?
